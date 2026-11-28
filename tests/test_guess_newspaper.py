@@ -43,9 +43,16 @@ class NonMvpSiblingsStayUnrecognizedTest(unittest.TestCase):
         self.assertIsNone(guess_newspaper("The Times UK_2510.pdf"))
         self.assertIsNone(guess_newspaper("The Times UK - 9 October 2026.pdf"))
 
-    def test_sunday_editions_that_were_excluded_on_purpose_stay_excluded(self):
-        self.assertIsNone(guess_newspaper("Welt am Sonntag - 4 Oktober 2026.pdf"))
+    def test_nzz_sunday_edition_stays_excluded_on_purpose(self):
         self.assertIsNone(guess_newspaper("NZZ am Sonntag - 4 Oktober 2026.pdf"))
+
+    def test_the_welt_sunday_edition_maps_to_die_welt(self):
+        # Changed 2026-11-28: it was excluded from 2026-10-12 (content unchecked); now one source key with the daily.
+        for name in ("Die Welt am Sonntag .pdf", "Welt am Sonntag - 4 Oktober 2026.pdf", "welt_am_sonntag_2811.pdf"):
+            self.assertEqual(guess_newspaper(name), "Die Welt", name)
+
+    def test_the_bild_sunday_edition_is_still_not_a_source(self):
+        self.assertIsNone(guess_newspaper("Bild am Sonntag - 22 November 2026.pdf"))
 
     def test_the_faz_sunday_edition_still_matches(self):
         self.assertEqual(

@@ -96,7 +96,10 @@ def guess_newspaper(file_name: str) -> str | None:
         or re.search(r"\bsz\b", normalized)
     ):
         return "Süddeutsche Zeitung"
-    if "welt" in normalized and "sonntag" not in normalized:
+    # The Sunday edition ("Die Welt am Sonntag", seen in the channel on 2026-11-28) has the same publisher and house line
+    # as the daily and is handled like the FAZ Sunday edition: one source key, "Die Welt". It was excluded on purpose
+    # from 2026-10-12 because its content had not been checked; verified on the first download (pdf_health_check + text sample).
+    if "welt" in normalized:
         return "Die Welt"
     if re.search(r"\bnyt\b", normalized) or "new york times" in normalized:
         # NYT download is suspended for EVERY edition - not just International.
