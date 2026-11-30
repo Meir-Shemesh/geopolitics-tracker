@@ -155,9 +155,10 @@ def guess_newspaper(file_name: str) -> str | None:
         # "Der Spiegel"). Not an MVP source.
         return None
     if "spiegel" in normalized:
-        if "wissen" in normalized or "spezial" in normalized:
+        if "wissen" in normalized or "spezial" in normalized or "bestseller" in normalized:
             # Separate Spiegel-group titles ("Der Spiegel Wissen", "Der Spiegel - Spezial"), not the weekly Der Spiegel.
             # Decided 2026-11-19 (files 617 and 224).
+            # "Der Spiegel Bestseller" (a book list, file 842 on 2026-11-28) added 2026-11-30.
             return None
         return "Der Spiegel"
     # Three sources added 2026-10-12 after a discovery scan + content-verification

@@ -72,6 +72,7 @@ class SpiegelVariantsTest(unittest.TestCase):
             "Dein_Spiegel_11.26.pdf",
             "Der Spiegel Wissen - Nr.2 2026.pdf",
             "Der Spiegel - Spezial Nr.2 2026.pdf",
+            "Der Spiegel Bestseller - Winter 2026.pdf",
             "The Wall Street Journal Magazine - Fall 2026.pdf",
             "WSJ Magazine - The Men's Style Issue, Fall 2026.pdf",
             "USA TODAY Sports Weekly_2608.pdf",
