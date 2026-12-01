@@ -1,0 +1,1850 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") {
+        document.documentElement.setAttribute("data-theme", stored);
+      }
+    } catch (e) {}
+  })();
+  function __themeIsDark() {
+    var stored = document.documentElement.getAttribute("data-theme");
+    if (stored === "dark") return true;
+    if (stored === "light") return false;
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  function __syncThemeToggles() {
+    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(__themeIsDark()));
+    });
+  }
+  function __toggleTheme() {
+    try {
+      var next = __themeIsDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    } catch (e) {}
+    __syncThemeToggles();
+  }
+  document.addEventListener("DOMContentLoaded", __syncThemeToggles);
+</script>
+<script>
+  (function () {
+    try {
+      if (navigator.sendBeacon) {
+        var payload = JSON.stringify({ referrer: document.referrer });
+        navigator.sendBeacon("https://geopolitics-analytics.meirshemesh.workers.dev/collect", new Blob([payload], { type: "text/plain" }));
+      }
+    } catch (e) {}
+  })();
+</script>
+<title>Daily Geopolitics Report - Tuesday, December 01, 2026</title>
+<link rel="icon" href="../assets/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+<style>
+  @font-face {
+    font-family: "Assistant";
+    src: url("../assets/fonts/Assistant-Variable.ttf") format("truetype-variations");
+    font-weight: 200 800;
+  }
+
+  :root {
+  --tok-security_conflict-color: #8a3324;
+  --tok-security_conflict-bg: #f7e6e2;
+  --tok-diplomacy_international-color: #2a5b8a;
+  --tok-diplomacy_international-bg: #e3edf5;
+  --tok-trade_economics-color: #8a6114;
+  --tok-trade_economics-bg: #faf1dd;
+  --tok-domestic_politics-color: #5c3d82;
+  --tok-domestic_politics-bg: #f0e9f6;
+  --tok-migration_society-color: #1f6f76;
+  --tok-migration_society-bg: #e6f3f2;
+  --tok-society_culture-color: #a5457a;
+  --tok-society_culture-bg: #f8e8f0;
+  --tok-technology_media-color: #3d6b3d;
+  --tok-technology_media-bg: #e9f2e6;
+  --tok-energy_environment-color: #7a6a1a;
+  --tok-energy_environment-bg: #f5f0dd;
+  --tok-additional_coverage-color: #6b6560;
+  --tok-additional_coverage-bg: #efece6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+      --tok-security_conflict-color: #e0a08f;
+  --tok-security_conflict-bg: #3a2019;
+      --tok-diplomacy_international-color: #8fb8dd;
+  --tok-diplomacy_international-bg: #182a38;
+      --tok-trade_economics-color: #e0b859;
+  --tok-trade_economics-bg: #332a13;
+      --tok-domestic_politics-color: #c6a6ea;
+  --tok-domestic_politics-bg: #2c2138;
+      --tok-migration_society-color: #6fc9d0;
+  --tok-migration_society-bg: #12302f;
+      --tok-society_culture-color: #e2a0c6;
+  --tok-society_culture-bg: #381e2c;
+      --tok-technology_media-color: #8fc98f;
+  --tok-technology_media-bg: #1c2e1c;
+      --tok-energy_environment-color: #cdbb5c;
+  --tok-energy_environment-bg: #2e2913;
+      --tok-additional_coverage-color: #a89f91;
+  --tok-additional_coverage-bg: #2a2620;
+  }
+}
+:root[data-theme="dark"] {
+    --tok-security_conflict-color: #e0a08f;
+  --tok-security_conflict-bg: #3a2019;
+    --tok-diplomacy_international-color: #8fb8dd;
+  --tok-diplomacy_international-bg: #182a38;
+    --tok-trade_economics-color: #e0b859;
+  --tok-trade_economics-bg: #332a13;
+    --tok-domestic_politics-color: #c6a6ea;
+  --tok-domestic_politics-bg: #2c2138;
+    --tok-migration_society-color: #6fc9d0;
+  --tok-migration_society-bg: #12302f;
+    --tok-society_culture-color: #e2a0c6;
+  --tok-society_culture-bg: #381e2c;
+    --tok-technology_media-color: #8fc98f;
+  --tok-technology_media-bg: #1c2e1c;
+    --tok-energy_environment-color: #cdbb5c;
+  --tok-energy_environment-bg: #2e2913;
+    --tok-additional_coverage-color: #a89f91;
+  --tok-additional_coverage-bg: #2a2620;
+}
+[data-category="security_conflict"] { --cat-color: var(--tok-security_conflict-color); --cat-bg: var(--tok-security_conflict-bg); }
+[data-category="diplomacy_international"] { --cat-color: var(--tok-diplomacy_international-color); --cat-bg: var(--tok-diplomacy_international-bg); }
+[data-category="trade_economics"] { --cat-color: var(--tok-trade_economics-color); --cat-bg: var(--tok-trade_economics-bg); }
+[data-category="domestic_politics"] { --cat-color: var(--tok-domestic_politics-color); --cat-bg: var(--tok-domestic_politics-bg); }
+[data-category="migration_society"] { --cat-color: var(--tok-migration_society-color); --cat-bg: var(--tok-migration_society-bg); }
+[data-category="society_culture"] { --cat-color: var(--tok-society_culture-color); --cat-bg: var(--tok-society_culture-bg); }
+[data-category="technology_media"] { --cat-color: var(--tok-technology_media-color); --cat-bg: var(--tok-technology_media-bg); }
+[data-category="energy_environment"] { --cat-color: var(--tok-energy_environment-color); --cat-bg: var(--tok-energy_environment-bg); }
+[data-category="additional_coverage"] { --cat-color: var(--tok-additional_coverage-color); --cat-bg: var(--tok-additional_coverage-bg); }
+
+  :root {
+    --bg: #e8dfc9;
+    --bg-elevated: #fffbf2;
+    --text: #1c1712;
+    --text-muted: #5f5240;
+    --border: #cdb98d;
+    --masthead-accent: #8f2c22;
+    --accent2: #a8702f;
+    --pill-bg: #fffbf2;
+    --pill-text: #1c1712;
+    --pill-border: #cdb98d;
+    --chip-selected-text: #ffffff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b1815;
+      --bg-elevated: #242019;
+      --text: #f1ebe0;
+      --text-muted: #b6ac98;
+      --border: #3c3527;
+      --masthead-accent: #df6f5f;
+      --accent2: #dba75c;
+      --pill-bg: #242019;
+      --pill-text: #f1ebe0;
+      --pill-border: #3c3527;
+      --chip-selected-text: #2a1210;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1b1815;
+    --bg-elevated: #242019;
+    --text: #f1ebe0;
+    --text-muted: #b6ac98;
+    --border: #3c3527;
+    --masthead-accent: #df6f5f;
+    --accent2: #dba75c;
+    --pill-bg: #242019;
+    --pill-text: #f1ebe0;
+    --pill-border: #3c3527;
+    --chip-selected-text: #2a1210;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Assistant", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  
+  .top-nav {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 0.65rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .top-nav-logo-link { display: flex; align-items: center; }
+  .top-nav-logo { height: 56px; width: auto; display: block; }
+  .top-nav-links { display: flex; align-items: center; gap: 1.1rem; }
+  .top-nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .top-nav-link:hover {
+    color: var(--masthead-accent);
+    text-decoration: underline;
+  }
+
+  .category-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: .55rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+  }
+  /* Only the category pills scroll horizontally (flex:1 + min-width:0 lets
+     this shrink below its content width inside the flex row, which is what
+     actually makes overflow-x kick in) - .toggle-all-btn sits outside this
+     scrollable area as a fixed sibling, so it's always visible without
+     having to scroll the pill list first, even on a many-category day. */
+  .category-nav-links {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  .category-nav-link {
+    flex-shrink: 0;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    border: 1px solid var(--pill-border);
+  }
+  .category-nav-link:hover { color: var(--masthead-accent); border-color: var(--masthead-accent); }
+  .toggle-all-btn {
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid var(--pill-border);
+    border-radius: 999px;
+    padding: .3rem .7rem;
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .toggle-all-btn:hover { color: var(--masthead-accent); border-color: var(--masthead-accent); }
+
+  .masthead {
+    background: var(--bg-elevated);
+    border-bottom: 3px solid var(--masthead-accent);
+    padding: 2.75rem 1.5rem 2.25rem;
+  }
+  .masthead-inner { max-width: 44rem; margin: 0 auto; }
+  .eyebrow {
+    margin: 0 0 .5rem;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--masthead-accent);
+    text-transform: uppercase;
+  }
+  .report-title { margin: 0 0 1.5rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.01em; }
+  .revision-note { margin: -1rem 0 1.5rem; font-size: .85rem; color: var(--text-muted); font-style: italic; }
+  .sources-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+  .sources-label { font-size: .85rem; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+  .sources-pills { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; }
+  .sources-pills li {
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    color: var(--pill-text);
+    padding: .35rem .85rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 500;
+  }
+
+  .report-body {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.25rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .topic-section {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .9rem;
+    padding: 1.5rem 1.6rem 1.65rem;
+    border-inline-start: 5px solid var(--cat-color);
+  }
+  /* Subtle featured-item bleed for wide-reach topics (source_count>=3 or
+     language_count>=2) - the negative inline margin is symmetric (both
+     sides), so a prominent card stays centered under narrower neighbors
+     above/below it rather than shifting to one side; padding-inline is
+     bumped by the same amount pulled out by the margin, so the actual
+     text column still lines up with regular cards, not just the card box. */
+  .topic-section--prominent {
+    margin-inline: -.75rem;
+    padding-inline: 2.35rem;
+  }
+  .topic-section--prominent .section-title { font-size: 1.45rem; }
+
+  .section-header { cursor: pointer; }
+  .section-header:hover .section-title { color: var(--masthead-accent); }
+  .topic-meta { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+  .category-dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--cat-color); flex-shrink: 0; }
+  .category-label {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--cat-color);
+    background: var(--cat-bg);
+    padding: .2rem .6rem;
+    border-radius: 999px;
+  }
+  .coverage-badge { font-size: .72rem; color: var(--text-muted); }
+  .section-title-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .section-title { margin: 0; font-size: 1.3rem; font-weight: 700; line-height: 1.4; transition: color .15s ease; }
+  .expand-chevron {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border);
+    color: var(--text-muted);
+    /* Rotation is purely vertical (180deg <-> 0deg) - never left/right - so
+       it reads identically in RTL and LTR, unlike a sideways-pointing chevron. */
+    transform: rotate(180deg);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .section-header:hover .expand-chevron { background: var(--pill-bg); }
+  .section-header[aria-expanded="false"] .expand-chevron { transform: rotate(0deg); }
+  .section-body { margin-top: .75rem; }
+  .comparison-text { margin: 0 0 1rem; font-size: 1rem; color: var(--text); line-height: 1.85; }
+  .section-sources {
+    margin: 0;
+    font-size: .82rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: .75rem;
+  }
+  .section-sources b { color: var(--text); font-weight: 600; }
+
+  .section-actions { position: relative; margin-top: .6rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .share-link-btn {
+    background: none;
+    border: none;
+    padding: .2rem .3rem;
+    margin: 0;
+    font: inherit;
+    font-size: .78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: .4rem;
+    transition: background .15s ease, color .15s ease;
+  }
+  .share-link-btn:hover { background: var(--pill-bg); color: var(--masthead-accent); }
+  .citations-toggle {
+    background: none;
+    border: none;
+    padding: .2rem .3rem;
+    margin: 0;
+    font: inherit;
+    font-size: .78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    border-radius: .4rem;
+    transition: background .15s ease, color .15s ease;
+  }
+  .citations-toggle:hover { background: var(--pill-bg); color: var(--masthead-accent); }
+  .chevron-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border);
+    font-size: .65rem;
+    line-height: 1;
+    transition: transform .15s ease;
+  }
+  .citations-toggle[aria-expanded="true"] .chevron-circle { transform: rotate(180deg); }
+  .citations-popup {
+    position: absolute;
+    top: 100%;
+    inset-inline-start: 0;
+    z-index: 10;
+    margin-top: .4rem;
+    width: max-content;
+    min-width: 14rem;
+    max-width: min(26rem, 100%);
+    max-height: 14rem;
+    overflow-y: auto;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    padding: .6rem .8rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  }
+  .citations-popup ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    /* Citation lines are almost entirely Latin/numeric (newspaper name, date,
+       page, headline) - only the page-label word is in the page's own script.
+       Forcing ltr here keeps each line in one predictable reading order
+       instead of letting the surrounding RTL page bidi-reorder the mixed
+       script segments (this is applied to the list, not .citations-popup
+       itself, so the popup's own inset-inline-start positioning still
+       follows the real page direction). */
+    direction: ltr;
+    text-align: left;
+  }
+  .citations-popup li { font-size: .8rem; color: var(--text); line-height: 1.5; }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 2cm 1.8cm;
+      @bottom-center { content: counter(page) " / " counter(pages); font-size: 9px; color: #888; }
+    }
+  :root {
+    --bg: #e8dfc9 !important;
+    --bg-elevated: #fffbf2 !important;
+    --text: #1c1712 !important;
+    --text-muted: #5f5240 !important;
+    --border: #cdb98d !important;
+    --masthead-accent: #8f2c22 !important;
+    --accent2: #a8702f !important;
+    --pill-bg: #fffbf2 !important;
+    --pill-text: #1c1712 !important;
+    --pill-border: #cdb98d !important;
+    --chip-selected-text: #ffffff !important;
+    --tok-security_conflict-color: #8a3324 !important;
+    --tok-security_conflict-bg: #f7e6e2 !important;
+    --tok-diplomacy_international-color: #2a5b8a !important;
+    --tok-diplomacy_international-bg: #e3edf5 !important;
+    --tok-trade_economics-color: #8a6114 !important;
+    --tok-trade_economics-bg: #faf1dd !important;
+    --tok-domestic_politics-color: #5c3d82 !important;
+    --tok-domestic_politics-bg: #f0e9f6 !important;
+    --tok-migration_society-color: #1f6f76 !important;
+    --tok-migration_society-bg: #e6f3f2 !important;
+    --tok-society_culture-color: #a5457a !important;
+    --tok-society_culture-bg: #f8e8f0 !important;
+    --tok-technology_media-color: #3d6b3d !important;
+    --tok-technology_media-bg: #e9f2e6 !important;
+    --tok-energy_environment-color: #7a6a1a !important;
+    --tok-energy_environment-bg: #f5f0dd !important;
+    --tok-additional_coverage-color: #6b6560 !important;
+    --tok-additional_coverage-bg: #efece6 !important;
+  }
+    body { background: #fff; }
+    .top-nav { display: none; }
+    .category-nav { display: none; }
+    /* The on-screen column of sections is a flex container (gap between cards). WeasyPrint lays a flex container
+       out again for every page it spans, so PDF time grew with the square of the number of sections (measured
+       2026-11-16: 50 sections took 209 s per language, 5 s with this rule). In print the sections are ordinary
+       blocks and the gap becomes a bottom margin. The screen layout is untouched. */
+    .report-body { display: block; }
+    .report-body > .topic-section { margin-bottom: 1.5rem; }
+    .report-body > .topic-section:last-child { margin-bottom: 0; }
+    /* .section-actions used to be display:none outright (it only ever held the
+       share-link button, meaningless on paper) - but it's also the citations
+       toggle+popup's containing element, so hiding it wholesale silently hid
+       the citations fix below too (caught via an actual PDF-text check, not
+       just reading the CSS - the popup's [hidden] override alone did nothing
+       while its ancestor stayed display:none). Now only the share button is
+       hidden; the container itself switches to a plain block flow so the
+       citations toggle-label and popup stack vertically under it. */
+    .section-actions { display: block; }
+    .share-link-btn { display: none; }
+    /* PDF is generated once from the default (all-expanded) HTML string, so
+       this only guards against someone printing the live page in a browser
+       after collapsing sections there - the body must never be hidden in print. */
+    .section-body[hidden] { display: block !important; }
+    .expand-chevron { display: none; }
+    .section-header { cursor: default; }
+    /* Same reasoning as .section-body above: the citations popup is only ever
+       un-hidden by the click-handler JS below, and WeasyPrint (which renders
+       the PDF from this same HTML string) never runs JS - so without this,
+       per-article citations would never appear in the PDF, only the plain
+       "Sources: X, Y, Z" line rendered elsewhere in the section. Forcing it
+       visible here does not touch the on-screen [hidden] toggle behavior,
+       since this rule only applies inside @media print. */
+    .citations-toggle { cursor: default; pointer-events: none; }
+    .citations-toggle .chevron-circle { display: none; }
+    .citations-popup[hidden] {
+      display: block !important;
+      position: static;
+      width: auto;
+      max-width: none;
+      max-height: none;
+      overflow: visible;
+      box-shadow: none;
+      border: none;
+      background: none;
+      margin: .3rem 0 0;
+      padding: 0;
+    }
+  }
+
+  
+  .site-footer {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    font-size: .8rem;
+  }
+  .footer-link { color: var(--text-muted); text-decoration: none; }
+  .footer-link:hover { color: var(--masthead-accent); text-decoration: underline; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--masthead-accent);
+    outline-offset: 2px;
+  }
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border, var(--border));
+    background: var(--pill-bg, var(--bg-elevated));
+    color: var(--pill-text, var(--text));
+    cursor: pointer;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  /* border-color only, not the icon's `color` - measured contrast: --accent2
+     against the light pill background is 4.05:1, clearing the 3:1 minimum
+     for a non-text UI element (this border) but short of the 4.5:1 normal-
+     text minimum, so it's not used for the icon glyph itself (which stays
+     --masthead-accent, already verified safe everywhere, on hover too). */
+  .theme-toggle:hover { color: var(--masthead-accent); border-color: var(--accent2); }
+  .theme-toggle-icon { display: none; }
+  .theme-toggle .icon-moon { display: inline; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: inline; }
+  }
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+  :root[data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
+  /* "Contact" dropdown (added 2026-10-08) - built on native <details>/
+     <summary> (see contact_menu_html()), styled here so every page type
+     that injects shared_chrome_css() gets it without a separate per-page
+     CSS edit (the exact kind of page this project has historically missed -
+     see CLAUDE.md on Contact/Advanced filter once forgotten on the
+     homepage/archive, which build their own nav/CSS separately). */
+  .contact-menu { position: relative; }
+  .contact-menu summary { list-style: none; cursor: pointer; }
+  .contact-menu summary::-webkit-details-marker { display: none; }
+  .contact-menu-popup {
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    margin-top: .4rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 9rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    padding: .4rem;
+    z-index: 50;
+  }
+  .contact-menu-popup a {
+    padding: .4rem .6rem;
+    border-radius: .35rem;
+    font-size: .82rem;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .contact-menu-popup a:hover { background: var(--bg); color: var(--masthead-accent); }
+  @media print {
+    .site-footer { display: none; }
+    .theme-toggle { display: none; }
+    .contact-menu { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a class="top-nav-logo-link" href="../index.html" aria-label="Daily Geopolitics - home"><img class="top-nav-logo" src="../assets/images/MS_Logo.png" alt=""></a>
+    <div class="top-nav-links">
+      
+      <a class="top-nav-link" href="archive.html">← All reports</a>
+      <a class="top-nav-link" href="filter.html">Advanced filter</a>
+      <a class="top-nav-link" href="trends.html">Trends</a>
+      <a class="top-nav-link top-nav-lang-link" href="../he/report_2026-12-01_he.html">עברית</a>
+      <a class="top-nav-link top-nav-lang-link" href="../de/report_2026-12-01_de.html">Deutsch</a>
+      <a class="top-nav-link" href="report_2026-12-01_en.pdf">⬇ Download PDF</a>
+      <details class="contact-menu">
+      <summary class="top-nav-link">Contact</summary>
+      <div class="contact-menu-popup" role="menu">
+        <a role="menuitem" href="mailto:meir@meirshemesh.com">Email</a>
+        <a role="menuitem" href="https://meirshemesh.com" target="_blank" rel="noopener">Website</a>
+        <a role="menuitem" href="https://www.linkedin.com/in/meir-shemesh-a18633aa/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </details>
+    <script>
+      document.addEventListener("click", function (e) {
+        document.querySelectorAll("details.contact-menu[open]").forEach(function (d) {
+          if (!d.contains(e.target)) d.removeAttribute("open");
+        });
+      });
+    </script>
+      <button type="button" class="theme-toggle" onclick="__toggleTheme()" aria-label="Dark mode" aria-pressed="false"><span class="theme-toggle-icon icon-sun" aria-hidden="true">☀</span><span class="theme-toggle-icon icon-moon" aria-hidden="true">☾</span></button>
+    </div>
+  </nav>
+
+  <nav class="category-nav">
+    <div class="category-nav-links"><a class="category-nav-link" href="#section-8097">Security &amp; Conflict</a><a class="category-nav-link" href="#section-8108">Diplomacy &amp; International Relations</a><a class="category-nav-link" href="#section-8089">Trade &amp; Economics</a><a class="category-nav-link" href="#section-8103">Domestic Politics</a><a class="category-nav-link" href="#section-8092">Migration &amp; Society</a><a class="category-nav-link" href="#section-8095">Society &amp; Culture</a><a class="category-nav-link" href="#section-8091">Technology &amp; Media</a><a class="category-nav-link" href="#section-8107">Energy &amp; Environment</a><a class="category-nav-link" href="#section-8122">Additional Coverage</a></div>
+    <button class="toggle-all-btn" type="button">Expand all / Collapse all</button>
+  </nav>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="eyebrow">Daily Geopolitics</p>
+      <h1 class="report-title">Daily Geopolitics Report - Tuesday, December 01, 2026</h1>
+      <div class="sources-row">
+        <span class="sources-label">Sources covering today:</span>
+        <ul class="sources-pills"><li>Die Welt</li><li>Los Angeles Times</li><li>The Washington Post</li></ul>
+      </div>
+    </div>
+  </header>
+  <main class="report-body">
+
+      <section class="topic-section topic-section--prominent" id="section-8097" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8097">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">3 sources · 2 languages</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Gaza ceasefire and international stabilization force</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8097">
+          <p class="comparison-text">All three outlets cover Israel&#x27;s approval of a pilot deployment of the International Stabilization Force in Gaza, but each emphasizes a different angle. Die Welt frames the decision primarily through Israeli domestic politics, linking it to Netanyahu&#x27;s stalled coalition talks with opposition leader Eisenkot while stressing that Israel&#x27;s unwavering goal remains Hamas&#x27;s disarmament. Los Angeles Times, in a report by Matthew Lee and Samy Magdy, foregrounds the international oversight perspective, noting that Board of Peace officials briefed the UN and Trump that both Hamas and Israel share blame for delays, and quoting a direct appeal urging Israel to actually enable the mechanisms meant to make disarmament permanent, a notably more critical tone toward both parties. The Washington Post centers on the Trump administration&#x27;s reaction, describing the limited deployment as welcome progress while cautioning that reconstruction and a fuller Israeli withdrawal remain unresolved, underscoring the condition that no rebuilding will begin until Hamas is disarmed and the Strip demilitarized. Together, the coverage moves from Die Welt&#x27;s focus on Israeli internal politics, to The Washington Post&#x27;s emphasis on American caution, to the Los Angeles Times&#x27;s spotlight on international frustration with implementation delays.</p>
+          <p class="section-sources">Sources: <b>Die Welt, Los Angeles Times, The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8097" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8097">
+            Citations (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8097" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 5</li>
+            <li>Los Angeles Times, Dec 1, 2026, p. 4</li>
+            <li>The Washington Post, Dec 1, 2026, p. 13</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section topic-section--prominent" id="section-8098" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8098">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">3 sources · 2 languages</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Russia-Ukraine war: front, diplomacy and sanctions</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8098">
+          <p class="comparison-text">Coverage of this topic ranges from relaying Russia&#x27;s official justification to on-the-ground reporting and an outright call for Western military escalation. Die Welt alone offers two contrasting angles: one piece simply conveys Russian Foreign Minister Sergey Lavrov&#x27;s claim, unchallenged in the text, that Europe alone caused the war by treating Ukraine as an &quot;anti-Russian bridgehead&quot; since 1991 and by sabotaging the Minsk agreements; a separate signed report from the front near Pokrovsk by Florian Sädler documents the suffering of wounded soldiers while noting that talks in Abu Dhabi are stalling and that Russia reportedly intends to &quot;flatten&quot; Ukraine over winter before negotiating seriously in spring, a portrayal that implicitly undercuts Lavrov&#x27;s framing. The Los Angeles Times, in reporting by Hanna Arhirova and Barry Hatton, sticks to factual reporting on continued Russian strikes against Ukrainian energy infrastructure ahead of an EU-NATO gathering, reinforcing Russia&#x27;s role as aggressor by also citing a U.N. report on mass unlawful seizure of residential property in occupied territories. By contrast, in a column for The Washington Post, Max Boot takes an explicitly argumentative stance, urging NATO to &quot;close the skies&quot; over Ukraine by shooting down Russian missiles and drones within Ukrainian territory, arguing that the risk of escalation is minimal compared to the military and symbolic benefits, especially given the Trump administration&#x27;s reluctance to back Kyiv. Together the sources span from amplifying Moscow&#x27;s official narrative, through sober documentation of suffering and destruction, to a direct public push for bolder Western military action.</p>
+          <p class="section-sources">Sources: <b>Die Welt, Los Angeles Times, The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8098" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8098">
+            Citations (4)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8098" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 3 — "Russlands Außenminister: Europa schuld am Ukraine-Krieg"</li>
+            <li>Die Welt, Dec 1, 2026, p. 6 — "Besuch an der Front: Ein Soldat…"</li>
+            <li>Los Angeles Times, Dec 1, 2026, p. 2</li>
+            <li>The Washington Post, Dec 1, 2026, p. 19</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section topic-section--prominent" id="section-8103" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8103">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">3 sources · 2 languages</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Spanish election: right-wing victory and end of Sánchez era</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8103">
+          <p class="comparison-text">Coverage of the Spanish election and the end of Pedro Sánchez&#x27;s government splits along clear interpretive lines. Die Welt offers the most detailed factual reporting on Vox&#x27;s surge and the difficulties of forming a PP-Vox coalition, but also carries two distinct opinion angles: a piece by Till Henniges arguing that a right-wing government would pull Spain back into the European mainstream, with a tougher stance on China and closer ties to Washington and Israel, and a column by Ulf Poschardt insisting that Europe is not shifting &quot;to the right&quot; but simply returning to &quot;common sense&quot; after years of failed left-wing migration policy, praising figures like Meloni, Frederiksen, and Feijóo as the new pragmatic mainstream. Los Angeles Times, in a report by Sam McNeil, frames the result through the lens of far-right leaders across Europe celebrating it as proof of a continent-wide nationalist wave, emphasizing the continued decline of the European left as center-right parties increasingly ally with the far right. The Washington Post provides the widest range of perspectives: Anthony Faiola warns that Sánchez&#x27;s fall signals volatility threatening incumbents ahead of a high-stakes election year in France, Italy, and Poland; a separate profile by Taz Ali introduces Alberto Núñez Feijóo as the presumptive next prime minister and details the expected coalition negotiations with Vox; another analysis links Spain&#x27;s turn to upheavals in Hungary and Serbia, quoting Marine Le Pen&#x27;s claim of a sweeping &quot;patriotic wave&quot; while noting that leaders like Meloni may be better positioned to withstand such pressures; and finally, an unsigned editorial pushes back against the populist framing altogether, arguing that Spain&#x27;s People&#x27;s Party can tackle housing shortages and economic stagnation through free-market reform without capitulating to populist nationalism, pointing to Sweden as a parallel model.</p>
+          <p class="section-sources">Sources: <b>Die Welt, Los Angeles Times, The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8103" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8103">
+            Citations (8)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8103" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 1 — "Rechtsbündnis triumphiert in Spanien – Sánchez…"</li>
+            <li>Die Welt, Dec 1, 2026, p. 1 — "Europa rutscht nicht nach rechts, sondern…"</li>
+            <li>Die Welt, Dec 1, 2026, p. 5 — "Das Ende der Ära Sánchez in…"</li>
+            <li>Los Angeles Times, Dec 1, 2026, p. 2</li>
+            <li>The Washington Post, Dec 1, 2026, p. 1 — "Is change in Spain a sign…"</li>
+            <li>The Washington Post, Dec 1, 2026, p. 13 — "What to know about the man…"</li>
+            <li>The Washington Post, Dec 1, 2026, p. 14 — "Spanish turn follow historic upheaval in…"</li>
+            <li>The Washington Post, Dec 1, 2026, p. 18 — "Spain’s free market opportunity"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section topic-section--prominent" id="section-8096" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8096">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">2 sources · 2 languages</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Iran&#x27;s use of Starlink amid US tensions</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8096">
+          <p class="comparison-text">Both articles trace back to the same investigative report by The Washington Post, but they differ in scope. The Washington Post piece itself, bylined by Mohamad El Chamaa and Tara Copp, is a detailed factual account that centers on Iran&#x27;s assertion that Starlink equipment seized from US forces constitutes legitimate &quot;spoils of war,&quot; and situates this within the broader congressional scrutiny now facing SpaceX and Elon Musk over the alleged use of Starlink in attacks on American troops. Die Welt, drawing directly on that Washington Post reporting, offers a condensed version focused narrowly on the core fact that Iran reportedly used Starlink in strikes on US forces and that this angered Musk, functioning essentially as a brief relay of the American scoop for a German-language audience rather than adding independent analysis or a new angle.</p>
+          <p class="section-sources">Sources: <b>Die Welt, The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8096" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8096">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8096" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 3</li>
+            <li>The Washington Post, Dec 1, 2026, p. 15</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8088" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8088">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Houthi insurgency in Yemen</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8088">
+          <p class="comparison-text">Only one source covers this topic. In an interview conducted by Daniel-Dylan Böhmer, Die Welt presents Yemen&#x27;s Foreign Minister Afrah al-Zouba, who frames the Houthi insurgency not as a purely internal Yemeni conflict but as an escalating international threat, pointing to attacks on shipping, Iranian arms supplies to the militia, and the ongoing siege of Taiz. Her appeal is for international pressure to lift the blockade and curb Iran&#x27;s support, casting the war as a matter of global maritime security rather than a localized civil conflict.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8088" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8088">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8088" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 5</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8089" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8089">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">German defense industry and Rheinmetall</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8089">
+          <p class="comparison-text">This topic is covered only by Die Welt, in an article bylined to Benedikt Fuest and Holger Zschäpitz. Their piece strikes a more sober note than the prevailing boom narrative around German defense stocks: Rheinmetall&#x27;s chief executive walked back the company&#x27;s 2030 revenue and margin targets amid a price dispute with Berlin over the Boxer armored vehicle contract. The authors stress that surging demand for weapons does not automatically translate into profits, since the German state acts simultaneously as Rheinmetall&#x27;s biggest customer and as a tough price negotiator, a built-in tension that tempers the high expectations surrounding the defense boom.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8089" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8089">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8089" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 9</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8090" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8090">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Iran-Israel-US: strike considerations and diplomacy</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8090">
+          <p class="comparison-text">This topic is covered by a single source. The Los Angeles Times, in an article bylined by Samy Magdy and Aamer Madhani, reports that Netanyahu sought American authorization to strike Iran and that Israel was &quot;a step away&quot; from launching the attack this week, but that the Trump administration discouraged the move out of concern it could reignite a destabilizing war and send energy prices spiking. The article also foregrounds a domestic political angle, tying Netanyahu&#x27;s push for a strike to his own political survival at home, framing the episode not just as a security question but as one entangled with a leader&#x27;s personal political incentives.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8090" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8090">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8090" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 1, 2026, p. 4</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8091" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8091">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Technology &amp; Media</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Musk&#x27;s satellite mega-project and AI space race</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8091">
+          <p class="comparison-text">Coverage of this topic currently comes from a single source. In a byline piece, Gerhard Hegmann reports for Die Welt on the FCC&#x27;s approval of Elon Musk&#x27;s sweeping &quot;Starmind&quot; project, which envisions up to a million satellites by 2040 functioning as an orbital AI computing network. The article frames the venture through the official justification that such infrastructure is &quot;crucial to preserving America&#x27;s leading position in artificial intelligence,&quot; but it does not simply relay that framing uncritically: it also highlights fierce pushback from competitors and scientists who warn of serious astronomical and environmental risks posed by satellite constellations of this scale. The result is a relatively balanced account that juxtaposes the geopolitical rationale for the project with the costs and controversy surrounding it, though without another source to compare it against.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8091" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8091">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8091" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 12</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8092" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8092">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Migration &amp; Society</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">European migration policy: UK, Rwanda deportations and left-right debate</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8092">
+          <p class="comparison-text">Both pieces appear in Die Welt but address quite different facets of the European migration debate. In an unsigned-style factual report, Claudia Wanner documents how stricter visa rules under Britain&#x27;s Labour government have pushed net migration to its lowest level in nearly three decades, presenting the data alongside divided expert opinion on the economic consequences and noting a gap between actual trends and public perception. By contrast, in her column in Die Welt, Anna Schneider shifts to the German and EU context, attacking Robert Habeck and the SPD for what she portrays as moralizing opposition to a planned EU deportation center in Rwanda, arguing that moral politics must also reckon with the costs of inaction and the failures of existing deportation policy. Where Wanner&#x27;s report frames restrictive migration policy as a measurable, technocratic success story in Britain, Schneider&#x27;s opinion piece is an explicitly value-laden intervention in Germany&#x27;s domestic political fight over how to handle migration and deportations.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8092" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8092">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8092" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 6 — "Großbritannien auf dem Weg zur Netto-Null-Migration"</li>
+            <li>Die Welt, Dec 1, 2026, p. 7 — "Robert Habeck und die Moral des…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8093" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8093">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Technology &amp; Media</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">European digital sovereignty vs US tech dependence</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8093">
+          <p class="comparison-text">Both articles come from Die Welt and address the same broader push for European digital sovereignty, but each covers a distinct case, so there is no overlap. In his piece, Kristian Frigelj reports how security authorities in North Rhine-Westphalia are quietly abandoning the American firm Palantir&#x27;s &quot;Gotham&quot; software in favor of a German alternative from Celonis, framing this as part of a wider unease over figures like Peter Thiel and Elon Musk using technological dependence as geopolitical leverage, quoting the stark warning that &quot;we are experiencing directly and immediately how these dependencies are being deployed as instruments of power politics.&quot; In his article, Benedikt Fuest examines the EU&#x27;s new Quantum Act, emphasizing the bloc&#x27;s stated determination not to repeat its earlier failures in artificial intelligence and cloud computing, this time by funding commercial-stage quantum development domestically and mandating that public procurement favor EU-controlled providers over foreign firms from both the United States and China. Where Frigelj&#x27;s report illustrates the security-institutional dimension of the trend through a concrete local case, Fuest&#x27;s covers the systemic, industrial-policy dimension at the EU level, and together they show Die Welt tracking Europe&#x27;s drive for technological independence closely and critically from multiple angles.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8093" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8093">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8093" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 4 — "Leise Abkehr von der Palantir-Software in…"</li>
+            <li>Die Welt, Dec 1, 2026, p. 9 — "EU will frühere Fehler beim Quantencomputer…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8094" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8094">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">BSW party congress: internal split over Russia and AfD</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8094">
+          <p class="comparison-text">Both pieces come from Die Welt and cover the same BSW party congress in Dresden, but they foreground different fault lines behind the wave of resignations. The article bylined by Leander F. Badura frames the crisis around the party&#x27;s relationship to the AfD, reporting that a motion for clearer distancing from the far-right party was voted down and quoting disillusioned members who feel the BSW &quot;is no longer the party it was founded as.&quot; The second, unsigned article, presented as Die Welt&#x27;s institutional reporting, instead centers on Sahra Wagenknecht&#x27;s own congress speech, in which she referred to the Ukrainian government as the &quot;regime in Kiev&quot; and warned against growing anti-Russian sentiment, drawing a comparison to how Jews are discussed in Germany that itself became a flashpoint. Where the first article frames the internal rupture as a strategic dispute over positioning toward the far right, the second frames it as a dispute over Russia-friendly rhetoric seen by some members as crossing a line.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8094" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8094">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8094" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 2 — "Und dann springt das BSW ins…"</li>
+            <li>Die Welt, Dec 1, 2026, p. 3 — "Wagenknecht-Rede auf BSW-Parteitag löst Austritte aus"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8095" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8095">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Society &amp; Culture</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Political Islam and Muslim Brotherhood in Germany</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8095">
+          <p class="comparison-text">This topic is covered by a single source: in a column in Die Welt, Ahmad Mansour argues that Germany avoids naming and confronting legalistic political Islam and the Muslim Brotherhood out of fear of being accused of Islamophobia, thereby allowing Islamist networks to expand their influence through institutions while silencing legitimate warnings. He frames this as endangering liberal Muslims, ex-Muslims, and Jews in particular. Since no other outlet addresses the topic, there is no competing frame to contrast, but it is worth noting that this is a signed opinion piece reflecting Mansour&#x27;s personal stance rather than Die Welt&#x27;s institutional position, and his central claim is that political Islam is dangerous precisely because it works quietly through founding associations and patiently waiting to be let into institutions, not through overt violence.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8095" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8095">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8095" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 7</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8099" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8099">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">German public broadcasting reform and efforts to block AfD</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8099">
+          <p class="comparison-text">Both pieces appear in Die Welt, written by two different columnists who converge on a shared critical stance toward Germany&#x27;s planned reform allowing broadcasting treaties to take effect even without unanimous approval from all sixteen states, a measure designed to bypass a potential veto from an AfD-led Saxony-Anhalt. In his column, Christoph Lemmer frames the move as an unwitting admission of a deep systemic crisis, arguing that the public broadcasting system has become a kind of quasi-executive power with excessive enforcement authority, and that circumventing Saxony-Anhalt does not protect the system but actually accelerates its disintegration. In a separate column, Ulf Poschardt goes further, directly accusing public broadcasting itself of systemic bias, describing it as a &quot;red-green think tank&quot; uninterested in dissenting views, and arguing that shielding the system from reform via a change in voting rules undermines democratic principles themselves, which he calls the &quot;creeping abolition of democracy.&quot; While Lemmer emphasizes the structural danger of concentrated regulatory power, Poschardt centers his critique on the political slant of broadcasting content itself, yet both converge on the view that the anti-AfD reform exposes a deeper crisis rather than resolving one.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8099" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8099">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8099" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 7 — "Unfreiwilliges Eingeständnis einer existenziellen Systemkrise"</li>
+            <li>Die Welt, Dec 1, 2026, p. 7 — "Die schleichende Abschaffung der Demokratie"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8100" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8100">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">German fiscal policy and public debt</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8100">
+          <p class="comparison-text">This topic is covered by only a single source. In Die Welt, Michael Höfling publishes an open letter from entrepreneur Andrea Thoma-Böck to Chancellor Merz, in which she warns that Germany&#x27;s rising public debt and worsening economic conditions cannot be sustained. Rather than neutral institutional reporting, this is a pointed, personal appeal directly to the chancellor, arguing that debt-financed &quot;special funds&quot; meant for infrastructure investment are failing to generate genuine investment and are instead consuming the economic substance built by earlier generations while mortgaging the future of today&#x27;s children. Since no other articles address this topic, there is no cross-source comparison to draw, only Thoma-Böck&#x27;s critical stance as conveyed in Höfling&#x27;s piece.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8100" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8100">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8100" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 9</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8101" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8101">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Migration &amp; Society</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Ukrainian crime suspects in Austria and public anger</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8101">
+          <p class="comparison-text">This topic is covered by a single source. In a column in Die Welt, Christoph B. Schiltz portrays Vienna as having become a veritable &quot;Eldorado&quot; for Ukrainians suspected of corruption and economic crime, arguing that Austrian courts routinely reject Ukraine&#x27;s extradition requests by citing unsafe prison conditions there. He frames this pattern as fueling growing public anger and rising tension with local residents, though with no other outlet covering the story, there is no competing angle or comparison to draw.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8101" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8101">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8101" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 6</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8102" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8102">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Constitutional challenges against radical parties in Germany</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8102">
+          <p class="comparison-text">This topic is covered by a single source. In an article in Die Welt, Nikolaus Doll reports that figures within the CDU/CSU are preparing to use every available legal and constitutional avenue, including court challenges, to block laws passed by AfD- or Die Linke-led state governments that they consider unconstitutional. The piece frames this purely as a domestic German political and legal maneuver, focused on the conservative bloc&#x27;s strategy against radical parties at both ends of the spectrum, with no international or cross-border dimension.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8102" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8102">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8102" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 1</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8104" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8104">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Russian sabotage and Black Sea/European security</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8104">
+          <p class="comparison-text">All three articles on this topic appear in Die Welt, yet each approaches the Russian threat to European security from a distinct angle. In his column, Clemens Wergin cites a new IISS study to argue that Russian sabotage attacks across Europe, particularly targeting Germany, Poland and the Baltic states, have surged sharply and taken on the character of an &quot;unconventional war,&quot; with a growing willingness to risk civilian casualties, while criticizing Europe&#x27;s failure to achieve sufficient deterrence. In a separate piece, Carolina Drüten and Philip Volkmann-Schluck present the views of Romanian Foreign Minister Dan Neculăescu, who narrows the focus to a specific theater, the Black Sea, where he says Russia is destabilizing the region through drone attacks, sea mines and shipping attacks, and calls for stronger joint NATO-EU action and a permanent US military presence in Romania, framing Romania as &quot;vulnerable&quot; rather than simply weak. By contrast, Berthold Seewald contributes a historical-depth angle, revisiting the 1939/40 Soviet-Finnish Winter War and arguing that Stalin&#x27;s traumatic experience of that defeat helps explain the Kremlin&#x27;s fierce reaction to Finland&#x27;s 2023 NATO accession and its continued military buildup near the border today. Together, the three pieces build a layered picture in Die Welt of a multidimensional Russian threat: a continent-wide sabotage campaign, a concrete regional flashpoint in the Black Sea, and a historical lens for understanding Russia&#x27;s current behavior.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8104" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8104">
+            Citations (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8104" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 1 — "Zahl der Sabotageakte in Europa steigt"</li>
+            <li>Die Welt, Dec 1, 2026, p. 6 — "„Wir sind dort verwundbar“"</li>
+            <li>Die Welt, Dec 1, 2026, p. 8 — "Die Mannerheim-Linie"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8105" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8105">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">German housing policy and criticism of Die Linke</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8105">
+          <p class="comparison-text">Only one source covers this topic. In his column in Die Welt, Michael Höfling criticizes the chairwoman of Die Linke for citing a grossly inflated figure on Berlin rental prices during a television appearance, calculating that she overstated the actual value by more than 68 percent. Höfling uses this misstep to make a broader argument: that a party which places housing policy at the center of its platform appears to lack command of the basic facts on its own signature issue, casting doubt on its credibility.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8105" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8105">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8105" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 7</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8106" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8106">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">German healthcare policy on gender transition surgery funding</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8106">
+          <p class="comparison-text">Since only a single source addresses this topic, there is no cross-source comparison to draw, only one columnist&#x27;s stance. In a column in Die Welt, Fatina Keilani argues against automatic statutory health insurance coverage for surgeries that remove healthy organs as part of gender transition, contending that any intervention on a healthy organ requires exceptional justification and that psychological distress alone does not meet that bar. She further frames the issue as a matter of democratic accountability, insisting that such policy should be decided by the elected Bundestag rather than by a closed, unaccountable committee.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8106" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8106">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8106" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 7</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8107" data-category="energy_environment">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8107">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Energy &amp; Environment</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Global fuel and energy markets amid conflicts</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8107">
+          <p class="comparison-text">This topic is covered by a single source, so there is no cross-source debate to compare. In his column in the Los Angeles Times, Alex Longley describes a cautious easing in global fuel markets now that flows through the Strait of Hormuz have resumed and refining capacity has ramped up, but he frames this relief as likely temporary. His emphasis is on the underlying volatility of these markets, warning of a renewed risk of price spikes in 2027 tied to the ongoing conflicts in the Middle East and between Russia and Ukraine, since, as he puts it, the ultimate drivers of such markets are world events that are &quot;inherently unpredictable.&quot;</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8107" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8107">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8107" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 1, 2026, p. 10</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8108" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8108">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">US sanctions on Cuba and humanitarian crisis</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8108">
+          <p class="comparison-text">This topic is covered only by Die Welt, which reports, in unsigned institutional coverage, that WHO director-general Tedros Adhanom Ghebreyesus called on the United States to lift its sanctions on Cuba following a visit to the island, during which he documented a sharp drop in life expectancy and rising infant mortality, which he attributes to the economic crisis and the US oil blockade. As the only source addressing this topic, there is no competing framing to compare, but it is worth noting that the article presents the call to lift sanctions as a humanitarian appeal voiced by a senior international official, rather than as the newspaper&#x27;s own editorial position.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8108" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8108">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8108" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 3</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8109" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8109">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">China&#x27;s aerospace industry challenge to the West</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8109">
+          <p class="comparison-text">This topic is covered by a single source. In his column in The Washington Post, Matthew Lynn warns that China is positioning itself to dominate commercial aerospace through rapid advances in electric and supersonic aircraft, drawing a direct parallel to how Chinese manufacturers overtook Western rivals in the auto industry. Rather than reporting a specific news event, Lynn offers a cautionary analysis, urging Western governments and companies such as Boeing and Airbus to respond urgently through innovation, supportive policy, and possibly even cooperation with China, before another strategically vital industry is lost to Chinese competition.</p>
+          <p class="section-sources">Sources: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8109" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8109">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8109" hidden>
+            <ul>
+            <li>The Washington Post, Dec 1, 2026, p. 19</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8110" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8110">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Trump&#x27;s tariff policy</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8110">
+          <p class="comparison-text">Only one article addresses this topic. In a column in The Washington Post, Scott Lincicome argues that a Democratic-controlled Congress should seize the opportunity to roll back Trump&#x27;s tariffs, contending that pre-election surveys and exit polls consistently showed large majorities of voters opposed to the tariffs, which he says have raised consumer prices and harmed businesses with little legal or economic justification.</p>
+          <p class="section-sources">Sources: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8110" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8110">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8110" hidden>
+            <ul>
+            <li>The Washington Post, Dec 1, 2026, p. 19</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8111" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8111">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Migration &amp; Society</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">US ICE immigration enforcement controversies</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8111">
+          <p class="comparison-text">Both articles come from The Washington Post but cover distinct facets of the ICE enforcement surge, with no overlap between them. The first is an institutional investigative report exposing how Chicago U.S. Attorney Andrew Boutros&#x27;s office allegedly concealed or enabled prosecutorial misconduct before a grand jury in the case against immigration protesters known as the &quot;Broadview Six,&quot; triggering a judicial investigation, resignations, and calls for his removal, framing the story as a breakdown within the law-enforcement apparatus itself amid the administration&#x27;s &quot;Operation Midway Blitz.&quot; The second piece, bylined by Claudia Boyd-Barrett, Maia Rosenfeld, Rae Ellen Bichell, and Bram Sable-Smith, shifts focus entirely to the human toll of enforcement on families, documenting how the detention of immigrant parents disrupts critical medical care for children with chronic or disabling conditions, citing specific cases of deteriorating health, and criticizing ICE for frequently failing to follow its own procedures for accounting for dependents&#x27; welfare. Where the first report centers on prosecutorial and procedural accountability within the justice system, the second foregrounds the medical and emotional harm enforcement inflicts on a particularly vulnerable population.</p>
+          <p class="section-sources">Sources: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8111" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8111">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8111" hidden>
+            <ul>
+            <li>The Washington Post, Dec 1, 2026, p. 6 — "Boutros&#x27;s handling of Chicago ICE case…"</li>
+            <li>The Washington Post, Dec 1, 2026, p. 8 — "ICE detention of parents threatens disabled…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8112" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8112">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Duterte&#x27;s trial at the ICC</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8112">
+          <p class="comparison-text">This topic is covered only by The Washington Post, in an article signed by Sammy Westfall, so there is no cross-source comparison to draw. The piece frames former Philippine president Rodrigo Duterte&#x27;s trial at the International Criminal Court primarily through the eyes of victims&#x27; families from his deadly anti-drug campaign, portraying the proceedings as a long-awaited moment of reckoning and a test case for international accountability, rather than offering a competing institutional or political angle.</p>
+          <p class="section-sources">Sources: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8112" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8112">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8112" hidden>
+            <ul>
+            <li>The Washington Post, Dec 1, 2026, p. 13</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8113" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8113">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Sarkozy&#x27;s conviction in Libya financing case</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8113">
+          <p class="comparison-text">This topic is covered only by Los Angeles Times, in a piece by Thomas Adamson and Nicolas Vaux-Montagny, which offers a straightforward factual report on a Paris appeals court&#x27;s decision to uphold Nicolas Sarkozy&#x27;s conviction and five-year sentence for conspiring to obtain illegal campaign financing from Libyan dictator Moammar Kadafi. The report foregrounds the court&#x27;s finding that Sarkozy &quot;played a leading role, ensuring that his aides went to Libya to seek financial support,&quot; and underscores the historic nature of the ruling, which makes him the first former EU head of state to be jailed. With no other source covering the story, there is no comparative framing to draw out, only this single institutional account of the court&#x27;s reasoning and outcome.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8113" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8113">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8113" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 1, 2026, p. 4</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8114" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8114">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Rebel violence in Colombia</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8114">
+          <p class="comparison-text">This topic is covered only by The Washington Post, in unsigned reporting that frames the violence as a cycle of escalation: President de la Espriella&#x27;s expanded military offensive against Colombia&#x27;s remaining rebel groups has prompted rebel forces to retaliate by attacking military bases with small drones rigged with explosives and improvised rockets. With no other outlet covering the story, there is no competing angle or stance to compare it against.</p>
+          <p class="section-sources">Sources: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8114" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8114">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8114" hidden>
+            <ul>
+            <li>The Washington Post, Dec 1, 2026, p. 13</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8115" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8115">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Society &amp; Culture</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Gulf Arab soft power in culture and Israel-Palestine controversy</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8115">
+          <p class="comparison-text">This topic is covered by a single source, so there is no cross-source contrast to draw, only one outlet&#x27;s framing to describe. In his article for Die Welt, Marcus Woeller examines the appointment of Hoor al-Qasimi, a member of the ruling family of Sharjah, as director of the Venice Biennale. He presents a layered picture: acknowledging her substantial curatorial credentials while also airing criticism of her perceived anti-Israel positions. Woeller situates the appointment within a broader pattern of United Arab Emirates cultural investment, which human rights organizations accuse of functioning as &quot;art-washing,&quot; projecting an image of openness abroad while political dissent and free expression remain tightly restricted at home. The piece thus weaves together questions of artistic merit, the Israel-Palestine controversy surrounding her, and a wider critique of Gulf soft power.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8115" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8115">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8115" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 15</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8116" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8116">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">US policy toward Myanmar&#x27;s military junta</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8116">
+          <p class="comparison-text">Both pieces on this topic appear in The Washington Post as signed contributions rather than institutional reporting, and both reject the idea of US investment engagement with Myanmar&#x27;s junta, though they diverge in emphasis. In his column, Tom Andrews, a former UN special rapporteur, argues that any American engagement with a regime he describes as committing genocide is fundamentally misguided, and calls instead for tougher sanctions and sustained pressure aimed at weakening the junta&#x27;s capacity for violence, explicitly opposing a turn toward investment deals. In a letter responding to that debate, Napas Thein agrees that Washington must not enrich the junta through &quot;investment&quot; projects, but adds a distinction Andrews does not make: engagement is not inherently wrong, so long as it is directed at genuine resistance actors rather than at the regime responsible for the Rohingya crisis. The result is a shared rejection of economic deal-making with the junta, but with Andrews focused on intensifying international pressure on the regime itself, while Thein carves out space for selective cooperation with opposition forces.</p>
+          <p class="section-sources">Sources: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8116" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8116">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8116" hidden>
+            <ul>
+            <li>The Washington Post, Dec 1, 2026, p. 18 — "Myanmar’s atrocities demand consequences"</li>
+            <li>The Washington Post, Dec 1, 2026, p. 18 — "Letter responding to Myanmar engagement editorial"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8117" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8117">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Technology &amp; Media</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">US-China tech rivalry: chips, robotics and export controls</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8117">
+          <p class="comparison-text">All three articles on this topic come from the Los Angeles Times, yet each approaches a different facet of the same US-China tech rivalry. In a piece bylined by Andy Lin, Mackenzie Hawkins and Kari Lindberg, the paper&#x27;s investigative reporting traces how Nvidia&#x27;s restricted, top-tier Blackwell and Hopper chips nonetheless reached Chinese data centers via shell companies and loan collateral, exposing gaps in US export enforcement and the complicity of Chinese financial institutions. A separate article bylined by Foster Wong covers the mirror-image move from Beijing, which is itself now tightening export controls on advanced legged robots and related components on national-security grounds, following similar American restrictions and against the backdrop of China&#x27;s dominant 97% share of global humanoid robot shipments. A third, unsigned report shifts to the political and personal dimension of the story, detailing how Nvidia CEO Jensen Huang faces congressional testimony over fears that sensitive information may have been passed on through his relationship with a suspected Chinese spy, intensifying bipartisan pressure for tighter export controls. Together, the three pieces assemble a layered picture: one exposes a concrete enforcement failure, another shows China turning into a restrictive actor in its own right, and the third highlights the political spotlight now falling on industry leaders themselves.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8117" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8117">
+            Citations (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8117" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 1, 2026, p. 11 — "Nvidia&#x27;s powerful chips surface at China…"</li>
+            <li>Los Angeles Times, Dec 1, 2026, p. 11 — "Beijing curtailing robot exports"</li>
+            <li>Los Angeles Times, Dec 1, 2026, p. 12 — "Huang will testify amid scrutiny over…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8118" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8118">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Kim Jong Un&#x27;s state visit to China</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8118">
+          <p class="comparison-text">Coverage of this topic comes from a single source. In an article bylined by Taz Ali, The Washington Post reports factually on Kim Jong Un&#x27;s upcoming state visit to China at the invitation of President Xi Jinping, noting it as his first such visit since taking power. The piece frames the trip straightforwardly as an effort by the two neighboring countries to strengthen bilateral ties, without offering further critical analysis or additional framing beyond the diplomatic significance of the event itself.</p>
+          <p class="section-sources">Sources: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8118" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8118">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8118" hidden>
+            <ul>
+            <li>The Washington Post, Dec 1, 2026, p. 14</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8119" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8119">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Falklands sovereignty dispute and oil drilling</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8119">
+          <p class="comparison-text">Coverage of this topic comes from a single source: Die Welt, in a piece by Jakob Eckstein, reports factually on the International Tribunal for the Law of the Sea&#x27;s rejection of Argentina&#x27;s urgent bid to halt UK-backed oil drilling near the Falkland Islands. The article explains that the tribunal found it lacked jurisdiction because the underlying sovereignty dispute falls outside the scope of the Law of the Sea convention, and notes that Argentina has vowed to continue its fight, having already imposed sanctions on participants in the drilling project. With no other outlet covering the story, there is no competing framing to compare, the article&#x27;s focus stays on the legal ruling and its diplomatic aftermath.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8119" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8119">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8119" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 5</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8120" data-category="energy_environment">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8120">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Energy &amp; Environment</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Local resistance to chemical plant in Mexico</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8120">
+          <p class="comparison-text">This topic is covered only by Los Angeles Times, through two articles that function as a single voice describing the same struggle: residents of Topolobampo in Sinaloa, including members of the Mayo-Yoreme Indigenous community, opposing construction of a Swiss-German-backed ammonia plant. One article, by Kate Linthicum and Dante Ureta, frames the story primarily as a clash between environmentally concerned residents and President Claudia Sheinbaum&#x27;s drive to attract foreign investment, stressing that the protesters&#x27; resistance has exposed them to threats in a country where environmental activists are frequently targeted. The other article, unsigned, leans more into the cultural and Indigenous dimension of the fight, centering on a beloved local dolphin as a symbol of the community&#x27;s defense of its sovereignty and way of life, and documents surveillance and death threats against protesters. Together, the two Los Angeles Times pieces present a consistent portrait of a courageous but dangerous grassroots resistance against a foreign-backed industrial project supported by the government.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8120" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8120">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8120" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 1, 2026, p. 1 — "A coastal Mexican community fights a…"</li>
+            <li>Los Angeles Times, Dec 1, 2026, p. 3 — "Mexicans defend dolphin and their community"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8121" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8121">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">AfD&#x27;s internal rifts, Israel stance and antisemitism in Germany</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8121">
+          <p class="comparison-text">All three pieces on this topic come from Die Welt, yet they approach the intersection of the AfD, its stance on Israel, and antisemitism in Germany from strikingly different angles. In a signed opinion column, Alan Posener fiercely rejects AfD leader Alice Weidel&#x27;s claim that the Zentralrat der Juden is &quot;foreign-controlled&quot; and that the AfD is the &quot;last protective power&quot; for Jewish life in Germany, arguing this framing is itself antisemitic and instrumentalizes Jews, even as the party tolerates Nazi-nostalgic and pro-Iran, anti-Israel currents within its own ranks. By contrast, Frederik Schindler&#x27;s news report documents an actual internal AfD rift: after Hessen AfD leader Lambrou made a solidarity trip to Israel and posted a pro-Israel tweet, other party members lashed out, with some questioning whether any nation has a &quot;right to exist,&quot; revealing that pro-Israel sentiment is far from settled consensus within the party, complicating Posener&#x27;s framing of AfD as uniformly hostile from within. A third piece, by Sven Felix Kellerhoff, takes an entirely separate angle: recounting the historic significance of Cologne&#x27;s Roonstraße synagogue, he reports that federal prosecutors arrested two suspected members of a pro-Iranian terror group who had allegedly plotted an attack on the building, drawing a parallel to its desecration with Nazi symbols in 1959. Where Posener locates the antisemitic threat within the AfD&#x27;s own rhetoric, Schindler exposes genuine internal division over Israel, and Kellerhoff points to an entirely external menace, a pro-Iranian terror network unconnected to the AfD.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8121" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8121">
+            Citations (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8121" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 2 — "Die Juden brauchen keine Schutzmacht"</li>
+            <li>Die Welt, Dec 1, 2026, p. 2 — "Warum Kölns Synagoge so wichtig ist"</li>
+            <li>Die Welt, Dec 1, 2026, p. 5 — "Streit in der AfD über Israel"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8122" data-category="additional_coverage">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8122">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Additional Coverage</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Ukraine Medienzensur im Krieg</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8122">
+          <p class="comparison-text">Additional coverage (not merged into a cross-source comparison): Faktenbericht über Selenskyjs Erlass, der die Berichterstattung über Schäden an kritischer Infrastruktur verbietet und die Kriegszensur in der Ukraine weiter verschärft. Key excerpt: &quot;Der ukrainische Präsident Wolodymyr Selenskyj hat einen Erlass über ein Verbot für Medien unterschrieben, über Schäden an der kritischen Infrastruktur zu berichten.&quot;</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8122" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8122">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8122" hidden>
+            <ul>
+            <li>Die Welt, Dec 1, 2026, p. 3</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-link" href="accessibility.html">Accessibility statement</a>
+    <a class="footer-link" href="terms.html">Terms of use</a>
+    <a class="footer-link" href="privacy.html">Privacy policy</a>
+  </footer>
+  <script>
+    function toggleSection(header) {
+      var body = document.getElementById(header.getAttribute('aria-controls'));
+      var wasExpanded = header.getAttribute('aria-expanded') === 'true';
+      header.setAttribute('aria-expanded', String(!wasExpanded));
+      body.hidden = wasExpanded;
+    }
+
+    document.addEventListener('click', function (e) {
+      var shareBtn = e.target.closest('.share-link-btn');
+      if (shareBtn) {
+        var url = location.origin + location.pathname + '#' + shareBtn.getAttribute('data-anchor');
+        navigator.clipboard.writeText(url).then(function () {
+          if (!shareBtn.dataset.original) { shareBtn.dataset.original = shareBtn.textContent; }
+          shareBtn.textContent = shareBtn.getAttribute('data-copied-label');
+          clearTimeout(shareBtn._copyTimeout);
+          shareBtn._copyTimeout = setTimeout(function () {
+            shareBtn.textContent = shareBtn.dataset.original;
+          }, 1600);
+        });
+        return;
+      }
+
+      var header = e.target.closest('.section-header');
+      if (header) {
+        toggleSection(header);
+        return;
+      }
+
+      var toggleAll = e.target.closest('.toggle-all-btn');
+      if (toggleAll) {
+        var headers = document.querySelectorAll('.section-header');
+        var anyCollapsed = Array.prototype.some.call(headers, function (h) {
+          return h.getAttribute('aria-expanded') === 'false';
+        });
+        headers.forEach(function (h) {
+          var body = document.getElementById(h.getAttribute('aria-controls'));
+          h.setAttribute('aria-expanded', String(anyCollapsed));
+          body.hidden = !anyCollapsed;
+        });
+        return;
+      }
+
+      var toggle = e.target.closest('.citations-toggle');
+      document.querySelectorAll('.citations-popup:not([hidden])').forEach(function (popup) {
+        if (!toggle || popup.id !== toggle.getAttribute('aria-controls')) {
+          popup.hidden = true;
+          var btn = document.querySelector('[aria-controls="' + popup.id + '"]');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      if (toggle) {
+        var popup = document.getElementById(toggle.getAttribute('aria-controls'));
+        var wasHidden = popup.hidden;
+        popup.hidden = !wasHidden;
+        toggle.setAttribute('aria-expanded', String(wasHidden));
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.citations-popup:not([hidden])').forEach(function (popup) {
+          popup.hidden = true;
+        });
+        return;
+      }
+      var header = e.target.closest('.section-header');
+      if (header && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        toggleSection(header);
+      }
+    });
+  </script>
+</body>
+</html>
