@@ -1,0 +1,2230 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") {
+        document.documentElement.setAttribute("data-theme", stored);
+      }
+    } catch (e) {}
+  })();
+  function __themeIsDark() {
+    var stored = document.documentElement.getAttribute("data-theme");
+    if (stored === "dark") return true;
+    if (stored === "light") return false;
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  function __syncThemeToggles() {
+    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(__themeIsDark()));
+    });
+  }
+  function __toggleTheme() {
+    try {
+      var next = __themeIsDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    } catch (e) {}
+    __syncThemeToggles();
+  }
+  document.addEventListener("DOMContentLoaded", __syncThemeToggles);
+</script>
+<script>
+  (function () {
+    try {
+      if (navigator.sendBeacon) {
+        var payload = JSON.stringify({ referrer: document.referrer });
+        navigator.sendBeacon("https://geopolitics-analytics.meirshemesh.workers.dev/collect", new Blob([payload], { type: "text/plain" }));
+      }
+    } catch (e) {}
+  })();
+</script>
+<title>Daily Geopolitics Report - Wednesday, December 02, 2026</title>
+<link rel="icon" href="../assets/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+<style>
+  @font-face {
+    font-family: "Assistant";
+    src: url("../assets/fonts/Assistant-Variable.ttf") format("truetype-variations");
+    font-weight: 200 800;
+  }
+
+  :root {
+  --tok-security_conflict-color: #8a3324;
+  --tok-security_conflict-bg: #f7e6e2;
+  --tok-diplomacy_international-color: #2a5b8a;
+  --tok-diplomacy_international-bg: #e3edf5;
+  --tok-trade_economics-color: #8a6114;
+  --tok-trade_economics-bg: #faf1dd;
+  --tok-domestic_politics-color: #5c3d82;
+  --tok-domestic_politics-bg: #f0e9f6;
+  --tok-migration_society-color: #1f6f76;
+  --tok-migration_society-bg: #e6f3f2;
+  --tok-society_culture-color: #a5457a;
+  --tok-society_culture-bg: #f8e8f0;
+  --tok-technology_media-color: #3d6b3d;
+  --tok-technology_media-bg: #e9f2e6;
+  --tok-energy_environment-color: #7a6a1a;
+  --tok-energy_environment-bg: #f5f0dd;
+  --tok-additional_coverage-color: #6b6560;
+  --tok-additional_coverage-bg: #efece6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+      --tok-security_conflict-color: #e0a08f;
+  --tok-security_conflict-bg: #3a2019;
+      --tok-diplomacy_international-color: #8fb8dd;
+  --tok-diplomacy_international-bg: #182a38;
+      --tok-trade_economics-color: #e0b859;
+  --tok-trade_economics-bg: #332a13;
+      --tok-domestic_politics-color: #c6a6ea;
+  --tok-domestic_politics-bg: #2c2138;
+      --tok-migration_society-color: #6fc9d0;
+  --tok-migration_society-bg: #12302f;
+      --tok-society_culture-color: #e2a0c6;
+  --tok-society_culture-bg: #381e2c;
+      --tok-technology_media-color: #8fc98f;
+  --tok-technology_media-bg: #1c2e1c;
+      --tok-energy_environment-color: #cdbb5c;
+  --tok-energy_environment-bg: #2e2913;
+      --tok-additional_coverage-color: #a89f91;
+  --tok-additional_coverage-bg: #2a2620;
+  }
+}
+:root[data-theme="dark"] {
+    --tok-security_conflict-color: #e0a08f;
+  --tok-security_conflict-bg: #3a2019;
+    --tok-diplomacy_international-color: #8fb8dd;
+  --tok-diplomacy_international-bg: #182a38;
+    --tok-trade_economics-color: #e0b859;
+  --tok-trade_economics-bg: #332a13;
+    --tok-domestic_politics-color: #c6a6ea;
+  --tok-domestic_politics-bg: #2c2138;
+    --tok-migration_society-color: #6fc9d0;
+  --tok-migration_society-bg: #12302f;
+    --tok-society_culture-color: #e2a0c6;
+  --tok-society_culture-bg: #381e2c;
+    --tok-technology_media-color: #8fc98f;
+  --tok-technology_media-bg: #1c2e1c;
+    --tok-energy_environment-color: #cdbb5c;
+  --tok-energy_environment-bg: #2e2913;
+    --tok-additional_coverage-color: #a89f91;
+  --tok-additional_coverage-bg: #2a2620;
+}
+[data-category="security_conflict"] { --cat-color: var(--tok-security_conflict-color); --cat-bg: var(--tok-security_conflict-bg); }
+[data-category="diplomacy_international"] { --cat-color: var(--tok-diplomacy_international-color); --cat-bg: var(--tok-diplomacy_international-bg); }
+[data-category="trade_economics"] { --cat-color: var(--tok-trade_economics-color); --cat-bg: var(--tok-trade_economics-bg); }
+[data-category="domestic_politics"] { --cat-color: var(--tok-domestic_politics-color); --cat-bg: var(--tok-domestic_politics-bg); }
+[data-category="migration_society"] { --cat-color: var(--tok-migration_society-color); --cat-bg: var(--tok-migration_society-bg); }
+[data-category="society_culture"] { --cat-color: var(--tok-society_culture-color); --cat-bg: var(--tok-society_culture-bg); }
+[data-category="technology_media"] { --cat-color: var(--tok-technology_media-color); --cat-bg: var(--tok-technology_media-bg); }
+[data-category="energy_environment"] { --cat-color: var(--tok-energy_environment-color); --cat-bg: var(--tok-energy_environment-bg); }
+[data-category="additional_coverage"] { --cat-color: var(--tok-additional_coverage-color); --cat-bg: var(--tok-additional_coverage-bg); }
+
+  :root {
+    --bg: #e8dfc9;
+    --bg-elevated: #fffbf2;
+    --text: #1c1712;
+    --text-muted: #5f5240;
+    --border: #cdb98d;
+    --masthead-accent: #8f2c22;
+    --accent2: #a8702f;
+    --pill-bg: #fffbf2;
+    --pill-text: #1c1712;
+    --pill-border: #cdb98d;
+    --chip-selected-text: #ffffff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b1815;
+      --bg-elevated: #242019;
+      --text: #f1ebe0;
+      --text-muted: #b6ac98;
+      --border: #3c3527;
+      --masthead-accent: #df6f5f;
+      --accent2: #dba75c;
+      --pill-bg: #242019;
+      --pill-text: #f1ebe0;
+      --pill-border: #3c3527;
+      --chip-selected-text: #2a1210;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1b1815;
+    --bg-elevated: #242019;
+    --text: #f1ebe0;
+    --text-muted: #b6ac98;
+    --border: #3c3527;
+    --masthead-accent: #df6f5f;
+    --accent2: #dba75c;
+    --pill-bg: #242019;
+    --pill-text: #f1ebe0;
+    --pill-border: #3c3527;
+    --chip-selected-text: #2a1210;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Assistant", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  
+  .top-nav {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 0.65rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .top-nav-logo-link { display: flex; align-items: center; }
+  .top-nav-logo { height: 56px; width: auto; display: block; }
+  .top-nav-links { display: flex; align-items: center; gap: 1.1rem; }
+  .top-nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .top-nav-link:hover {
+    color: var(--masthead-accent);
+    text-decoration: underline;
+  }
+
+  .category-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: .55rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+  }
+  /* Only the category pills scroll horizontally (flex:1 + min-width:0 lets
+     this shrink below its content width inside the flex row, which is what
+     actually makes overflow-x kick in) - .toggle-all-btn sits outside this
+     scrollable area as a fixed sibling, so it's always visible without
+     having to scroll the pill list first, even on a many-category day. */
+  .category-nav-links {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  .category-nav-link {
+    flex-shrink: 0;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    border: 1px solid var(--pill-border);
+  }
+  .category-nav-link:hover { color: var(--masthead-accent); border-color: var(--masthead-accent); }
+  .toggle-all-btn {
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid var(--pill-border);
+    border-radius: 999px;
+    padding: .3rem .7rem;
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .toggle-all-btn:hover { color: var(--masthead-accent); border-color: var(--masthead-accent); }
+
+  .masthead {
+    background: var(--bg-elevated);
+    border-bottom: 3px solid var(--masthead-accent);
+    padding: 2.75rem 1.5rem 2.25rem;
+  }
+  .masthead-inner { max-width: 44rem; margin: 0 auto; }
+  .eyebrow {
+    margin: 0 0 .5rem;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--masthead-accent);
+    text-transform: uppercase;
+  }
+  .report-title { margin: 0 0 1.5rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.01em; }
+  .thin-day-note { margin: -.5rem 0 1.25rem; padding: .5rem .9rem; border-inline-start: 3px solid var(--masthead-accent); background: var(--bg); color: var(--text); font-size: .9rem; line-height: 1.5; }
+  .revision-note { margin: -1rem 0 1.5rem; font-size: .85rem; color: var(--text-muted); font-style: italic; }
+  .sources-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+  .sources-label { font-size: .85rem; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+  .sources-pills { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; }
+  .sources-pills li {
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    color: var(--pill-text);
+    padding: .35rem .85rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 500;
+  }
+
+  .report-body {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.25rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .topic-section {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .9rem;
+    padding: 1.5rem 1.6rem 1.65rem;
+    border-inline-start: 5px solid var(--cat-color);
+  }
+  /* Subtle featured-item bleed for wide-reach topics (source_count>=3 or
+     language_count>=2) - the negative inline margin is symmetric (both
+     sides), so a prominent card stays centered under narrower neighbors
+     above/below it rather than shifting to one side; padding-inline is
+     bumped by the same amount pulled out by the margin, so the actual
+     text column still lines up with regular cards, not just the card box. */
+  .topic-section--prominent {
+    margin-inline: -.75rem;
+    padding-inline: 2.35rem;
+  }
+  .topic-section--prominent .section-title { font-size: 1.45rem; }
+
+  .section-header { cursor: pointer; }
+  .section-header:hover .section-title { color: var(--masthead-accent); }
+  .topic-meta { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+  .category-dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--cat-color); flex-shrink: 0; }
+  .category-label {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--cat-color);
+    background: var(--cat-bg);
+    padding: .2rem .6rem;
+    border-radius: 999px;
+  }
+  .coverage-badge { font-size: .72rem; color: var(--text-muted); }
+  .section-title-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .section-title { margin: 0; font-size: 1.3rem; font-weight: 700; line-height: 1.4; transition: color .15s ease; }
+  .expand-chevron {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border);
+    color: var(--text-muted);
+    /* Rotation is purely vertical (180deg <-> 0deg) - never left/right - so
+       it reads identically in RTL and LTR, unlike a sideways-pointing chevron. */
+    transform: rotate(180deg);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .section-header:hover .expand-chevron { background: var(--pill-bg); }
+  .section-header[aria-expanded="false"] .expand-chevron { transform: rotate(0deg); }
+  .section-body { margin-top: .75rem; }
+  .comparison-text { margin: 0 0 1rem; font-size: 1rem; color: var(--text); line-height: 1.85; }
+  .section-sources {
+    margin: 0;
+    font-size: .82rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: .75rem;
+  }
+  .section-sources b { color: var(--text); font-weight: 600; }
+
+  .section-actions { position: relative; margin-top: .6rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .share-link-btn {
+    background: none;
+    border: none;
+    padding: .2rem .3rem;
+    margin: 0;
+    font: inherit;
+    font-size: .78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: .4rem;
+    transition: background .15s ease, color .15s ease;
+  }
+  .share-link-btn:hover { background: var(--pill-bg); color: var(--masthead-accent); }
+  .citations-toggle {
+    background: none;
+    border: none;
+    padding: .2rem .3rem;
+    margin: 0;
+    font: inherit;
+    font-size: .78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    border-radius: .4rem;
+    transition: background .15s ease, color .15s ease;
+  }
+  .citations-toggle:hover { background: var(--pill-bg); color: var(--masthead-accent); }
+  .chevron-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border);
+    font-size: .65rem;
+    line-height: 1;
+    transition: transform .15s ease;
+  }
+  .citations-toggle[aria-expanded="true"] .chevron-circle { transform: rotate(180deg); }
+  .citations-popup {
+    position: absolute;
+    top: 100%;
+    inset-inline-start: 0;
+    z-index: 10;
+    margin-top: .4rem;
+    width: max-content;
+    min-width: 14rem;
+    max-width: min(26rem, 100%);
+    max-height: 14rem;
+    overflow-y: auto;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    padding: .6rem .8rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  }
+  .citations-popup ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    /* Citation lines are almost entirely Latin/numeric (newspaper name, date,
+       page, headline) - only the page-label word is in the page's own script.
+       Forcing ltr here keeps each line in one predictable reading order
+       instead of letting the surrounding RTL page bidi-reorder the mixed
+       script segments (this is applied to the list, not .citations-popup
+       itself, so the popup's own inset-inline-start positioning still
+       follows the real page direction). */
+    direction: ltr;
+    text-align: left;
+  }
+  .citations-popup li { font-size: .8rem; color: var(--text); line-height: 1.5; }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 2cm 1.8cm;
+      @bottom-center { content: counter(page) " / " counter(pages); font-size: 9px; color: #888; }
+    }
+  :root {
+    --bg: #e8dfc9 !important;
+    --bg-elevated: #fffbf2 !important;
+    --text: #1c1712 !important;
+    --text-muted: #5f5240 !important;
+    --border: #cdb98d !important;
+    --masthead-accent: #8f2c22 !important;
+    --accent2: #a8702f !important;
+    --pill-bg: #fffbf2 !important;
+    --pill-text: #1c1712 !important;
+    --pill-border: #cdb98d !important;
+    --chip-selected-text: #ffffff !important;
+    --tok-security_conflict-color: #8a3324 !important;
+    --tok-security_conflict-bg: #f7e6e2 !important;
+    --tok-diplomacy_international-color: #2a5b8a !important;
+    --tok-diplomacy_international-bg: #e3edf5 !important;
+    --tok-trade_economics-color: #8a6114 !important;
+    --tok-trade_economics-bg: #faf1dd !important;
+    --tok-domestic_politics-color: #5c3d82 !important;
+    --tok-domestic_politics-bg: #f0e9f6 !important;
+    --tok-migration_society-color: #1f6f76 !important;
+    --tok-migration_society-bg: #e6f3f2 !important;
+    --tok-society_culture-color: #a5457a !important;
+    --tok-society_culture-bg: #f8e8f0 !important;
+    --tok-technology_media-color: #3d6b3d !important;
+    --tok-technology_media-bg: #e9f2e6 !important;
+    --tok-energy_environment-color: #7a6a1a !important;
+    --tok-energy_environment-bg: #f5f0dd !important;
+    --tok-additional_coverage-color: #6b6560 !important;
+    --tok-additional_coverage-bg: #efece6 !important;
+  }
+    body { background: #fff; }
+    .top-nav { display: none; }
+    .category-nav { display: none; }
+    /* The on-screen column of sections is a flex container (gap between cards). WeasyPrint lays a flex container
+       out again for every page it spans, so PDF time grew with the square of the number of sections (measured
+       2026-11-16: 50 sections took 209 s per language, 5 s with this rule). In print the sections are ordinary
+       blocks and the gap becomes a bottom margin. The screen layout is untouched. */
+    .report-body { display: block; }
+    .report-body > .topic-section { margin-bottom: 1.5rem; }
+    .report-body > .topic-section:last-child { margin-bottom: 0; }
+    /* .section-actions used to be display:none outright (it only ever held the
+       share-link button, meaningless on paper) - but it's also the citations
+       toggle+popup's containing element, so hiding it wholesale silently hid
+       the citations fix below too (caught via an actual PDF-text check, not
+       just reading the CSS - the popup's [hidden] override alone did nothing
+       while its ancestor stayed display:none). Now only the share button is
+       hidden; the container itself switches to a plain block flow so the
+       citations toggle-label and popup stack vertically under it. */
+    .section-actions { display: block; }
+    .share-link-btn { display: none; }
+    /* PDF is generated once from the default (all-expanded) HTML string, so
+       this only guards against someone printing the live page in a browser
+       after collapsing sections there - the body must never be hidden in print. */
+    .section-body[hidden] { display: block !important; }
+    .expand-chevron { display: none; }
+    .section-header { cursor: default; }
+    /* Same reasoning as .section-body above: the citations popup is only ever
+       un-hidden by the click-handler JS below, and WeasyPrint (which renders
+       the PDF from this same HTML string) never runs JS - so without this,
+       per-article citations would never appear in the PDF, only the plain
+       "Sources: X, Y, Z" line rendered elsewhere in the section. Forcing it
+       visible here does not touch the on-screen [hidden] toggle behavior,
+       since this rule only applies inside @media print. */
+    .citations-toggle { cursor: default; pointer-events: none; }
+    .citations-toggle .chevron-circle { display: none; }
+    .citations-popup[hidden] {
+      display: block !important;
+      position: static;
+      width: auto;
+      max-width: none;
+      max-height: none;
+      overflow: visible;
+      box-shadow: none;
+      border: none;
+      background: none;
+      margin: .3rem 0 0;
+      padding: 0;
+    }
+  }
+
+  
+  .site-footer {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    font-size: .8rem;
+  }
+  .footer-link { color: var(--text-muted); text-decoration: none; }
+  .footer-link:hover { color: var(--masthead-accent); text-decoration: underline; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--masthead-accent);
+    outline-offset: 2px;
+  }
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border, var(--border));
+    background: var(--pill-bg, var(--bg-elevated));
+    color: var(--pill-text, var(--text));
+    cursor: pointer;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  /* border-color only, not the icon's `color` - measured contrast: --accent2
+     against the light pill background is 4.05:1, clearing the 3:1 minimum
+     for a non-text UI element (this border) but short of the 4.5:1 normal-
+     text minimum, so it's not used for the icon glyph itself (which stays
+     --masthead-accent, already verified safe everywhere, on hover too). */
+  .theme-toggle:hover { color: var(--masthead-accent); border-color: var(--accent2); }
+  .theme-toggle-icon { display: none; }
+  .theme-toggle .icon-moon { display: inline; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: inline; }
+  }
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+  :root[data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
+  /* "Contact" dropdown (added 2026-10-08) - built on native <details>/
+     <summary> (see contact_menu_html()), styled here so every page type
+     that injects shared_chrome_css() gets it without a separate per-page
+     CSS edit (the exact kind of page this project has historically missed -
+     see CLAUDE.md on Contact/Advanced filter once forgotten on the
+     homepage/archive, which build their own nav/CSS separately). */
+  .contact-menu { position: relative; }
+  .contact-menu summary { list-style: none; cursor: pointer; }
+  .contact-menu summary::-webkit-details-marker { display: none; }
+  .contact-menu-popup {
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    margin-top: .4rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 9rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    padding: .4rem;
+    z-index: 50;
+  }
+  .contact-menu-popup a {
+    padding: .4rem .6rem;
+    border-radius: .35rem;
+    font-size: .82rem;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .contact-menu-popup a:hover { background: var(--bg); color: var(--masthead-accent); }
+  @media print {
+    .site-footer { display: none; }
+    .theme-toggle { display: none; }
+    .contact-menu { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a class="top-nav-logo-link" href="../index.html" aria-label="Daily Geopolitics - home"><img class="top-nav-logo" src="../assets/images/MS_Logo.png" alt=""></a>
+    <div class="top-nav-links">
+      
+      <a class="top-nav-link" href="archive.html">← All reports</a>
+      <a class="top-nav-link" href="filter.html">Advanced filter</a>
+      <a class="top-nav-link" href="trends.html">Trends</a>
+      <a class="top-nav-link top-nav-lang-link" href="../he/report_2026-12-02_he.html">עברית</a>
+      <a class="top-nav-link top-nav-lang-link" href="../de/report_2026-12-02_de.html">Deutsch</a>
+      <a class="top-nav-link" href="report_2026-12-02_en.pdf">⬇ Download PDF</a>
+      <details class="contact-menu">
+      <summary class="top-nav-link">Contact</summary>
+      <div class="contact-menu-popup" role="menu">
+        <a role="menuitem" href="mailto:meir@meirshemesh.com">Email</a>
+        <a role="menuitem" href="https://meirshemesh.com" target="_blank" rel="noopener">Website</a>
+        <a role="menuitem" href="https://www.linkedin.com/in/meir-shemesh-a18633aa/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </details>
+    <script>
+      document.addEventListener("click", function (e) {
+        document.querySelectorAll("details.contact-menu[open]").forEach(function (d) {
+          if (!d.contains(e.target)) d.removeAttribute("open");
+        });
+      });
+    </script>
+      <button type="button" class="theme-toggle" onclick="__toggleTheme()" aria-label="Dark mode" aria-pressed="false"><span class="theme-toggle-icon icon-sun" aria-hidden="true">☀</span><span class="theme-toggle-icon icon-moon" aria-hidden="true">☾</span></button>
+    </div>
+  </nav>
+
+  <nav class="category-nav">
+    <div class="category-nav-links"><a class="category-nav-link" href="#section-8214">Security &amp; Conflict</a><a class="category-nav-link" href="#section-8216">Diplomacy &amp; International Relations</a><a class="category-nav-link" href="#section-8253">Trade &amp; Economics</a><a class="category-nav-link" href="#section-8218">Domestic Politics</a><a class="category-nav-link" href="#section-8220">Migration &amp; Society</a><a class="category-nav-link" href="#section-8227">Society &amp; Culture</a><a class="category-nav-link" href="#section-8252">Technology &amp; Media</a><a class="category-nav-link" href="#section-8215">Energy &amp; Environment</a><a class="category-nav-link" href="#section-8260">Additional Coverage</a></div>
+    <button class="toggle-all-btn" type="button">Expand all / Collapse all</button>
+  </nav>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="eyebrow">Daily Geopolitics</p>
+      <h1 class="report-title">Daily Geopolitics Report - Wednesday, December 02, 2026</h1>
+      <p class="thin-day-note" role="note">The report for 2 December 2026 is based on only 2 newspapers, compared with about 9 usually.</p>
+      <div class="sources-row">
+        <span class="sources-label">Sources covering today:</span>
+        <ul class="sources-pills"><li>Der Spiegel</li><li>Neue Zürcher Zeitung</li></ul>
+      </div>
+    </div>
+  </header>
+  <main class="report-body">
+
+      <section class="topic-section" id="section-8214" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8214">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Russia-Ukraine war</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8214">
+          <p class="comparison-text">This topic is covered here solely by Der Spiegel, which marks the fourth anniversary of Russia&#x27;s invasion of Ukraine by stressing that the war shows no sign of ending. The unsigned piece criticizes the Trump administration&#x27;s decision to suspend new sanctions on Russia ahead of the midterm elections amid rising US gas prices, quoting a sharp rebuke that it is &quot;unerhört&quot; (outrageous) that &quot;this government capitulates to a Russian dictator who has illegally invaded Ukraine and is slaughtering innocent civilians every day.&quot; Alongside this political criticism, the article foregrounds continued Russian attacks on civilians, notably a deadly strike on a school in Zaporizhzhia, framing the anniversary both as a moment of collective remembrance and as an occasion to fault American policy toward Russia.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8214" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8214">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8214" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 24</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8215" data-category="energy_environment">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8215">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Energy &amp; Environment</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Nepal flood disaster and climate change</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8215">
+          <p class="comparison-text">This topic rests on a single source: two pieces in Der Spiegel, both bylined to correspondent Serafin Reiber, cover the same reporting trip to Nepal&#x27;s Trishuli valley and should be read as one voice. Reiber, who presents himself as the first foreign journalist to reach the disaster site, writes as an eyewitness to the devastation caused by a glacier collapse that triggered a flood killing more than a thousand people, and argues that human-caused climate change accelerated the glacial melt behind the catastrophe, even though Nepal itself accounts for only about 0.05 percent of global greenhouse gas emissions. His framing casts the tragedy as emblematic of climate injustice, the world&#x27;s poorest countries, which contribute almost nothing to global warming, end up bearing its harshest consequences.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8215" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8215">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8215" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 114 — "Im Tal der Toten"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 115 — "Reportage aus dem Trishuli-Tal: Hinter der…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8216" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8216">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Greenland crisis between Trump and Denmark</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8216">
+          <p class="comparison-text">All three articles on this topic come from Der Spiegel, so this is less a clash of competing outlets than a single newspaper&#x27;s escalating, unfolding treatment of the same crisis. The first piece frames Trump&#x27;s push toward Greenland bluntly as American &quot;aggression&quot; already in its headline, situating it within the larger arc of Trump&#x27;s political comeback and eventual setback. The second sharpens the tone considerably, portraying his renewed threats to annex the island by force as a dangerous escalation that tests international law, NATO solidarity, and Europe&#x27;s willingness to defend the principle of self-determination, while pointedly juxtaposing Denmark&#x27;s own colonial history in Greenland with its current fear of an American invasion. The third and most detailed piece traces the standoff as it develops step by step, citing Danish politicians warning of invasion risk, European allies preparing military countermeasures, and Greenlanders&#x27; fear of a takeover, before the crisis ultimately subsides into a tense but non-violent compromise. Taken together, the three pieces chart Der Spiegel&#x27;s own escalating narrative, from a blunt accusatory headline, to a stark warning about the stakes for European security, to a fuller chronicle of how the confrontation actually played out.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8216" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8216">
+            Citations (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8216" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 4 — "US-Aggression: Trump greift nach Grönland"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 22 — "Jetzt reicht es! (Grönlandkrise)"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 23 — "Grönlandkrise: Wie Trump die Insel unter…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8217" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8217">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Fear of global escalation toward world war</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8217">
+          <p class="comparison-text">Coverage of this topic comes from a single voice: Gideon Rachman, writing a column in two separate pieces for Der Spiegel. In the first, Rachman asks directly whether today&#x27;s regional conflicts, Russia-Ukraine, Iran versus Israel and the United States, and tensions over Taiwan, risk merging into one global war, much as the Second World War began as separate regional conflicts. He points to deepening cooperation between Russia, China and North Korea, and leaders&#x27; growing willingness to openly invoke a &quot;Third World War,&quot; as evidence the danger is more than rhetorical. In the second piece he develops the analysis further, describing Russia, China, Iran and North Korea as a loose &quot;axis of resisters&quot; challenging the US-led order, and warns that Donald Trump&#x27;s approach of conceding spheres of influence to Russia and China in order to appease them is dangerous, since it would undermine deterrence and could usher in a new era of global conflict; he argues instead for renewed Nato-style deterrence. The two columns thus do not represent competing outlets but complementary angles from the same author: one flags the raw possibility of conflicts fusing into a single war, the other identifies the specific Western policy choice, conceding spheres of influence, that could accelerate it.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8217" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8217">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8217" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 100 — "Die große Eskalation"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 101 — "Die Achse der Widersacher und die…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8218" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8218">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Turkish opposition challenge to Erdoğan</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8218">
+          <p class="comparison-text">This topic is covered by only one source. In a report bylined by Şebnem Arsu and Anna-Sophie Schneider, Der Spiegel offers a largely sympathetic profile of Özgür Özel, tracing how judicial repression and infighting within his party paradoxically propelled him into becoming, in their framing, Erdoğan&#x27;s biggest challenger. The piece frames Özel&#x27;s rise as a story of hope for Turkey&#x27;s opposition, centering on the personal trajectory that led him to found a new party capable of contesting the presidency. With no other outlet addressing the same story, there is no competing angle or differing emphasis to compare.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8218" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8218">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8218" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 29</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8219" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8219">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Israel-Iran war and retaliation</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8219">
+          <p class="comparison-text">Both articles on this topic come from Der Spiegel and together cover complementary facets of the same event, the Israeli-American strike that killed Iran&#x27;s Supreme Leader Ali Khamenei. The first, an unsigned news report, focuses on the immediate geopolitical fallout: a ceasefire that failed to halt the fighting, Iran&#x27;s blockade of the Strait of Hormuz driving up global gas prices, and mounting criticism that Trump launched the war without a clear strategy. The second, an unsigned obituary, steps back to trace Khamenei&#x27;s nearly four-decade rule, his consolidation of power through the Revolutionary Guards, and his brutal suppression of dissent, including a mass killing of protesters in January 2026 that some sources put at over thirty thousand dead. Where the news report frames the strike as the opening of a widening regional war with global economic consequences and questions about American strategy, the obituary supplies historical and moral context on Khamenei himself, presenting his death as the close of a long era of repressive rule rather than purely a military event.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8219" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8219">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8219" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 27 — "Warten auf Vergeltung"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 168 — "Nachruf: Ali Khamenei"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8220" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8220">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Migration &amp; Society</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">US immigration crackdown and ICE raids</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8220">
+          <p class="comparison-text">Coverage of this topic comes exclusively from Der Spiegel, in two articles offering distinct angles on resistance to Trump&#x27;s immigration crackdown. In a piece signed by Britta Kollenbroich, Emilia González Ávalos is profiled as a grassroots hero organizing mass civil resistance to aggressive ICE deportation raids in Minneapolis, which the article says have killed at least four people and upended daily life for millions of undocumented immigrants. A second, unsigned article, reflecting the magazine&#x27;s own institutional framing, takes a very different, cultural angle: it describes how Bad Bunny used his Super Bowl halftime show to recast patriotic American symbolism as pan-American, subtly criticizing deportation policy and provoking backlash from Trump and his MAGA supporters. Together, the two pieces show Der Spiegel tracing the pushback against the crackdown both through grassroots street organizing and through a high-profile moment in American popular culture.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8220" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8220">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8220" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 15 — "Die Widerständlerin"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 26 — "Good Bunny"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8221" data-category="energy_environment">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8221">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Energy &amp; Environment</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Energy geopolitics after Hormuz crisis and OPEC decline</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8221">
+          <p class="comparison-text">All five articles on this topic come from Der Spiegel, yet together they construct a layered, at times internally tense, picture of the new global energy order. One piece frames the United States as having become a fully-fledged &quot;energy superpower&quot; that leverages its fossil-fuel dominance, strengthened by the Iran war and the Hormuz blockade, to impose its interests worldwide, casting Europe, and Germany in particular, as the dangerously dependent loser. Another article offers an almost opposite emphasis, arguing that the same Hormuz crisis is actually accelerating the global shift to electric vehicles and renewables, with China, not the United States, emerging as the real long-term beneficiary thanks to its dominance in clean-tech and rare earths, while petrostates including Russia and the US itself lose power. Two more factual pieces track the unraveling of OPEC: one reports the UAE&#x27;s withdrawal from the cartel after nearly sixty years of membership, and the other analyzes this as a sign of OPEC&#x27;s structural decline, concluding it is unlikely ever to regain its former strength. Finally, in a column for Der Spiegel, Stefan Schultz takes the most critical stance toward Germany itself, arguing that Europe is becoming dangerously dependent on both American LNG and Chinese clean-tech supply chains, and faulting the German government for subsidizing fossil fuels instead of building independent European renewable and battery capacity. While the factual OPEC reports complement each other, there is a real tension between the narrative centering US power and the one crowning China as the future winner, and both feed into Schultz&#x27;s warning about Europe&#x27;s double dependency.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8221" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8221">
+            Citations (5)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8221" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 34 — "Der Epochenbruch: Energiefestung am Atlantik"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 35 — "US-Militärblockade im Persischen Golf: Kampf um…"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 35 — "Das bröckelnde Ölkartell"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 36 — "Die zerrissene alte Welt"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 36 — "OPEC&#x27;s Decline Amid the Oil Crisis"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8222" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8222">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Capture and trial of Maduro</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8222">
+          <p class="comparison-text">Coverage of this topic comes from a single source. Der Spiegel reports on the US military operation that captured Venezuelan leader Nicolás Maduro and his subsequent prosecution in a New York court on narco-terrorism charges. Rather than offering a purely factual account, the magazine frames the episode critically, noting that experts regard the operation as a violation of international law that also cost civilian lives, thereby casting the capture as legally and morally contested even as it is presented as a major US success.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8222" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8222">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8222" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 13</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8223" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8223">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Manuela Schwesig and the Nord Stream 2 legacy</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8223">
+          <p class="comparison-text">This topic is covered only by Der Spiegel, in an unsigned profile of Manuela Schwesig, the state premier of Mecklenburg-Vorpommern, which recounts how she survived the political fallout from her Russia-friendly policies and her role in helping build the Nord Stream 2 pipeline while circumventing US sanctions. Rather than dwelling on the geopolitical merits of the pipeline itself, the piece centers on her personal political trajectory, portraying her as someone who rebuilt her popularity despite the controversy and went on to lead the SPD to a strong result in a state election against the AfD. With no other source weighing in, there is no cross-outlet contrast to draw, only Der Spiegel&#x27;s own layered framing, combining implicit criticism of her entanglement in a now-contentious project with evident respect for her political skill, even dubbing her capable of &quot;populist&quot; maneuvering.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8223" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8223">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8223" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 116</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8224" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8224">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Migration &amp; Society</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Anti-immigration protests in South Africa</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8224">
+          <p class="comparison-text">This topic is covered by a single source. Der Spiegel reports, in unsigned coverage, on nationwide protests in South Africa against illegal immigration, framing them as driven mainly by high unemployment, and describes the government&#x27;s response of mass deportations and arrests alongside efforts to tone down inflammatory rhetoric. The article directly quotes language stressing that both foreigners and South Africans have died at each other&#x27;s hands, underscoring the volatility of the issue, but since no other newspaper covers the story, there is no cross-source contrast to draw.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8224" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8224">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8224" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 54</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8225" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8225">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Hungary&#x27;s political transition and EU relations</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8225">
+          <p class="comparison-text">This topic is covered only by Der Spiegel, with no other source offering a comparative angle. Der Spiegel frames the election of pro-European Péter Magyar as Hungary&#x27;s new prime minister as welcome news for supporters of European integration, emphasizing that it ends sixteen years of Kremlin-friendly rule under Viktor Orbán. The piece highlights the EU&#x27;s response, describing it as rewarding the political shift by unfreezing billions in previously withheld funds, and notes the symbolic re-raising of the EU flag in Budapest as a marker of Hungary&#x27;s reorientation toward Brussels.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8225" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8225">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8225" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 68</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8226" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8226">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Migration &amp; Society</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Migration crisis at Ceuta (Spain-Morocco)</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8226">
+          <p class="comparison-text">All three pieces on the Ceuta crisis come from Der Spiegel, yet together they build a layered picture rather than repeating the same story. The first article reports from inside the emergency itself, during the July 2021 border rush, quoting local officials describing a &quot;total humanitarian and social emergency&quot; and revealing that Spanish intelligence had warned in advance of the incursion, implying a governmental failure to act. The second article steps back to supply political context, framing Morocco&#x27;s decision to let roughly 80,000 migrants storm the Spanish exclave as a calculated pressure tactic tied to the Western Sahara dispute and the treatment of Polisario leader Brahim Ghali, and warns that the episode exposed how easily EU member states can be played off against one another on asylum policy. The third article, signed by José Bautista and Steffen Lüdke, goes furthest in its analysis, arguing that Europe&#x27;s response created &quot;a dangerous precedent&quot;: the authors criticize both Spanish Prime Minister Sánchez&#x27;s earlier conciliatory stance toward Morocco and the harsh, partly domestically-driven reactions of other EU states such as Italy. Where the first two pieces function mainly as event reporting and historical explanation, the third offers an explicitly critical verdict on the failures of EU migration policy as a whole.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8226" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8226">
+            Citations (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8226" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 94 — "Exodus in die Exklave"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 104 — "Flüchtlingskrise: Flashback für Europa"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 105 — "Ceuta-Krise: Wie ein Grenzsturm Europa spaltete"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8227" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8227">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Society &amp; Culture</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Epstein files and global elite network</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8227">
+          <p class="comparison-text">Coverage of this topic comes from a single source, Der Spiegel, whose article &quot;Die Spinne&quot; (&quot;The Spider&quot;) frames the release of the Epstein files as exposing an unprecedented worldwide web of guilt by association, touching European royal houses, major international banks, former presidents, and renowned academics. Rather than focusing narrowly on Epstein&#x27;s own crimes, the piece foregrounds the complicity and silence of elite circles who knew of his ties yet maintained them anyway, presenting the affair as a structural story about how deeply global political and financial power was entangled with him, rather than as an isolated scandal.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8227" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8227">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8227" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 30</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8228" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8228">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Gaza humanitarian crisis</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8228">
+          <p class="comparison-text">This topic is covered by only one source, Der Spiegel, in an unsigned piece that portrays mass wedding ceremonies held by Palestinian couples amid the ruins of Gaza. The article blends a human-interest angle, describing celebrations held under conditions of extreme deprivation, with an institutional critique: it notes that the World Food Programme has had to cut food assistance to roughly half a million people after the United States and Germany reduced their funding. In doing so, Der Spiegel directly links the everyday hardship of Gaza&#x27;s residents to policy decisions made by donor governments, framing the humanitarian crisis as driven not only by the conflict itself but by the withdrawal of international aid.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8228" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8228">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8228" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 72</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8229" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8229">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Sudan civil war</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8229">
+          <p class="comparison-text">This topic is covered by a single source. Der Spiegel reports on the devastation in Khartoum after three years of civil war between Sudan&#x27;s army and the Rapid Support Forces, highlighting that more than eleven million people have been displaced. The piece frames the conflict through the United Nations&#x27; classification of it as the world&#x27;s largest humanitarian crisis, further worsened, it notes, by cuts to international aid.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8229" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8229">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8229" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 57</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8230" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8230">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Society &amp; Culture</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Culture wars and Israel-related cultural boycotts</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8230">
+          <p class="comparison-text">In a column in Der Spiegel, Tobias Rapp examines the controversy over the Venice Biennale, where organizers considered withholding an award from countries whose leaders face International Criminal Court arrest warrants, including Netanyahu and Putin, as a lens onto the broader politicization of international cultural events around the Gaza war. Rather than simply reporting the episode, Rapp argues that a genuine conservative cultural policy should rest on respect for institutions rather than scoring culture-war points, criticizing the approach of Wolfram Weimer and of Trump as self-aggrandizing rather than principled. As the only source covering this topic, there is no cross-source contrast to draw, only Rapp&#x27;s own argued stance.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8230" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8230">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8230" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 39</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8231" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8231">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">German domestic politics, polarization and rise of AfD</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8231">
+          <p class="comparison-text">All six articles on this topic come from Der Spiegel, yet together they offer a wide range of angles on the same phenomenon. In an interview, sociologist Steffen Mau argues that polarization in Germany is driven by &quot;polarization entrepreneurs&quot; such as the AfD who exploit trigger issues, warning that eroding state capacity and a shift toward output-based legitimacy threaten democratic resilience, especially if the economy weakens. In two separate columns, Peter Maxwill challenges the common narrative that AfD supporters are mainly frustrated losers concentrated in eastern Germany: in one he argues the phenomenon is nationwide and driven by confident, cheerful people rather than isolated angry outliers, while in the other he describes how in eastern Germany the far right is no longer a clear minority and its supporters no longer feel shame, enabling a dangerous normalization of extremist politics and attacks on press freedom and liberal democracy. A separate unsigned article analyzes the recent state elections in Saxony-Anhalt, Mecklenburg-Vorpommern and Berlin as a watershed moment in which the established party system is destabilizing and the AfD is becoming an entrenched, normalized force, even as the CDU is pushed out of parliaments. Another unsigned piece focuses on concrete policy fallout, reporting that after these elections the AfD and BSW pushed through a motion calling for an end to military aid to Ukraine, prompting a warning from Ukraine&#x27;s ambassador to Germany about the dangers of AfD participation in government. Finally, in a column for Der Spiegel, Severin Weiland examines the CDU&#x27;s internal crisis under Chancellor Merz, portraying the party as disoriented and demoralized after three election defeats, with its 2018 pledge to halve AfD support having failed badly. Together, the pieces move from a broad sociological diagnosis, through a challenge to prevailing media narratives about AfD voters, to concrete consequences for both foreign policy and the domestic party landscape.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8231" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8231">
+            Citations (6)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8231" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 20 — "»Ein kollektiver Fahrstuhl nach unten«"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 90 — "Die sind nicht frustriert. Die haben…"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 91 — "Die Normalisierung des Rechtsextremismus im Osten"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 126 — "Das Beben"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 128 — "Nach den Ostwahlen: BSW und AfD…"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 129 — "CDU-Niederlagen und der Schatten des Kanzlers…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8232" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8232">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Migration &amp; Society</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Ebola outbreak in Central Africa</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8232">
+          <p class="comparison-text">This topic is covered by a single source: in a column in Der Spiegel, Peter Piot argues that the current Ebola outbreak in the Democratic Republic of Congo is spreading faster than any previous outbreak, driven by a combination of medical, social and political failures, and warns that no country is truly safe until all are, a framing that underscores his call for stronger regional and international cooperation to contain the epidemic.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8232" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8232">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8232" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 118</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8233" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8233">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Society &amp; Culture</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Societal anxiety, AI and global polycrisis</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8233">
+          <p class="comparison-text">All three pieces on this topic come from Der Spiegel alone, offering two distinct angles on the same climate of existential unease. In his column for Der Spiegel (published in a shorter and a fuller version), Jonas Schaible argues that fear of an &quot;AI apocalypse&quot; actually distracts from more pressing problems, tracing a lasting sense of lost control back to a chain of shocks beginning in 2014-2016: Russia&#x27;s annexation of Crimea, Trump&#x27;s election, Brexit, the refugee crisis and IS terror. He extends this in the fuller version, arguing that Russia&#x27;s full-scale invasion of Ukraine, Trump&#x27;s annexation fantasies toward Canada, Panama and Greenland, his attacks on Venezuela and Iran, the climate crisis and China&#x27;s rise have shattered Western societies&#x27; sense of security, feeding a destructive longing for radical change that fuels support for authoritarian right-wing forces, a crisis he warns AI will deepen through scams, propaganda and a shift of power from labor to capital. By contrast, in a separate column also for Der Spiegel, Ullrich Fichtner strikes a more historically grounded and reassuring note, drawing on Jean Delumeau&#x27;s study of collective fear to argue that, however pervasive today&#x27;s anxieties about AI, genetic engineering and political turmoil in the US and Europe may feel, humanity has historically always managed eventually to bring new risks under control, a more measured optimism that contrasts with Schaible&#x27;s sharper, alarm-sounding tone.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8233" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8233">
+            Citations (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8233" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 8 — "Sehnsucht nach dem großen Knall"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 9 — "Essay: Die Sehnsucht nach dem großen…"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 162 — "Die Möglichkeit einer Zukunft"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8234" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8234">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Society &amp; Culture</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Siege of Sarajevo and alleged &#x27;sniper safaris&#x27;</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8234">
+          <p class="comparison-text">Coverage of this topic comes from a single outlet, Der Spiegel, but it offers two distinct framings within the same newspaper, both written by correspondent Walter Mayr. In the first piece, Mayr, drawing on his own experience as a war correspondent in Bosnia, voices deep skepticism toward claims that wealthy Western &quot;tourists&quot; paid Serbian forces for the chance to shoot civilians in besieged Sarajevo, questioning how such a barbaric &quot;business&quot; could have gone unnoticed by journalists who were present at the time. In the second piece, however, he traces the decades-long Italian judicial investigation into the allegations and quotes Milan prosecutor Alessia Violas statement that the evidence is overwhelming and that the case, one of the most complicated and horrifying of her forty-five-year career, remains open and is expected to run until 2027. Across the two articles, then, the same newspaper and the same author shift from initial doubt about the credibility of the allegations toward a more measured acknowledgment of the mounting evidence being compiled by Italian investigators.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8234" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8234">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8234" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 52 — "Freizeitmörder: Gab es sie wirklich, die…"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 53 — "Die &#x27;Sniper-Safaris&#x27; von Sarajevo: Ermittlungen über…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8235" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8235">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">US-Cuba relations, blockade and political prisoners</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8235">
+          <p class="comparison-text">Both articles come from Der Spiegel and together offer complementary angles on the same standoff rather than competing ones. The unsigned piece frames the story at the policy level, describing how the Trump administration is tightening an oil blockade and sanctions to strangle Cuba&#x27;s economy and force political concessions, while stressing that the regime, despite the mounting hardship on ordinary Cubans, refuses to bend and keeps jailing dissidents. In his companion piece, Alexander Sarovic zooms in on the human dimension, documenting systemic abuse within Cuba&#x27;s prison system, the regime&#x27;s use of forced exile as a tool of control, and the stalled US-Cuba negotiations over releasing political prisoners. Where the unsigned report gives the structural picture of a mutual economic and political siege, Sarovic&#x27;s account, built around survivor testimony, supplies the personal stakes behind that standoff.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8235" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8235">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8235" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 132 — "Das Volk ächzt, der Apparat brummt"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 133 — "Kubas politische Gefangene: Zwischen Haft und…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8236" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8236">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Trump-Xi-Putin summit and Ukraine&#x27;s fate</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8236">
+          <p class="comparison-text">Only one source, Der Spiegel, covers this topic, and it does so with evident suspicion. The unsigned report frames the planned Shenzhen meeting between Trump, Xi and Putin as a possible repeat of the 1945 Yalta Conference, where great powers settled Europe&#x27;s fate without the parties most directly affected having a seat at the table, raising fears that Ukraine&#x27;s future could again be decided over its head. To sharpen the contrast, Der Spiegel juxtaposes this with Chancellor Merz&#x27;s Berlin summit, portrayed as an effort to reassure Kyiv of continued Western support against the backdrop of great-power dealmaking. Since no other outlet in this set addresses the trilateral meeting, there is no competing framing to compare, only this single, wary perspective on the risk of a new Yalta-style arrangement.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8236" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8236">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8236" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 146</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8237" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8237">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Serbia&#x27;s political shift after student protests</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8237">
+          <p class="comparison-text">This topic is covered only by Der Spiegel, which reports that President Vučić&#x27;s ruling SNS party suffered a stinging defeat after months of student-led protests against corruption and authoritarianism, with a list born out of the student and academic movement, &quot;The Students Are Winning,&quot; entering parliament. The unsigned report frames the result as a notable political turning point, emphasizing the promise to restore the rule of law and democracy as the driving force behind the new list&#x27;s success. Since no other source in this set covers the story, there is no additional angle or competing emphasis to compare it against.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8237" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8237">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8237" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 148</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8238" data-category="energy_environment">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8238">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Energy &amp; Environment</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Deep-sea mining off American Samoa</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8238">
+          <p class="comparison-text">This topic is covered by only one source, so there is no cross-source contrast to draw, only the framing of that single account. Der Spiegel reports that the US government auctioned off the first deep-sea mining concessions near American Samoa even though a court had ruled the process illegal under endangered species protections. The piece foregrounds the legal and environmental conflict this creates, quoting environmental lawyers directly as they vow to use every legal means available to get the leases nullified, so the emphasis falls on the looming clash between the administration&#x27;s move and environmental and legal pushback rather than on the economic or strategic case for the mining itself.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8238" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8238">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8238" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 149</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8239" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8239">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Trump&#x27;s midterm election defeat</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8239">
+          <p class="comparison-text">Both articles, from Der Spiegel, cover the same event, Trump&#x27;s midterm defeat, but focus on different sides of it. The unsigned piece, reflecting the paper&#x27;s institutional view, frames the election as a referendum on Trump himself, arguing that voters punished him for economic pain from tariffs and fuel prices and for authoritarian overreach, and suggests this crushing loss may mark the beginning of the end for Trumpism, while stressing that the Democrats&#x27; win stemmed from Trump&#x27;s weakness rather than their own strength. In a separate column in Der Spiegel, Claus Hecking shifts attention from the loser to the winner, arguing that despite their victory the Democrats remain effectively leaderless and split between progressive and moderate wings, a rift he warns could jeopardize their chances in the 2028 presidential race. Where the institutional piece centers on Trump&#x27;s unraveling, Hecking&#x27;s column injects a note of caution about Democratic complacency, highlighting the winning party&#x27;s unresolved internal problems.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8239" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8239">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8239" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 152 — "Trumps blaues Wunder"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 153 — "Nach den Midterms: Demokraten im Richtungsstreit"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8240" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8240">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Global trend of autocracy retreating against democracy</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8240">
+          <p class="comparison-text">Coverage of this topic comes entirely from Der Spiegel, where Michael Sauga writes both pieces as a single evolving voice in his column. In the first, he celebrates what he calls democracy&#x27;s &quot;comeback,&quot; pointing to a surprising 2026 wave of voters ousting autocrats and populists such as Orbán, Bolsonaro, Vučić, and Trump&#x27;s Republicans, and attributing such falls to a combination of economic conditions, the resolve of international opponents, and the strength of civil society and rule-of-law institutions, highlighting the American case where checks and balances and resistant states constrained Trump. In the second piece, he tempers that optimism, arguing the &quot;war against autocracy is not yet won&quot;: corruption, economic mismanagement, and closeness to Russia are eroding support for figures like Trump, Orbán, and Vučić, but he insists democracies should respond not with impeachment gambits or appeasement but with confident defense of their own institutions, rule of law, and renewed economic growth. Together, the two columns move from describing a hopeful global trend to cautioning that the fight remains unfinished and requires sustained vigilance.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8240" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8240">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8240" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 154 — "Das Comeback der Demokratie"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 155 — "Der Krieg gegen die Autokratie ist…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8241" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8241">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Conservative election win in Spain and coalition with Vox</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8241">
+          <p class="comparison-text">All four pieces on this topic come from Neue Zürcher Zeitung, yet each takes a distinct angle. In a column in Neue Zürcher Zeitung, Antonio Fumagalli frames the conservative PP&#x27;s win over Sánchez&#x27;s Socialists mainly as a European story, a severe blow to social democracy across the EU, which will soon govern only three member states, and a potential new political risk for Ursula von der Leyen if the PP allies with Vox. By contrast, Florian Haupt&#x27;s profile piece concentrates on the man himself, Alberto Núñez Feijóo, portraying him as a pragmatic, adaptable manager who transformed his image from colorless bureaucrat to decisive leader, now facing the challenge of governing alongside the far-right Vox. In a separate piece, the same reporter covers the election results themselves in a more factual register: a narrower-than-expected PP victory, the formation of a government with Vox for the first time since the Franco dictatorship fifty years ago, and Sánchez&#x27;s resignation as Socialist leader, amid a deeply polarized political landscape. In another column in Neue Zürcher Zeitung, Julia Monn takes a normative, cautionary stance, arguing that the PP must use its new power to tackle housing, infrastructure and climate adaptation, while setting clear limits on Vox&#x27;s harsh anti-migration demands, which conflict with EU law and depend on cooperation with countries like Morocco. So while the two factual reports document the event and its central figure, the two columns offer contrasting interpretive emphases, one reading the result as a symbol of broader European decline, the other treating it as a domestic Spanish challenge requiring careful containment of the far-right partner.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8241" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8241">
+            Citations (4)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8241" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 1 — "Europas Linke im Niedergang"</li>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 3 — "Spaniens künftiger Regierungschef steht für Strategie…"</li>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 3 — "Die Konservativen gewinnen – aber weniger…"</li>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 19 — "Die Konservativen müssen Vox klare Grenzen…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8242" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8242">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Mass protests in France</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8242">
+          <p class="comparison-text">Only one source covers this topic. Der Spiegel offers a factual account of nationwide unrest in France that began over conditions in schools and broadened into wider protests over living standards and public investment. The report details how the demonstrations escalated into mass violence, with more than 2,500 shops affected across the country, over a thousand of them seriously damaged through looting, destruction, and arson, and notes that the government responded with a pledge of additional funding, a concession protesters considered insufficient. Der Spiegel also frames the unrest as extending beyond France&#x27;s borders into other European countries, presenting it as part of a broader continental phenomenon rather than an isolated French crisis.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8242" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8242">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8242" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 134</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8243" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8243">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Gaza peace plan and international force deployment</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8243">
+          <p class="comparison-text">This topic is covered by a single source. In Neue Zürcher Zeitung, Johannes C. Bockenheimer reports that Israel&#x27;s security cabinet approved, under pressure from Washington, an initial deployment of foreign troops in the Gaza Strip as part of Trump&#x27;s peace plan. The piece frames this as a limited and cautious step rather than a diplomatic breakthrough, stressing that significant disputes remain unresolved over the sequencing of Hamas&#x27;s disarmament, an Israeli withdrawal, and the conditions for reconstruction.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8243" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8243">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8243" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 2</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8244" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8244">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Sarkozy&#x27;s legal fate in the Libya financing case</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8244">
+          <p class="comparison-text">This topic is covered by a single source. In a byline piece, Daniel Steinvorth reports in Neue Zürcher Zeitung on the factual outcome of France&#x27;s appeals process: the court upheld Sarkozy&#x27;s five-year prison sentence in the Libya campaign-financing case but declined to issue an arrest warrant, leaving him free pending his further appeal to the Court of Cassation. The article frames the case primarily through its historic significance, noting that no former head of state has ever been imprisoned in the history of the Fifth Republic, treating the ruling as an unprecedented test of how France&#x27;s judiciary handles its former presidents rather than offering an explicit political verdict on Sarkozy himself.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8244" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8244">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8244" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 2</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8245" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8245">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Migration &amp; Society</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Mediterranean migration surge from Libya to Greece</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8245">
+          <p class="comparison-text">This topic is covered by a single source. In an article bylined by Nicole Anliker, Neue Zürcher Zeitung offers a factual account of thousands of migrants reaching Crete from Libya over a single weekend, framing it as the most severe surge the island has faced since the start of the year. The piece attributes the spike to reduced cooperation from the Libyan coast guard and notes Greece&#x27;s response: a threat to suspend asylum processing and plans for a European return center in Rwanda. With no other outlet weighing in, there is no cross-source contrast to draw; the report&#x27;s emphasis is descriptive and data-driven, anchored by a quoted Greek official&#x27;s television remark calling it the island&#x27;s &quot;most difficult 48 hours&quot; of the year.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8245" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8245">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8245" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 2</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8246" data-category="energy_environment">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8246">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Energy &amp; Environment</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">German funding for Brazilian rainforest conservation fund</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8246">
+          <p class="comparison-text">This topic is covered by only one source. In her column in Neue Zürcher Zeitung, Anna Schiller takes a critical angle on Germany&#x27;s decision to commit one billion euros to Brazil&#x27;s Tropical Forest Forever Facility. She highlights warnings from economists that the fund&#x27;s reliance on risky emerging-market bonds could result in a total loss of the state deposits involved, and notes that the German government approved the funding despite unresolved questions about how the financial mechanism actually works. The framing is skeptical of the financial soundness of the decision rather than presenting it simply as an environmental achievement.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8246" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8246">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8246" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 6</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8247" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8247">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Swedish government formation after left-bloc collapse</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8247">
+          <p class="comparison-text">Coverage of this topic comes from a single source. In a column in Neue Zürcher Zeitung, Linda Koponen argues that the Left Party&#x27;s inflexible demand for a cabinet post caused Swedish left-bloc coalition talks to collapse, thereby allowing Ulf Kristersson&#x27;s right-leaning minority government to remain in power despite its weak mandate. She notes that no one within the Left Party itself seems to have anticipated that the talks could fail, and identifies the Centre Party&#x27;s abrupt policy reversal as the decisive factor that doomed any alternative left-leaning government. As no other outlet is represented on this topic, there is no competing framing to contrast, only this focused account placing responsibility for the breakdown squarely on the left.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8247" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8247">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8247" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 6</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8248" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8248">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Switzerland-EU relations and the Bilaterale III package</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8248">
+          <p class="comparison-text">Coverage of this topic currently rests on a single article, a report by Niklaus Nuspliger in Neue Zürcher Zeitung, which focuses on the business lobby Economiesuisse launching a public campaign to counter the gathering momentum of EU-skeptic opponents of the new Bilaterale III treaty package. The piece frames the pro-treaty camp as having been on the defensive and now stepping &quot;out of cover,&quot; presenting the argument that without the new agreements Switzerland&#x27;s privileged market access could gradually erode, not only in sectors directly covered by the deal but potentially across the broader economy. Since no other source in this set addresses the topic, there is no cross-source contrast to draw, but the report itself centers the framing of pro-EU forces mobilizing in response to rising skepticism rather than simply describing the treaty&#x27;s content.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8248" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8248">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8248" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 7</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8249" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8249">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Quiet dissent against Putin&#x27;s rule in Russia</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8249">
+          <p class="comparison-text">This topic is covered by a single source. In her article for Neue Zürcher Zeitung, Inna Hartwich documents how, with public demonstrations banned in Russia, ordinary citizens resort to coded, creative micro-acts of subversion, teacups, rubber ducks, poems, toilet brushes, to signal dissent while evading arrest. Rather than treating pervasive public silence as evidence of acquiescence to Putin&#x27;s rule, Hartwich frames these quiet gestures as proof that discontent persists beneath the surface, finding ingenious outlets even under tight repression.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8249" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8249">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8249" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 16</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8250" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8250">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Migration &amp; Society</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Immigration policy in France and its costs</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8250">
+          <p class="comparison-text">This topic is covered by a single source. In an interview with Neue Zürcher Zeitung conducted by Daniel Rickenbacher, think-tank leader Nicolas Pouvreau-Monti argues that France has lost control over immigration, which he estimates carries a net fiscal cost of around 40 billion euros per year. He contends that immigration is deepening social and cultural problems, and that without stricter limits on asylum and family reunification, France risks a demographic transformation that could fragment the country into separate diaspora communities. As the only source on this topic, the piece presents one sharply framed, polemical viewpoint rather than a cross-source debate, voiced by the interviewee rather than by the newspaper itself.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8250" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8250">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8250" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 5</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8251" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8251">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Ethiopia-Eritrea border conflict</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8251">
+          <p class="comparison-text">This topic is covered by a single source. In his report for Neue Zürcher Zeitung, Samuel Misteli documents an escalating military confrontation between Ethiopia and Eritrea, noting airstrikes and artillery exchanges along the border that began in mid-November. The article frames the clashes not merely as a bilateral border dispute but as a potential trigger for wider regional instability, citing analysts who warn that neighboring states such as Sudan, Egypt and Somalia could be drawn into the conflict, placing the story within the broader context of Red Sea and Horn of Africa security. With no other newspapers in the corpus covering this development, there is no cross-source contrast to draw.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8251" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8251">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8251" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 4</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8252" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8252">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Technology &amp; Media</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Debate over AI risk and industry self-interest</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8252">
+          <p class="comparison-text">All three pieces on this topic come from Der Spiegel, forming a connected series that strips away the public rhetoric of the AI debate to reveal underlying commercial motives. One unsigned article argues that behind the apparent clash between AI doomsayers and techno-optimists lies a shared true motive, economic power, despite rogue AI agents already having caused real security incidents. A second unsigned article narrows the focus to Nvidia CEO Jensen Huang specifically, arguing that his relentlessly upbeat public messaging about AI serves his company&#x27;s enormous financial stake in a deregulated industry, and that he leverages his political closeness to Trump, as well as ties extending to China&#x27;s Xi Jinping, to protect Nvidia&#x27;s business. In a column for Der Spiegel, Simon Book adds a complementary but seemingly opposite angle: rather than targeting the optimists, he scrutinizes the dire warnings of existential risk voiced by OpenAI&#x27;s Sam Altman and Anthropic&#x27;s Dario Amodei, arguing that these warnings too serve self-interest, functioning as a &quot;regulatory capture&quot; strategy meant to freeze current incumbents&#x27; advantage into law and make life harder for smaller and Chinese competitors. Together, the first two pieces unmask self-interest behind industry voices downplaying AI risk, while Book&#x27;s column unmasks a parallel self-interest behind industry voices amplifying that same risk, jointly painting a picture of an industry where both alarm and reassurance serve the bottom line.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8252" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8252">
+            Citations (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8252" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 143 — "Geld oder Leben?"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 144 — "Nvidia, Huang und der KI-Boom: &quot;Don&#x27;t…"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 145 — "Die Strickleiterstrategie der KI-Konzerne"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8253" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8253">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Geopolitical investment competition in African infrastructure</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8253">
+          <p class="comparison-text">Both articles come from Neue Zürcher Zeitung and cover the same broad story, but with somewhat different emphasis. Samuel Misteli&#x27;s piece describes a new wave of megaproject investment across Africa driven by China, Western countries, Gulf states, and African nations themselves, framing it as part of a wider geopolitical race for influence on a continent of rising demographic and economic weight, while leaving open whether this will lift Africa out of poverty or trigger another debt crisis. The second, unsigned article, reflecting an institutional stance, broadens the frame further, stressing that this is no longer a two-way contest between China and the West but a multi-player competition in which Gulf states, especially the United Arab Emirates, play an increasingly prominent and double-edged role: Neue Zürcher Zeitung notes that the Emirates are simultaneously pouring investment into African infrastructure and fueling conflicts on the continent, such as the war in Sudan. This article also places greater emphasis than Misteli&#x27;s on the idea that Africa itself is no longer merely the passive object of great-power rivalry but is increasingly mobilizing its own capital and becoming an active participant in the competition.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8253" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8253">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8253" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 22 — "Milliarden fliessen in grosse Infrastrukturprojekte in…"</li>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 23 — "Die Ankunft der Neureichen – Chinas,…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8254" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8254">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Clariant&#x27;s acquisition of Ashland in the chemical industry</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8254">
+          <p class="comparison-text">This topic is covered by a single source, Neue Zürcher Zeitung, in a piece signed by Dominik Feldges. He frames Clariant&#x27;s roughly 4.7 billion dollar acquisition of Ashland as a turning point for a company that had spent recent years shrinking itself through divestitures, and argues it is now pivoting toward growth, backed by a capital increase and a new major shareholder, the investment firm CD&amp;R. With no other outlet covering the deal, there is no competing emphasis or counter-narrative to compare, only Feldges&#x27;s framing of a strategic reversal at the Swiss chemicals group.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8254" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8254">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8254" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 23</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8255" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8255">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Technology &amp; Media</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Nvidia chip smuggling to China and CEO ties</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8255">
+          <p class="comparison-text">Coverage of this topic comes entirely from Neue Zürcher Zeitung, in two pieces with distinct angles. In an investigative report, Katrin Büchenbacher uncovers a tangled network of companies built by Alice Huang, romantically linked to Nvidia CEO Jensen Huang, and her husband, a network she reports allegedly helped smuggle advanced Nvidia chips into China despite US export restrictions, raising pointed questions about what Jensen Huang himself knew. The second piece, a signed opinion column by Peter A. Fischer, broadens the lens considerably: he argues that Trump&#x27;s reinstatement of the Nvidia CEO and the blurring of political power and private business interests within Trump&#x27;s own circle echo the corrosive dynamics that produced Putin&#x27;s crony-capitalist Russia, and insists that efficient capitalism depends on a strict separation between politics and business, one the United States must defend before it is too late. Where Büchenbacher&#x27;s reporting stays close to the concrete facts of the smuggling allegations, Fischer uses the episode as a springboard for a broader warning about the erosion of boundaries between state power and private enterprise in America.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8255" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8255">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8255" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 4 — "Der Nvidia-Skandal geht über die Liebesaffäre…"</li>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 17 — "Wehret den Anfängen"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8256" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8256">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Settler violence in the West Bank</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8256">
+          <p class="comparison-text">This topic is covered only by Der Spiegel, which reports on a violent attack attributed to Israeli settlers against an American photographer and Palestinian villagers during the olive harvest in the West Bank. The unsigned report, headlined with the victim&#x27;s own words (&quot;Beaten, not broken&quot;), frames the episode as emblematic of a broader failure to prosecute such attacks and criticizes the Israeli government for not acting decisively enough against settler violence. With no other outlet addressing the story, there is no cross-source contrast to draw, only Der Spiegel&#x27;s own critical framing of the incident and its institutional implications.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8256" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8256">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8256" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 137</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8257" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8257">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Technology &amp; Media</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Silicon Valley tech elite and threats to democracy</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8257">
+          <p class="comparison-text">Coverage of this topic comes from a single source, Der Spiegel, in the form of a two-part interview with historian Jill Lepore, so there is no cross-outlet comparison here, only one extended argument unfolding across two installments. In the first part, Lepore focuses on what she calls the &quot;artificial state&quot;: she argues that Silicon Valley&#x27;s tech elite claims a power exceeding that of the state itself, replacing democratic public debate with social media and artificial intelligence, a shift she says is eroding the liberal nation-state and dissolving national borders. In the second part she sharpens the historical framing, contending that Elon Musk and other tech billionaires are reviving technocratic ideas discredited since the 1930s, endangering both democracy and natural resources, and she points to Musk&#x27;s attempts to influence elections in Italy, Britain and Germany in pursuit of a &quot;grand vision of the future&quot; that is in fact rooted in decades-old, long-rejected thinking. Taken together, the two parts present a single, consistent stance warning of an existential challenge to democratic governance from the new tech oligarchy, while still leaving room, in Lepore&#x27;s view, for resistance.</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8257" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8257">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8257" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 141 — "Interview mit Jill Lepore über Silicon…"</li>
+            <li>Der Spiegel, Dec 1, 2026, p. 142 — "Interview mit Jill Lepore über Technokratie,…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8258" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8258">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">France&#x27;s fiscal policy and debt brake proposal</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8258">
+          <p class="comparison-text">Coverage of this topic comes from a single source: a column in Neue Zürcher Zeitung by Daniel Steinvorth, who takes a critical view of Macron&#x27;s proposed fiscal &quot;golden rule.&quot; Steinvorth argues that Macron has arrived late to fiscal discipline, after years of rising French debt accompanied by tax cuts rather than spending restraint. He contends that the proposed rule is a notably weak instrument compared with Switzerland&#x27;s or Germany&#x27;s debt brakes, since it mainly imposes planning obligations rather than establishing real numerical limits on new borrowing, unlike the Swiss model. Since no other source addresses this topic, there is no cross-source debate to report, only this one critical framing highlighting the gap between French rhetoric and the stricter institutional tools adopted elsewhere in Europe.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8258" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8258">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8258" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 19</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8259" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8259">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Swiss SVP leadership dispute</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8259">
+          <p class="comparison-text">Both articles on this topic come from Neue Zürcher Zeitung and cover the same underlying episode from two different angles. The piece bylined by Christina Neuhaus centers on Thomas Aeschi&#x27;s apology for his confrontation with federal police on the steps of the Federal Palace, framing the story mainly as one of personal scandal and internal SVP infighting over his and Michael Graber&#x27;s bids for a Federal Council seat. The second piece, presented as a direct interview with Aeschi, goes well beyond the apology: he defends his candidacy and uses the platform to lay out policy positions, notably arguing that Switzerland&#x27;s security priorities must be adjusted given the changed security situation in Europe, while also addressing Swiss-EU bilateral relations and state finances. Where the first article treats the incident chiefly as a personal and intra-party drama, the second uses it as a springboard for Aeschi to present a broader political agenda.</p>
+          <p class="section-sources">Sources: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8259" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8259">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8259" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 1 — "Thomas Aeschi entschuldigt sich"</li>
+            <li>Neue Zürcher Zeitung, Dec 1, 2026, p. 8 — "«Mein Verhalten auf der Treppe war…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8260" data-category="additional_coverage">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8260">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Additional Coverage</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Germany&#x27;s domestic coalition politics and transatlantic alliance (Westbindung)</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8260">
+          <p class="comparison-text">Additional coverage (not merged into a cross-source comparison): The author argues that the two forces that have held postwar Germany together - the internal CDU/CSU-SPD consensus and the external Western alliance (US/NATO/EU) - are both weakening, with Trump&#x27;s erratic relationship with Europe and apparent sympathy for Putin undermining Germany&#x27;s security guarantees, while domestic trust between the governing parties erodes toward the political fringes. Key excerpt: &quot;In diesem Jahr schien es oft, als verstünde sich Trump besser mit Russlands Autokraten Wladimir Putin als mit den demokratischen Regierungen in Europa.&quot;</p>
+          <p class="section-sources">Sources: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8260" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8260">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8260" hidden>
+            <ul>
+            <li>Der Spiegel, Dec 1, 2026, p. 6</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-link" href="accessibility.html">Accessibility statement</a>
+    <a class="footer-link" href="terms.html">Terms of use</a>
+    <a class="footer-link" href="privacy.html">Privacy policy</a>
+  </footer>
+  <script>
+    function toggleSection(header) {
+      var body = document.getElementById(header.getAttribute('aria-controls'));
+      var wasExpanded = header.getAttribute('aria-expanded') === 'true';
+      header.setAttribute('aria-expanded', String(!wasExpanded));
+      body.hidden = wasExpanded;
+    }
+
+    document.addEventListener('click', function (e) {
+      var shareBtn = e.target.closest('.share-link-btn');
+      if (shareBtn) {
+        var url = location.origin + location.pathname + '#' + shareBtn.getAttribute('data-anchor');
+        navigator.clipboard.writeText(url).then(function () {
+          if (!shareBtn.dataset.original) { shareBtn.dataset.original = shareBtn.textContent; }
+          shareBtn.textContent = shareBtn.getAttribute('data-copied-label');
+          clearTimeout(shareBtn._copyTimeout);
+          shareBtn._copyTimeout = setTimeout(function () {
+            shareBtn.textContent = shareBtn.dataset.original;
+          }, 1600);
+        });
+        return;
+      }
+
+      var header = e.target.closest('.section-header');
+      if (header) {
+        toggleSection(header);
+        return;
+      }
+
+      var toggleAll = e.target.closest('.toggle-all-btn');
+      if (toggleAll) {
+        var headers = document.querySelectorAll('.section-header');
+        var anyCollapsed = Array.prototype.some.call(headers, function (h) {
+          return h.getAttribute('aria-expanded') === 'false';
+        });
+        headers.forEach(function (h) {
+          var body = document.getElementById(h.getAttribute('aria-controls'));
+          h.setAttribute('aria-expanded', String(anyCollapsed));
+          body.hidden = !anyCollapsed;
+        });
+        return;
+      }
+
+      var toggle = e.target.closest('.citations-toggle');
+      document.querySelectorAll('.citations-popup:not([hidden])').forEach(function (popup) {
+        if (!toggle || popup.id !== toggle.getAttribute('aria-controls')) {
+          popup.hidden = true;
+          var btn = document.querySelector('[aria-controls="' + popup.id + '"]');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      if (toggle) {
+        var popup = document.getElementById(toggle.getAttribute('aria-controls'));
+        var wasHidden = popup.hidden;
+        popup.hidden = !wasHidden;
+        toggle.setAttribute('aria-expanded', String(wasHidden));
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.citations-popup:not([hidden])').forEach(function (popup) {
+          popup.hidden = true;
+        });
+        return;
+      }
+      var header = e.target.closest('.section-header');
+      if (header && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        toggleSection(header);
+      }
+    });
+  </script>
+</body>
+</html>

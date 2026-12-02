@@ -1,0 +1,2230 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") {
+        document.documentElement.setAttribute("data-theme", stored);
+      }
+    } catch (e) {}
+  })();
+  function __themeIsDark() {
+    var stored = document.documentElement.getAttribute("data-theme");
+    if (stored === "dark") return true;
+    if (stored === "light") return false;
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  function __syncThemeToggles() {
+    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(__themeIsDark()));
+    });
+  }
+  function __toggleTheme() {
+    try {
+      var next = __themeIsDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    } catch (e) {}
+    __syncThemeToggles();
+  }
+  document.addEventListener("DOMContentLoaded", __syncThemeToggles);
+</script>
+<script>
+  (function () {
+    try {
+      if (navigator.sendBeacon) {
+        var payload = JSON.stringify({ referrer: document.referrer });
+        navigator.sendBeacon("https://geopolitics-analytics.meirshemesh.workers.dev/collect", new Blob([payload], { type: "text/plain" }));
+      }
+    } catch (e) {}
+  })();
+</script>
+<title>דוח יומי - יום רביעי, 2 בדצמבר 2026</title>
+<link rel="icon" href="../assets/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+<style>
+  @font-face {
+    font-family: "Assistant";
+    src: url("../assets/fonts/Assistant-Variable.ttf") format("truetype-variations");
+    font-weight: 200 800;
+  }
+
+  :root {
+  --tok-security_conflict-color: #8a3324;
+  --tok-security_conflict-bg: #f7e6e2;
+  --tok-diplomacy_international-color: #2a5b8a;
+  --tok-diplomacy_international-bg: #e3edf5;
+  --tok-trade_economics-color: #8a6114;
+  --tok-trade_economics-bg: #faf1dd;
+  --tok-domestic_politics-color: #5c3d82;
+  --tok-domestic_politics-bg: #f0e9f6;
+  --tok-migration_society-color: #1f6f76;
+  --tok-migration_society-bg: #e6f3f2;
+  --tok-society_culture-color: #a5457a;
+  --tok-society_culture-bg: #f8e8f0;
+  --tok-technology_media-color: #3d6b3d;
+  --tok-technology_media-bg: #e9f2e6;
+  --tok-energy_environment-color: #7a6a1a;
+  --tok-energy_environment-bg: #f5f0dd;
+  --tok-additional_coverage-color: #6b6560;
+  --tok-additional_coverage-bg: #efece6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+      --tok-security_conflict-color: #e0a08f;
+  --tok-security_conflict-bg: #3a2019;
+      --tok-diplomacy_international-color: #8fb8dd;
+  --tok-diplomacy_international-bg: #182a38;
+      --tok-trade_economics-color: #e0b859;
+  --tok-trade_economics-bg: #332a13;
+      --tok-domestic_politics-color: #c6a6ea;
+  --tok-domestic_politics-bg: #2c2138;
+      --tok-migration_society-color: #6fc9d0;
+  --tok-migration_society-bg: #12302f;
+      --tok-society_culture-color: #e2a0c6;
+  --tok-society_culture-bg: #381e2c;
+      --tok-technology_media-color: #8fc98f;
+  --tok-technology_media-bg: #1c2e1c;
+      --tok-energy_environment-color: #cdbb5c;
+  --tok-energy_environment-bg: #2e2913;
+      --tok-additional_coverage-color: #a89f91;
+  --tok-additional_coverage-bg: #2a2620;
+  }
+}
+:root[data-theme="dark"] {
+    --tok-security_conflict-color: #e0a08f;
+  --tok-security_conflict-bg: #3a2019;
+    --tok-diplomacy_international-color: #8fb8dd;
+  --tok-diplomacy_international-bg: #182a38;
+    --tok-trade_economics-color: #e0b859;
+  --tok-trade_economics-bg: #332a13;
+    --tok-domestic_politics-color: #c6a6ea;
+  --tok-domestic_politics-bg: #2c2138;
+    --tok-migration_society-color: #6fc9d0;
+  --tok-migration_society-bg: #12302f;
+    --tok-society_culture-color: #e2a0c6;
+  --tok-society_culture-bg: #381e2c;
+    --tok-technology_media-color: #8fc98f;
+  --tok-technology_media-bg: #1c2e1c;
+    --tok-energy_environment-color: #cdbb5c;
+  --tok-energy_environment-bg: #2e2913;
+    --tok-additional_coverage-color: #a89f91;
+  --tok-additional_coverage-bg: #2a2620;
+}
+[data-category="security_conflict"] { --cat-color: var(--tok-security_conflict-color); --cat-bg: var(--tok-security_conflict-bg); }
+[data-category="diplomacy_international"] { --cat-color: var(--tok-diplomacy_international-color); --cat-bg: var(--tok-diplomacy_international-bg); }
+[data-category="trade_economics"] { --cat-color: var(--tok-trade_economics-color); --cat-bg: var(--tok-trade_economics-bg); }
+[data-category="domestic_politics"] { --cat-color: var(--tok-domestic_politics-color); --cat-bg: var(--tok-domestic_politics-bg); }
+[data-category="migration_society"] { --cat-color: var(--tok-migration_society-color); --cat-bg: var(--tok-migration_society-bg); }
+[data-category="society_culture"] { --cat-color: var(--tok-society_culture-color); --cat-bg: var(--tok-society_culture-bg); }
+[data-category="technology_media"] { --cat-color: var(--tok-technology_media-color); --cat-bg: var(--tok-technology_media-bg); }
+[data-category="energy_environment"] { --cat-color: var(--tok-energy_environment-color); --cat-bg: var(--tok-energy_environment-bg); }
+[data-category="additional_coverage"] { --cat-color: var(--tok-additional_coverage-color); --cat-bg: var(--tok-additional_coverage-bg); }
+
+  :root {
+    --bg: #e8dfc9;
+    --bg-elevated: #fffbf2;
+    --text: #1c1712;
+    --text-muted: #5f5240;
+    --border: #cdb98d;
+    --masthead-accent: #8f2c22;
+    --accent2: #a8702f;
+    --pill-bg: #fffbf2;
+    --pill-text: #1c1712;
+    --pill-border: #cdb98d;
+    --chip-selected-text: #ffffff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b1815;
+      --bg-elevated: #242019;
+      --text: #f1ebe0;
+      --text-muted: #b6ac98;
+      --border: #3c3527;
+      --masthead-accent: #df6f5f;
+      --accent2: #dba75c;
+      --pill-bg: #242019;
+      --pill-text: #f1ebe0;
+      --pill-border: #3c3527;
+      --chip-selected-text: #2a1210;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1b1815;
+    --bg-elevated: #242019;
+    --text: #f1ebe0;
+    --text-muted: #b6ac98;
+    --border: #3c3527;
+    --masthead-accent: #df6f5f;
+    --accent2: #dba75c;
+    --pill-bg: #242019;
+    --pill-text: #f1ebe0;
+    --pill-border: #3c3527;
+    --chip-selected-text: #2a1210;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Assistant", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  
+  .top-nav {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 0.65rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .top-nav-logo-link { display: flex; align-items: center; }
+  .top-nav-logo { height: 56px; width: auto; display: block; }
+  .top-nav-links { display: flex; align-items: center; gap: 1.1rem; }
+  .top-nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .top-nav-link:hover {
+    color: var(--masthead-accent);
+    text-decoration: underline;
+  }
+
+  .category-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: .55rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+  }
+  /* Only the category pills scroll horizontally (flex:1 + min-width:0 lets
+     this shrink below its content width inside the flex row, which is what
+     actually makes overflow-x kick in) - .toggle-all-btn sits outside this
+     scrollable area as a fixed sibling, so it's always visible without
+     having to scroll the pill list first, even on a many-category day. */
+  .category-nav-links {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  .category-nav-link {
+    flex-shrink: 0;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    border: 1px solid var(--pill-border);
+  }
+  .category-nav-link:hover { color: var(--masthead-accent); border-color: var(--masthead-accent); }
+  .toggle-all-btn {
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid var(--pill-border);
+    border-radius: 999px;
+    padding: .3rem .7rem;
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .toggle-all-btn:hover { color: var(--masthead-accent); border-color: var(--masthead-accent); }
+
+  .masthead {
+    background: var(--bg-elevated);
+    border-bottom: 3px solid var(--masthead-accent);
+    padding: 2.75rem 1.5rem 2.25rem;
+  }
+  .masthead-inner { max-width: 44rem; margin: 0 auto; }
+  .eyebrow {
+    margin: 0 0 .5rem;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--masthead-accent);
+    text-transform: uppercase;
+  }
+  .report-title { margin: 0 0 1.5rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.01em; }
+  .thin-day-note { margin: -.5rem 0 1.25rem; padding: .5rem .9rem; border-inline-start: 3px solid var(--masthead-accent); background: var(--bg); color: var(--text); font-size: .9rem; line-height: 1.5; }
+  .revision-note { margin: -1rem 0 1.5rem; font-size: .85rem; color: var(--text-muted); font-style: italic; }
+  .sources-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+  .sources-label { font-size: .85rem; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+  .sources-pills { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; }
+  .sources-pills li {
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    color: var(--pill-text);
+    padding: .35rem .85rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 500;
+  }
+
+  .report-body {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.25rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .topic-section {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .9rem;
+    padding: 1.5rem 1.6rem 1.65rem;
+    border-inline-start: 5px solid var(--cat-color);
+  }
+  /* Subtle featured-item bleed for wide-reach topics (source_count>=3 or
+     language_count>=2) - the negative inline margin is symmetric (both
+     sides), so a prominent card stays centered under narrower neighbors
+     above/below it rather than shifting to one side; padding-inline is
+     bumped by the same amount pulled out by the margin, so the actual
+     text column still lines up with regular cards, not just the card box. */
+  .topic-section--prominent {
+    margin-inline: -.75rem;
+    padding-inline: 2.35rem;
+  }
+  .topic-section--prominent .section-title { font-size: 1.45rem; }
+
+  .section-header { cursor: pointer; }
+  .section-header:hover .section-title { color: var(--masthead-accent); }
+  .topic-meta { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+  .category-dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--cat-color); flex-shrink: 0; }
+  .category-label {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--cat-color);
+    background: var(--cat-bg);
+    padding: .2rem .6rem;
+    border-radius: 999px;
+  }
+  .coverage-badge { font-size: .72rem; color: var(--text-muted); }
+  .section-title-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .section-title { margin: 0; font-size: 1.3rem; font-weight: 700; line-height: 1.4; transition: color .15s ease; }
+  .expand-chevron {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border);
+    color: var(--text-muted);
+    /* Rotation is purely vertical (180deg <-> 0deg) - never left/right - so
+       it reads identically in RTL and LTR, unlike a sideways-pointing chevron. */
+    transform: rotate(180deg);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .section-header:hover .expand-chevron { background: var(--pill-bg); }
+  .section-header[aria-expanded="false"] .expand-chevron { transform: rotate(0deg); }
+  .section-body { margin-top: .75rem; }
+  .comparison-text { margin: 0 0 1rem; font-size: 1rem; color: var(--text); line-height: 1.85; }
+  .section-sources {
+    margin: 0;
+    font-size: .82rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: .75rem;
+  }
+  .section-sources b { color: var(--text); font-weight: 600; }
+
+  .section-actions { position: relative; margin-top: .6rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .share-link-btn {
+    background: none;
+    border: none;
+    padding: .2rem .3rem;
+    margin: 0;
+    font: inherit;
+    font-size: .78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: .4rem;
+    transition: background .15s ease, color .15s ease;
+  }
+  .share-link-btn:hover { background: var(--pill-bg); color: var(--masthead-accent); }
+  .citations-toggle {
+    background: none;
+    border: none;
+    padding: .2rem .3rem;
+    margin: 0;
+    font: inherit;
+    font-size: .78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    border-radius: .4rem;
+    transition: background .15s ease, color .15s ease;
+  }
+  .citations-toggle:hover { background: var(--pill-bg); color: var(--masthead-accent); }
+  .chevron-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border);
+    font-size: .65rem;
+    line-height: 1;
+    transition: transform .15s ease;
+  }
+  .citations-toggle[aria-expanded="true"] .chevron-circle { transform: rotate(180deg); }
+  .citations-popup {
+    position: absolute;
+    top: 100%;
+    inset-inline-start: 0;
+    z-index: 10;
+    margin-top: .4rem;
+    width: max-content;
+    min-width: 14rem;
+    max-width: min(26rem, 100%);
+    max-height: 14rem;
+    overflow-y: auto;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    padding: .6rem .8rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  }
+  .citations-popup ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    /* Citation lines are almost entirely Latin/numeric (newspaper name, date,
+       page, headline) - only the page-label word is in the page's own script.
+       Forcing ltr here keeps each line in one predictable reading order
+       instead of letting the surrounding RTL page bidi-reorder the mixed
+       script segments (this is applied to the list, not .citations-popup
+       itself, so the popup's own inset-inline-start positioning still
+       follows the real page direction). */
+    direction: ltr;
+    text-align: left;
+  }
+  .citations-popup li { font-size: .8rem; color: var(--text); line-height: 1.5; }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 2cm 1.8cm;
+      @bottom-center { content: counter(page) " / " counter(pages); font-size: 9px; color: #888; }
+    }
+  :root {
+    --bg: #e8dfc9 !important;
+    --bg-elevated: #fffbf2 !important;
+    --text: #1c1712 !important;
+    --text-muted: #5f5240 !important;
+    --border: #cdb98d !important;
+    --masthead-accent: #8f2c22 !important;
+    --accent2: #a8702f !important;
+    --pill-bg: #fffbf2 !important;
+    --pill-text: #1c1712 !important;
+    --pill-border: #cdb98d !important;
+    --chip-selected-text: #ffffff !important;
+    --tok-security_conflict-color: #8a3324 !important;
+    --tok-security_conflict-bg: #f7e6e2 !important;
+    --tok-diplomacy_international-color: #2a5b8a !important;
+    --tok-diplomacy_international-bg: #e3edf5 !important;
+    --tok-trade_economics-color: #8a6114 !important;
+    --tok-trade_economics-bg: #faf1dd !important;
+    --tok-domestic_politics-color: #5c3d82 !important;
+    --tok-domestic_politics-bg: #f0e9f6 !important;
+    --tok-migration_society-color: #1f6f76 !important;
+    --tok-migration_society-bg: #e6f3f2 !important;
+    --tok-society_culture-color: #a5457a !important;
+    --tok-society_culture-bg: #f8e8f0 !important;
+    --tok-technology_media-color: #3d6b3d !important;
+    --tok-technology_media-bg: #e9f2e6 !important;
+    --tok-energy_environment-color: #7a6a1a !important;
+    --tok-energy_environment-bg: #f5f0dd !important;
+    --tok-additional_coverage-color: #6b6560 !important;
+    --tok-additional_coverage-bg: #efece6 !important;
+  }
+    body { background: #fff; }
+    .top-nav { display: none; }
+    .category-nav { display: none; }
+    /* The on-screen column of sections is a flex container (gap between cards). WeasyPrint lays a flex container
+       out again for every page it spans, so PDF time grew with the square of the number of sections (measured
+       2026-11-16: 50 sections took 209 s per language, 5 s with this rule). In print the sections are ordinary
+       blocks and the gap becomes a bottom margin. The screen layout is untouched. */
+    .report-body { display: block; }
+    .report-body > .topic-section { margin-bottom: 1.5rem; }
+    .report-body > .topic-section:last-child { margin-bottom: 0; }
+    /* .section-actions used to be display:none outright (it only ever held the
+       share-link button, meaningless on paper) - but it's also the citations
+       toggle+popup's containing element, so hiding it wholesale silently hid
+       the citations fix below too (caught via an actual PDF-text check, not
+       just reading the CSS - the popup's [hidden] override alone did nothing
+       while its ancestor stayed display:none). Now only the share button is
+       hidden; the container itself switches to a plain block flow so the
+       citations toggle-label and popup stack vertically under it. */
+    .section-actions { display: block; }
+    .share-link-btn { display: none; }
+    /* PDF is generated once from the default (all-expanded) HTML string, so
+       this only guards against someone printing the live page in a browser
+       after collapsing sections there - the body must never be hidden in print. */
+    .section-body[hidden] { display: block !important; }
+    .expand-chevron { display: none; }
+    .section-header { cursor: default; }
+    /* Same reasoning as .section-body above: the citations popup is only ever
+       un-hidden by the click-handler JS below, and WeasyPrint (which renders
+       the PDF from this same HTML string) never runs JS - so without this,
+       per-article citations would never appear in the PDF, only the plain
+       "Sources: X, Y, Z" line rendered elsewhere in the section. Forcing it
+       visible here does not touch the on-screen [hidden] toggle behavior,
+       since this rule only applies inside @media print. */
+    .citations-toggle { cursor: default; pointer-events: none; }
+    .citations-toggle .chevron-circle { display: none; }
+    .citations-popup[hidden] {
+      display: block !important;
+      position: static;
+      width: auto;
+      max-width: none;
+      max-height: none;
+      overflow: visible;
+      box-shadow: none;
+      border: none;
+      background: none;
+      margin: .3rem 0 0;
+      padding: 0;
+    }
+  }
+
+  
+  .site-footer {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    font-size: .8rem;
+  }
+  .footer-link { color: var(--text-muted); text-decoration: none; }
+  .footer-link:hover { color: var(--masthead-accent); text-decoration: underline; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--masthead-accent);
+    outline-offset: 2px;
+  }
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border, var(--border));
+    background: var(--pill-bg, var(--bg-elevated));
+    color: var(--pill-text, var(--text));
+    cursor: pointer;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  /* border-color only, not the icon's `color` - measured contrast: --accent2
+     against the light pill background is 4.05:1, clearing the 3:1 minimum
+     for a non-text UI element (this border) but short of the 4.5:1 normal-
+     text minimum, so it's not used for the icon glyph itself (which stays
+     --masthead-accent, already verified safe everywhere, on hover too). */
+  .theme-toggle:hover { color: var(--masthead-accent); border-color: var(--accent2); }
+  .theme-toggle-icon { display: none; }
+  .theme-toggle .icon-moon { display: inline; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: inline; }
+  }
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+  :root[data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
+  /* "Contact" dropdown (added 2026-10-08) - built on native <details>/
+     <summary> (see contact_menu_html()), styled here so every page type
+     that injects shared_chrome_css() gets it without a separate per-page
+     CSS edit (the exact kind of page this project has historically missed -
+     see CLAUDE.md on Contact/Advanced filter once forgotten on the
+     homepage/archive, which build their own nav/CSS separately). */
+  .contact-menu { position: relative; }
+  .contact-menu summary { list-style: none; cursor: pointer; }
+  .contact-menu summary::-webkit-details-marker { display: none; }
+  .contact-menu-popup {
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    margin-top: .4rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 9rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    padding: .4rem;
+    z-index: 50;
+  }
+  .contact-menu-popup a {
+    padding: .4rem .6rem;
+    border-radius: .35rem;
+    font-size: .82rem;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .contact-menu-popup a:hover { background: var(--bg); color: var(--masthead-accent); }
+  @media print {
+    .site-footer { display: none; }
+    .theme-toggle { display: none; }
+    .contact-menu { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a class="top-nav-logo-link" href="../index.html" aria-label="מעקב גאופוליטיקה יומי - דף הבית"><img class="top-nav-logo" src="../assets/images/MS_Logo.png" alt=""></a>
+    <div class="top-nav-links">
+      
+      <a class="top-nav-link" href="archive.html">← לכל הדוחות</a>
+      <a class="top-nav-link" href="filter.html">סינון מתקדם</a>
+      <a class="top-nav-link" href="trends.html">מגמות</a>
+      <a class="top-nav-link top-nav-lang-link" href="../en/report_2026-12-02_en.html">English</a>
+      <a class="top-nav-link top-nav-lang-link" href="../de/report_2026-12-02_de.html">Deutsch</a>
+      <a class="top-nav-link" href="report_2026-12-02_he.pdf">⬇ הורד PDF</a>
+      <details class="contact-menu">
+      <summary class="top-nav-link">צור קשר</summary>
+      <div class="contact-menu-popup" role="menu">
+        <a role="menuitem" href="mailto:meir@meirshemesh.com">אימייל</a>
+        <a role="menuitem" href="https://meirshemesh.com" target="_blank" rel="noopener">אתר אישי</a>
+        <a role="menuitem" href="https://www.linkedin.com/in/meir-shemesh-a18633aa/" target="_blank" rel="noopener">לינקדאין</a>
+      </div>
+    </details>
+    <script>
+      document.addEventListener("click", function (e) {
+        document.querySelectorAll("details.contact-menu[open]").forEach(function (d) {
+          if (!d.contains(e.target)) d.removeAttribute("open");
+        });
+      });
+    </script>
+      <button type="button" class="theme-toggle" onclick="__toggleTheme()" aria-label="מצב כהה" aria-pressed="false"><span class="theme-toggle-icon icon-sun" aria-hidden="true">☀</span><span class="theme-toggle-icon icon-moon" aria-hidden="true">☾</span></button>
+    </div>
+  </nav>
+
+  <nav class="category-nav">
+    <div class="category-nav-links"><a class="category-nav-link" href="#section-8214">ביטחון וסכסוכים</a><a class="category-nav-link" href="#section-8216">דיפלומטיה ויחסים בינלאומיים</a><a class="category-nav-link" href="#section-8253">כלכלה וסחר</a><a class="category-nav-link" href="#section-8218">פוליטיקה פנימית</a><a class="category-nav-link" href="#section-8220">הגירה וחברה</a><a class="category-nav-link" href="#section-8227">תרבות וזהות</a><a class="category-nav-link" href="#section-8252">טכנולוגיה ומדיה</a><a class="category-nav-link" href="#section-8215">אנרגיה וסביבה</a><a class="category-nav-link" href="#section-8260">כיסוי נוסף</a></div>
+    <button class="toggle-all-btn" type="button">הרחב הכל / כווץ הכל</button>
+  </nav>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="eyebrow">מעקב גאופוליטיקה יומי</p>
+      <h1 class="report-title">דוח יומי - יום רביעי, 2 בדצמבר 2026</h1>
+      <p class="thin-day-note" role="note">הדוח ל-2.12.2026 מבוסס על 2 עיתונים בלבד, לעומת כ-9 בדרך כלל.</p>
+      <div class="sources-row">
+        <span class="sources-label">עיתונים שנסקרו היום:</span>
+        <ul class="sources-pills"><li>Der Spiegel</li><li>Neue Zürcher Zeitung</li></ul>
+      </div>
+    </div>
+  </header>
+  <main class="report-body">
+
+      <section class="topic-section" id="section-8214" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8214">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">ביטחון וסכסוכים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מלחמת רוסיה-אוקראינה</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8214">
+          <p class="comparison-text">הנושא מכוסה כאן רק על ידי Der Spiegel, המציין את יום השנה הרביעי לפלישה הרוסית לאוקראינה ומדגיש כי המלחמה אינה מגלה כל סימן לסיום. הכתבה הבלתי חתומה מותחת ביקורת על החלטת ממשל טראמפ להקפיא סנקציות חדשות נגד רוסיה לקראת בחירות האמצע, על רקע עליית מחירי הדלק בארצות הברית, ומצטטת ביקורת חריפה לפיה &quot;זהו דבר שאין לשער, שהממשל הזה נכנע לדיקטטור רוסי שפלש באופן בלתי חוקי לאוקראינה וטובח יום יום באזרחים חפים מפשע&quot;. לצד הביקורת המדינית, הכתבה מדגישה את המשך הפגיעה הרוסית באזרחים, ובפרט את ההתקפה הקטלנית על בית ספר בזפוריז&#x27;יה, וכך ממסגרת את יום השנה הן כרגע לזיכרון קולקטיבי והן כהזדמנות לביקורת על המדיניות האמריקאית כלפי רוסיה.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8214" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8214">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8214" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 24</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8215" data-category="energy_environment">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8215">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">אנרגיה וסביבה</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">אסון השיטפונות בנפאל ושינוי האקלים</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8215">
+          <p class="comparison-text">לנושא זה יש מקור יחיד: שתי הכתבות של Der Spiegel, שתיהן בחתימת הכתב סראפין ריבר, מתארות למעשה את אותו מסע עיתונאי לעמק טרישולי בנפאל בעקבות שבר קרחון שגרם לשיטפון קטלני שהרג למעלה מאלף בני אדם, ולכן יש להתייחס אליהן כקול אחד. ריבר, שמציג עצמו כעיתונאי הזר הראשון שהגיע לזירת האסון, כותב כעד ראייה על ההרס שראה במקום, וטוען כי שינוי האקלים הנגרם בידי האדם האיץ את היתוך הקרחונים ותרם לאסון, אף שנפאל עצמה אחראית לכ-0.05 אחוז בלבד מפליטות גזי החממה העולמיות. בכך הוא ממסגר את הטרגדיה כסמל לאי-הצדק האקלימי: המדינות העניות ביותר, שתרומתן להתחממות הגלובלית זניחה, הן אלה שמשלמות את המחיר הכבד ביותר.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8215" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8215">
+            מראי מקום (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8215" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 114 — “Im Tal der Toten”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 115 — “Reportage aus dem Trishuli-Tal: Hinter der…”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8216" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8216">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">דיפלומטיה ויחסים בינלאומיים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">משבר גרינלנד בין טראמפ לדנמרק</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8216">
+          <p class="comparison-text">כל שלוש הכתבות בנושא מקורן ב-Der Spiegel, כך שאין כאן ממש ריבוי זוויות עיתונאיות, אלא יותר התפתחות של עמדת המערכת לאורך זמן, מהכרזה בוטה ועד לתחקיר מעמיק. הכתבה הראשונה מגדירה את צעדי טראמפ כלפי גרינלנד כ&quot;תוקפנות&quot; של ארצות הברית במפורש כבר בכותרת, וממסגרת זאת כחלק מסיפור רחב יותר על שובו הפוליטי של טראמפ שמסתיים לבסוף בתבוסה. הכתבה השנייה מחריפה את הטון ומתארת את חידוש האיומים לספח את האי בכוח כהסלמה מסוכנת הבוחנת את המשפט הבינלאומי, את הסולידריות בברית נאט&quot;ו ואת נכונותה של אירופה להגן על זכות ההגדרה העצמית, תוך ניגוד בין עברה הקולוניאלי של דנמרק לבין פחדה הנוכחי מפלישה אמריקאית לשטחה. הכתבה השלישית, המפורטת ביותר מבין השלוש, מתעדת את ההסלמה ההדרגתית בין וושינגטון, קופנהגן ונוק, ומביאה אזהרות של פוליטיקאים דניים מפני סיכון פלישה, היערכות צבאית של בעלות ברית אירופיות וחששם של תושבי גרינלנד מפני השתלטות אמריקאית, עד לפשרה מתוחה אך לא אלימה בסופו של דבר. יחד, שלוש הכתבות מצטרפות לתמונה הדרגתית אחת של Der Spiegel: מהכרזה דרמטית, דרך אזהרה גיאופוליטית נוקבת, ועד לתיעוד עיתונאי מפורט של האופן שבו המשבר נפרש ונפתר.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8216" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8216">
+            מראי מקום (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8216" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 4 — “US-Aggression: Trump greift nach Grönland”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 22 — “Jetzt reicht es! (Grönlandkrise)”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 23 — “Grönlandkrise: Wie Trump die Insel unter…”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8217" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8217">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">ביטחון וסכסוכים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">חשש מהסלמה עולמית למלחמת עולם</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8217">
+          <p class="comparison-text">לנושא זה יש למעשה קול יחיד: ג&#x27;ידיאון רכמן, הכותב טור בשני מאמרים נפרדים ב-Der Spiegel. בטור הראשון רכמן מתמקד בשאלה הישירה האם העימותים האזוריים הנוכחיים, רוסיה-אוקראינה, איראן מול ישראל וארצות הברית, והמתיחות סביב טייוואן, עלולים להתמזג לכדי מלחמת עולם אחת, בדומה לאופן שבו מלחמת העולם השנייה החלה כמספר מלחמות אזוריות נפרדות. הוא מצביע על שיתוף הפעולה המתהדק בין רוסיה, סין וצפון קוריאה, ועל נכונותם הגוברת של מנהיגים לדבר בגלוי על &quot;מלחמת עולם שלישית&quot;, כסימנים לכך שהסכנה אינה רק רטורית. בטור השני רכמן מרחיב את הניתוח ומתאר את רוסיה, סין, איראן וצפון קוריאה כ&quot;ציר של מתנגדים&quot; הקושר מדינות המערערות על הסדר המובל בידי ארצות הברית, ומזהיר כי גישתו של טראמפ, המבוססת על ויתור על אזורי השפעה לרוסיה ולסין כדי לפייסן, מסוכנת ועלולה לערער את ההרתעה ולהצית תקופה חדשה של עימות גלובלי. במקום זאת הוא תומך בחידוש הרתעה בסגנון נאט&quot;ו. שני הטורים, אם כן, אינם מציגים עימות בין מקורות אלא שתי זוויות משלימות של אותו הכותב: האחת מתריעה מפני עצם האפשרות של היתוך הסכסוכים, והשנייה מצביעה על המדיניות המערבית הספציפית, ויתור על אזורי השפעה, שעלולה להאיץ אותו.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8217" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8217">
+            מראי מקום (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8217" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 100 — “Die große Eskalation”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 101 — “Die Achse der Widersacher und die…”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8218" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8218">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">פוליטיקה פנימית</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">האופוזיציה בטורקיה מול ארדואן</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8218">
+          <p class="comparison-text">הנושא מכוסה כאן רק בידי מקור אחד. Der Spiegel, בכתבה חתומה בידי Şebnem Arsu ו-Anna-Sophie Schneider, מציג פרופיל אוהד יחסית של עוזגיר אוזל, שבנה את מעמדו דווקא מתוך דיכוי משפטי ומאבקי פנים במפלגתו, עד שהפך, לדבריהן, ליריבו הגדול ביותר של ארדואן. הכתבה ממסגרת את עליית אוזל כסיפור תקווה של האופוזיציה הטורקית ומתמקדת במסלול האישי שהוביל אותו להנהגת מפלגה חדשה המסוגלת להתמודד על הנשיאות, אך מאחר שאין כאן מקורות נוספים המתייחסים לאותו נושא, אי אפשר לעמוד על זוויות מתחרות או הבדלי דגש בין עיתונים.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8218" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8218">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8218" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 29</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8219" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8219">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">ביטחון וסכסוכים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מלחמת ישראל-איראן והתגמול</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8219">
+          <p class="comparison-text">לנושא זה שתי כתבות, שתיהן מ-Der Spiegel, המתמקדות בשני היבטים משלימים של אותו אירוע דרמטי: התקפה אמריקנית-ישראלית שהרגה את המנהיג העליון של איראן, עלי חמינאי. הכתבה הראשונה, סקירה חדשותית בלתי חתומה, עוסקת בהשלכות הגיאופוליטיות המיידיות, שביתת הנשק שלא הצליחה לעצור את ההתקפות, חסימת מצר הורמוז בידי איראן שהעלתה את מחירי הגז בעולם, והביקורת שמוטחת בנשיא טראמפ על כך שיזם את המלחמה ללא אסטרטגיה ברורה. הכתבה השנייה היא נקרולוג בלתי חתום המתאר את ארבעת העשורים כמעט של שלטון חמינאי, התבססותו באמצעות משמרות המהפכה, ודיכוי אכזרי של מתנגדים, ובכלל זה טבח המוני בהפגנות בינואר 2026 שגבה לפי חלק מהמקורות למעלה משלושים אלף הרוגים. בעוד הכתבה הראשונה ממסגרת את האירוע כפתיחה למלחמה אזורית רחבה עם השלכות כלכליות עולמיות ותוך הטלת ספק באסטרטגיה האמריקנית, הכתבה השנייה מספקת הקשר היסטורי ומוסרי לדמותו של חמינאי עצמו, ומציגה את מותו כסיום פרק ארוך של שלטון רודני ולא רק כאירוע צבאי.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8219" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8219">
+            מראי מקום (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8219" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 27 — “Warten auf Vergeltung”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 168 — “Nachruf: Ali Khamenei”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8220" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8220">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">הגירה וחברה</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">דיכוי הגירה ופעולות ICE בארה&quot;ב</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8220">
+          <p class="comparison-text">הנושא מכוסה כאן אך ורק על ידי Der Spiegel, בשתי כתבות המציגות זוויות שונות על ההתנגדות למדיניות ההגירה של טראמפ. בכתבה חתומה בידי בריטה קולנברויך, מוצגת אמיליה גונסלס אבלוס כגיבורה עממית שמארגנת התנגדות אזרחית המונית נגד פשיטות ICE האגרסיביות במיניאפוליס, שלפי הכתבה גבו את חייהם של לפחות ארבעה אנשים ושינו את חיי היומיום של מיליוני מהגרים ללא מעמד חוקי בארה&quot;ב. הכתבה הנוספת, ללא ציון שם כותב ולכן משקפת עמדה מערכתית של הירחון, עוסקת בזווית תרבותית שונה לגמרי: היא מתארת כיצד הזמר באד באני ניצל את הופעת ההפסקה של הסופר בול כדי לנסח מחדש את הסמליות הפטריוטית האמריקאית כפאן-אמריקאית, תוך ביקורת סמויה על מדיניות הגירוש, מה שעורר תגובת זעם מצד טראמפ ותומכי MAGA. כך, מעבר לכתבה הביוגרפית המתמקדת בהתנגדות ברחוב, Der Spiegel בוחר להראות גם כיצד הביקורת על מדיניות ההגירה מצאה ביטוי בזירה פופולרית ותרבותית מרכזית בארה&quot;ב.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8220" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8220">
+            מראי מקום (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8220" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 15 — “Die Widerständlerin”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 26 — “Good Bunny”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8221" data-category="energy_environment">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8221">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">אנרגיה וסביבה</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">גיאופוליטיקה של האנרגיה אחרי משבר הורמוז ודעיכת אופ&quot;ק</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8221">
+          <p class="comparison-text">כל חמש הכתבות בנושא זה מקורן ב-Der Spiegel, אך יחד הן בונות תמונה מרובדת ולעיתים מתוחה פנימית של סדר האנרגיה העולמי החדש. כתבה אחת מציגה את ארצות הברית כ&quot;מעצמת אנרגיה&quot; שמנצלת את שליטתה בשווקי הדלק המאובנים, שהתחזקה בעקבות מלחמת איראן וחסימת מיצר הורמוז, כדי לכפות את האינטרסים שלה על העולם, כשאירופה, ובייחוד גרמניה, מצטיירת כצד הנפגע התלוי. כתבה נוספת מציעה זווית כמעט הפוכה: היא טוענת שדווקא אותה משבר האנרגיה מאיץ את המעבר העולמי לרכב חשמלי ואנרגיה מתחדשת, כשסין, לא ארצות הברית, היא שתצא כמרוויחה האמיתית בטווח הארוך, הודות לשליטתה בטכנולוגיה נקייה ובאדמות נדירות, בעוד מדינות הנפט, כולל רוסיה וארצות הברית עצמה, מאבדות ממעמדן. שתי כתבות עובדתיות יותר מתעדות את התפוררות אופ&quot;ק: אחת מדווחת על פרישת איחוד האמירויות הערביות מהארגון לאחר כמעט שישים שנות חברות, והשנייה מנתחת זאת כסימן לדעיכה מבנית של כוחו של הקרטל, שלא יחזור עוד לעוצמתו הקודמת. לבסוף, בטור ב-Der Spiegel, סטפן שולץ מביא את העמדה הביקורתית ביותר כלפי גרמניה עצמה: הוא טוען שאירופה הופכת לתלויה באופן מסוכן הן בגז הנוזלי האמריקאי והן בשרשראות האספקה הסיניות של טכנולוגיה נקייה, ומאשים את הממשלה הגרמנית בכך שהיא מסבסדת דלקים מאובנים במקום לבנות יכולת אירופית עצמאית באנרגיה מתחדשת וסוללות. כך, בעוד הדיווחים העובדתיים על אופ&quot;ק משלימים זה את זה, קיים מתח של ממש בין הנרטיב שמעמיד את ארצות הברית במרכז הכוח העולמי לבין זה שמציב את סין כמנצחת העתידית, ושניהם מתכתבים עם האזהרה האירופית של שולץ מפני תלות כפולה.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8221" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8221">
+            מראי מקום (5)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8221" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 34 — “Der Epochenbruch: Energiefestung am Atlantik”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 35 — “US-Militärblockade im Persischen Golf: Kampf um…”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 35 — “Das bröckelnde Ölkartell”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 36 — “Die zerrissene alte Welt”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 36 — “OPEC&#x27;s Decline Amid the Oil Crisis”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8222" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8222">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">ביטחון וסכסוכים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">תפיסת מדורו ומשפטו בארה&quot;ב</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8222">
+          <p class="comparison-text">הנושא מכוסה במקור יחיד: Der Spiegel מדווח על מבצע צבאי אמריקאי שבמהלכו נתפס הנשיא הוונצואלי ניקולס מדורו, שהובא לאחר מכן לדין בבית משפט בניו יורק באשמות טרור הקשור בסחר בסמים. הכתבה אינה מסתפקת בתיאור עובדתי של המבצע והמשפט, אלא מוסיפה ממד ביקורתי מפורש בציינה כי מומחים רואים במבצע הפרה של המשפט הבינלאומי, שגבתה גם מחיר בחיי אזרחים. כך Der Spiegel ממסגר את הסיפור לא רק כהצלחה מבצעית אמריקאית אלא גם כמעשה שנוי במחלוקת מבחינה משפטית ומוסרית.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8222" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8222">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8222" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 13</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8223" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8223">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">פוליטיקה פנימית</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מנואלה שווזיג ומורשת נורד סטרים 2</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8223">
+          <p class="comparison-text">הנושא מכוסה רק על ידי Der Spiegel, בפרופיל בלתי חתום על מנואלה שווזיג, ראשת ממשלת מקלנבורג-פומרן, המתאר כיצד שרדה פוליטית את הסערה סביב מדיניותה הידידותית לרוסיה ואת מעורבותה בהקמת צינור הגז נורד סטרים 2 תוך עקיפת סנקציות אמריקאיות. הכתבה אינה מתמקדת בשאלה הגיאופוליטית של הפרויקט עצמו אלא במסלול הפוליטי האישי שלה, ומציגה אותה כדמות שהצליחה למרות הפרשה לבנות מחדש פופולריות ואף להוביל את מפלגת ה-SPD לתוצאה חזקה בבחירות המדינה מול מפלגת ה-AfD. בהיעדר כיסוי ממקורות נוספים, אין כאן השוואת זוויות אלא רק את הדגשים הפנימיים של Der Spiegel: שילוב של ביקורת מרומזת על מעורבותה בפרויקט שנחשב כיום שנוי במחלוקת, לצד הכרה ביכולתה הפוליטית, ואף תיאורה כ&quot;פופוליסטית&quot; מסוגלת.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8223" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8223">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8223" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 116</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8224" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8224">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">הגירה וחברה</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מחאות נגד מהגרים בדרום אפריקה</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8224">
+          <p class="comparison-text">הנושא מכוסה במקור יחיד בלבד. Der Spiegel מדווח ללא חתימת מחבר על גל מחאות ברחבי דרום אפריקה נגד הגירה בלתי חוקית, המונעות בעיקר מאבטלה גבוהה, ומתאר את תגובת הממשלה הכוללת גירושים המוניים ומעצרים לצד ניסיון לרכך את הרטוריקה הפומבית. הכתבה מצטטת ישירות ניסוח המדגיש אלימות הדדית, הן כלפי זרים והן מצד זרים, ובכך משקפת את המתח הפוליטי הפנימי בלי שמוצגת זווית נוספת מעיתון אחר.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8224" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8224">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8224" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 54</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8225" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8225">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">דיפלומטיה ויחסים בינלאומיים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מעבר פוליטי בהונגריה ויחסיה עם האיחוד האירופי</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8225">
+          <p class="comparison-text">הנושא מכוסה כאן רק על ידי Der Spiegel, ללא זווית נגדית ממקור אחר. Der Spiegel מציג את בחירתו של פטר מאג&#x27;אר הפרו אירופי לראשות ממשלת הונגריה כבשורה חיובית לאוהדי האיחוד האירופי, תוך הדגשת סיום 16 שנות שלטונו של ויקטור אורבן הידוע בקרבתו לקרמלין. הסיקור מתמקד בתגובת האיחוד האירופי, שמתואר כמשחרר מיליארדים שהוקפאו בעבר כאות תגמול על השינוי הפוליטי, ומזכיר את ההרמה הסמלית מחדש של דגל האיחוד בבודפשט כסמל למפנה ביחסי הונגריה עם בריסל.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8225" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8225">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8225" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 68</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8226" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8226">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">הגירה וחברה</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">משבר המהגרים בסאוטה שבין ספרד למרוקו</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8226">
+          <p class="comparison-text">כל שלוש הכתבות על משבר סאוטה מקורן ב-Der Spiegel, אך הן מציעות שלוש זוויות משלימות ולא חוזרות זו על זו. הכתבה הראשונה מתמקדת ברגע עצמו, בעיצומו של גל חציית הגבול ביולי 2021, ומצטטת פקידים מקומיים המתארים &quot;מצב של חירום הומניטרי וחברתי מוחלט&quot;, תוך חשיפת העובדה ששירותי המודיעין הספרדיים הזהירו מראש מפני הפריצה, מה שמעלה שאלות על כשל ממשלתי. הכתבה השנייה מספקת הקשר רחב יותר ומסבירה את המשבר כמהלך פוליטי מחושב של מרוקו, שהתירה לכ-80,000 מהגרים לפרוץ לשטח הספרדי כאמצעי לחץ בסכסוך הסהרה המערבית ובפרשת מנהיג הפוליסאריו איברהים ע&#x27;אלי, ומזהירה כי האירוע חשף עד כמה קל למדינות שכנות לשחק מדינות אירופה זו נגד זו בנושא המקלט. הכתבה השלישית, חתומה בידי חוסה באוטיסטה וסטפן לידקה, מרחיקה לכת ביותר מבחינה אנליטית וטוענת כי תגובת אירופה למשבר יצרה &quot;תקדים מסוכן&quot;: השניים מבקרים גם את הכניעה המוקדמת של ראש הממשלה הספרדי סנצ&#x27;ס מול מרוקו וגם את התגובה החריפה, שלעיתים הונעה משיקולים פנים-פוליטיים, של מדינות כמו איטליה. כך, בעוד שתי הכתבות הראשונות מתפקדות כדיווח אירועים והיסטוריה, השלישית מציגה עמדה פרשנית מובהקת על כשלי המדיניות האירופית כולה.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8226" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8226">
+            מראי מקום (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8226" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 94 — “Exodus in die Exklave”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 104 — “Flüchtlingskrise: Flashback für Europa”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 105 — “Ceuta-Krise: Wie ein Grenzsturm Europa spaltete”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8227" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8227">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">תרבות וזהות</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">קבצי אפשטיין ורשת העילית הגלובלית</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8227">
+          <p class="comparison-text">בנושא זה מופיע רק מקור אחד, Der Spiegel, שבכתבתו &quot;Die Spinne&quot; (העכביש) ממסגר את פרסום קבצי אפשטיין כחשיפה של &quot;קשר קונטקט&quot; עולמי חסר תקדים, המערב בתי מלוכה אירופיים, בנקים בין לאומיים גדולים, נשיאים לשעבר ומדענים בכירים. הכתבה אינה מתמקדת רק בפשעיו של אפשטיין עצמו, אלא בשאלת האחריות והשתיקה של מעגלי העילית שידעו על קשריו ובכל זאת המשיכו לשמר עמו יחסים, ובכך מציגה את הפרשה כסיפור מבני על מידת המעורבות של הכוח הפוליטי והכלכלי הגלובלי במערכת היחסים הזאת, ולא כאירוע מבודד.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8227" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8227">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8227" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 30</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8228" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8228">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">ביטחון וסכסוכים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">המשבר ההומניטרי בעזה</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8228">
+          <p class="comparison-text">בנושא זה מדווח רק מקור אחד, Der Spiegel, בכתבה חסרת שם מחבר מפורש המתארת חתונות המוניות של זוגות פלסטינים המתקיימות בין ההריסות בעזה. הכתבה משלבת זווית אנושית, תיאור טקסי הנישואין בתנאי מצוקה קיצוניים, עם זווית מוסדית ביקורתית: היא מצביעה על כך שתוכנית המזון העולמית (WFP) נאלצה לצמצם את סיוע המזון לכחצי מיליון בני אדם, בעקבות קיצוץ מימון מצד ארצות הברית וגרמניה. בכך Der Spiegel מקשר בין הסבל היומיומי של התושבים לבין החלטות מדיניות של מדינות תורמות, ומציג את המשבר ההומניטרי כתוצאה ישירה של הפחתת המימון הבינלאומי, ולא רק כתוצאה של הלחימה עצמה.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8228" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8228">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8228" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 72</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8229" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8229">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">ביטחון וסכסוכים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מלחמת האזרחים בסודאן</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8229">
+          <p class="comparison-text">הנושא מכוסה כאן רק במקור אחד. Der Spiegel מדווח על ההרס בח&#x27;רטום לאחר שלוש שנות מלחמת אזרחים בין הצבא הסודני לכוחות התגובה המהירה (RSF), ומציין כי למעלה מאחד עשר מיליון בני אדם נעקרו מבתיהם. הכתבה מדגישה את סיווגה של האו&quot;ם את הסכסוך כמשבר ההומניטרי הגדול בעולם כיום, ומוסיפה כי קיצוצים בסיוע הבינלאומי מחמירים עוד יותר את המצב בשטח.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8229" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8229">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8229" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 57</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8230" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8230">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">תרבות וזהות</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מלחמות תרבות סביב החרמות תרבותיות על רקע ישראל</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8230">
+          <p class="comparison-text">בטור ב-Der Spiegel, טוביאס ראפ דן במחלוקת סביב הביינאלה בוונציה, שבה נשקלה הימנעות מהענקת פרס למדינות שראשיהן נתונים לצווי מעצר של בית הדין הפלילי הבינלאומי (ובהם נתניהו ופוטין), ומנתח את הפוליטיזציה של אירועי תרבות בינלאומיים סביב מלחמת עזה. במקום לדווח על הפרשה כחדשות גרידא, הוא טוען שמדיניות תרבות שמרנית אותנטית צריכה להתבסס על כבוד למוסדות ולא על ניקוד זול במלחמת תרבות, ומותח ביקורת על הגישה של וולפרם וימר ושל טראמפ, המתאפיינת לדבריו בהתנפחות עצמית יותר משהיא נשענת על עקרונות. מאחר שמדובר במקור יחיד המכסה את הנושא, אין כאן זווית השוואתית בין עיתונים, אלא עמדה מגובשת ואישית של הכותב עצמו.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8230" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8230">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8230" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 39</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8231" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8231">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">פוליטיקה פנימית</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">פוליטיקה פנימית בגרמניה, קיטוב ועליית AfD</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8231">
+          <p class="comparison-text">כל שש הכתבות בנושא זה מגיעות מ-Der Spiegel, אך הן פורסות מניפה רחבה של זוויות על אותה תופעה. בראיון עם הסוציולוג שטפן מאו, הוא טוען כי הקיטוב בגרמניה מונע בידי &quot;יזמי קיטוב&quot; כמו AfD המנצלים נושאים רגישים, ומזהיר כי שחיקת יכולת המדינה והמעבר ללגיטימציה המבוססת על תוצאות בלבד מסכנים את החוסן הדמוקרטי, בעיקר אם המצב הכלכלי יורע. בשני טורים נפרדים, פיטר מקסוויל מאתגר את הנרטיב הרווח לפיו תומכי AfD הם בעיקר מתוסכלים ממזרח גרמניה: בטור אחד הוא טוען שמדובר בתופעה כלל ארצית של אנשים בטוחים בעצמם ושמחים, לא רק חריגים ממורמרים, ובטור השני הוא מתאר כיצד במזרח גרמניה הימין הקיצוני כבר אינו מיעוט מובהק ותומכיו אינם חשים עוד בושה, מה שמאפשר נורמליזציה מסוכנת של תפיסות קיצוניות ופגיעה בחופש העיתונות ובדמוקרטיה הליברלית. כתבה נוספת, שאינה חתומה בשם מחבר, מנתחת את שלוש הבחירות האחרונות (בסקסוניה אנהלט, מקלנבורג פומרניה המערבית וברלין) כרגע מפנה שבו מערכת המפלגות המסורתית מתערערת ו-AfD הופך לכוח פוליטי מבוסס ומנורמל, בעוד מפלגות שמרניות כמו ה-CDU נדחקות מהפרלמנטים. כתבה שלישית, גם היא ללא שם מחבר, מתמקדת בהשלכות המדיניות הישירות: לאחר בחירות המזרח, AfG ו-BSW מצליחים להעביר בפרלמנט דרישה לסיום סיוע צבאי לאוקראינה, ושגריר אוקראינה בגרמניה מזהיר מפני ההשלכות של שיתוף AfD בשלטון. לבסוף, בטור ב-Der Spiegel, סוורין ויילנד מתמקד במשבר הפנימי של ה-CDU תחת הקנצלר מרץ, שנחלש והתבלבל בעקבות שלוש תבוסות בבחירות המדינה, בעוד הבטחת המפלגה מ-2018 לצמצם את כוחו של AfD למחצה התבררה ככישלון חרוץ. יחד, הכתבות מציגות תמונה רב ממדית: מהניתוח הסוציולוגי העקרוני, דרך הביקורת על הנרטיב התקשורתי הרווח, ועד להשלכות הקונקרטיות על מדיניות החוץ ועל המפה הפוליטית הפנימית.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8231" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8231">
+            מראי מקום (6)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8231" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 20 — “»Ein kollektiver Fahrstuhl nach unten«”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 90 — “Die sind nicht frustriert. Die haben…”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 91 — “Die Normalisierung des Rechtsextremismus im Osten”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 126 — “Das Beben”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 128 — “Nach den Ostwahlen: BSW und AfD…”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 129 — “CDU-Niederlagen und der Schatten des Kanzlers…”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8232" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8232">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">הגירה וחברה</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">התפרצות האבולה במרכז אפריקה</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8232">
+          <p class="comparison-text">הנושא מכוסה כאן במקור יחיד: בטור ב-Der Spiegel, החתום בידי פיטר פיוט, הטוען כי התפרצות האבולה הנוכחית בקונגו מתפשטת מהר יותר מאי פעם, בשל שילוב של כשלים רפואיים, חברתיים ופוליטיים, ומזהיר כי אף מדינה אינה בטוחה באמת כל עוד לא כל המדינות בטוחות, קריאה המדגישה את הצורך בשיתוף פעולה אזורי ובין־לאומי הדוק יותר למיגור המגיפה.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8232" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8232">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8232" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 118</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8233" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8233">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">תרבות וזהות</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">חרדה חברתית, בינה מלאכותית ומשבר עולמי</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8233">
+          <p class="comparison-text">כל שלוש הכתבות בנושא זה מופיעות ב-Der Spiegel בלבד, ומציעות שתי זוויות שונות על אותה תחושת חרדה קיומית. בטור ב-Der Spiegel (שהופיע בשתי גרסאות, תמציתית ומורחבת), יונאס שייבל טוען שהפחד מ&quot;אפוקליפסת בינה מלאכותית&quot; הוא למעשה הסחת דעת מבעיות דחופות יותר, הוא מתאר כיצד רצף זעזועים מאז 2014, מהסיפוח הרוסי של קרים ועד לבחירתו של טראמפ, הברקזיט, משבר הפליטים והאיום הטרוריסטי של דאעש, יצר תחושה מתמשכת של אובדן שליטה וביטחון. לדבריו, המלחמה הרוסית המלאה באוקראינה, פנטזיות הסיפוח של טראמפ כלפי קנדה, פנמה וגרינלנד, התקפותיו על ונצואלה ואיראן, משבר האקלים ועלייתה של סין, כל אלה ערערו את תחושת הביטחון המערבית וטיפחו געגוע הרסני לשינוי רדיקלי התומך בכוחות סמכותניים, ולדעתו הבינה המלאכותית רק תעמיק את המשבר הזה באמצעות הונאות, תעמולה והעברת כוח מהעבודה להון. לעומתו, בטור נפרד ב-Der Spiegel, אולריך פיכטנר מציג זווית היסטורית ומרגיעה יותר, הוא נשען על מחקרו ההיסטורי של ז&#x27;אן דלומו על פחד קיבוצי כדי לטעון שלמרות החרדה הרווחת סביב בינה מלאכותית, הנדסה גנטית וחוסר יציבות פוליטית בארצות הברית ובאירופה, האנושות הצליחה היסטורית תמיד בסופו של דבר להפוך סיכונים חדשים לבני שליטה, ומכאן הוא מביע אופטימיות זהירה לעומת הטון הביקורתי והמתריע יותר של שייבל.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8233" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8233">
+            מראי מקום (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8233" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 8 — “Sehnsucht nach dem großen Knall”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 9 — “Essay: Die Sehnsucht nach dem großen…”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 162 — “Die Möglichkeit einer Zukunft”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8234" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8234">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">תרבות וזהות</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מצור סרייבו ו&#x27;ספארי הצלפים&#x27; הנטען</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8234">
+          <p class="comparison-text">לנושא זה יש מקור יחיד, Der Spiegel, אך הוא עצמו מציג שתי כתבות של אותו כתב, וולטר מאייר, הנוקטות שני קולות שונים כלפי אותה פרשה. בכתבה הראשונה מאייר, ששימש כתב מלחמה בבוסניה, מביע ספקנות עמוקה כלפי הטענות שלפיהן תיירים עשירים ממערב אירופה שילמו לכוחות סרבים תמורת הזדמנות לירות באזרחים בסרייבו הנצורה, ותוהה כיצד ייתכן שעיתונאים ששהו במקום באותם ימים מעולם לא שמעו על &quot;עסק&quot; ברברי כזה. בכתבה השנייה, לעומת זאת, הוא עוקב אחר ההתפתחויות בחקירה המשפטית באיטליה לאורך העשורים ומצטט את התובעת מילאנו ציינו (ולטר מאייר כותב זאת בשם אלזיה ויולה), הקובעת שהראיות מצטברות ומכריעות, וכי התיק, מאחד המסובכים והאיומים בקריירה שלה, עדיין פתוח וצפוי להימשך עד 2027. כך, בתוך גוף הכתיבה של אותו עיתון ואותו כתב, מצטיירת תנועה מספקנות ראשונית כלפי אמינות ההאשמות אל עבר הכרה הדרגתית יותר במשקל הראיות המצטברות שמעלה המערכת המשפטית האיטלקית.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8234" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8234">
+            מראי מקום (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8234" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 52 — “Freizeitmörder: Gab es sie wirklich, die…”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 53 — “Die &#x27;Sniper-Safaris&#x27; von Sarajevo: Ermittlungen über…”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8235" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8235">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">דיפלומטיה ויחסים בינלאומיים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">יחסי ארה&quot;ב-קובה, הסגר והאסירים הפוליטיים</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8235">
+          <p class="comparison-text">שתי הכתבות, שתיהן מאת Der Spiegel, בוחנות מזוויות משלימות את התגברות הלחץ האמריקאי על קובה ואת מחיר האדם שלו. הכתבה הראשונה, ללא שם כותב, ממסגרת את המדיניות ברמה המאקרו: היא מתארת כיצד ממשל טראמפ מהדק סגר נפט וסנקציות כדי לשתק את הכלכלה הקובנית ולכפות כניעה פוליטית על ההנהגה, תוך שהיא מדגישה כי המשטר, חרף הסבל ההמוני, אינו מוכן לוותר על אחיזתו בשלטון וממשיך לעצור מבקרים. הכתבה השנייה, חתומה בידי אלכסנדר סרוביץ&#x27;, יורדת לרמת הפרט ומתמקדת בחוויית האסירים הפוליטיים עצמם: התעללות שיטתית במערכת הכליאה הקובנית, שימוש בגירוש לחו&quot;ל ככלי דיכוי, ותקיעות המשא ומתן בין וושינגטון להוואנה סביב שחרור אסירים. בעוד הכתבה המוסדית מציגה תמונה מבנית של עימות כלכלי ופוליטי שבו שני הצדדים נצורים זה בזה, סרוביץ&#x27; מוסיף לכך ממד אנושי ואישי, באמצעות עדויות ניצולים, שמבהיר מה באמת עומד על הכף עבור מי שנמצא בתוך המערכת המדוכאת.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8235" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8235">
+            מראי מקום (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8235" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 132 — “Das Volk ächzt, der Apparat brummt”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 133 — “Kubas politische Gefangene: Zwischen Haft und…”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8236" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8236">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">דיפלומטיה ויחסים בינלאומיים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">פסגת טראמפ-שי-פוטין וגורל אוקראינה</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8236">
+          <p class="comparison-text">בנושא זה מופיעה כתבה בודדת, ב-Der Spiegel, המתארת את הפגישה המתוכננת בשנזן בין טראמפ, שי ופוטין בטון של חשדנות גלויה. הכתבה ממסגרת את המפגש כחזרה אפשרית על ועידת יאלטה משנת 1945, שבה מעצמות גדולות קבעו את גורל אירופה בלי נציגות מקומית, ומדגישה את החשש שגורל אוקראינה יוכרע מעל ראשה. כדי להעצים את המתח, הכתבה מציבה מולו את פסגת ברלין ביוזמת מרץ, המוצגת כניסיון לשדר לאוקראינה המשך תמיכה ומחויבות, בניגוד לדיפלומטיה הדו-צדדית של המעצמות הגדולות. מאחר שמדובר במקור יחיד המכסה את הנושא, אין כאן ויכוח בין-עיתונאי, אלא זווית אחת המציגה את הפגישה כסכנה פוטנציאלית לריבונות האוקראינית.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8236" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8236">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8236" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 146</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8237" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8237">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">פוליטיקה פנימית</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">תפנית פוליטית בסרביה אחרי מחאות הסטודנטים</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8237">
+          <p class="comparison-text">הנושא מכוסה כאן רק על ידי Der Spiegel, שמתאר כיצד מפלגת השלטון SNS של וורצ&#x27;יץ&#x27; ספגה תבוסה בבחירות לאחר חודשים של מחאות סטודנטים נגד שחיתות וסמכותנות, כאשר רשימה שמקורה בסטודנטים ואנשי אקדמיה, &quot;הסטודנטים מנצחים&quot;, זוכה למושבים בפרלמנט. הכתבה ממסגרת את התוצאה כמפנה פוליטי משמעותי, ומדגישה את ההבטחה לשיקום שלטון החוק והדמוקרטיה כמניע המרכזי מאחורי הצלחת הרשימה, אך בהיעדר כיסוי מקביל ממקורות אחרים אין אפשרות להציג זוויות נוספות או עמדות מנוגדות בנוגע לאירוע.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8237" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8237">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8237" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 148</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8238" data-category="energy_environment">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8238">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">אנרגיה וסביבה</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">כרייה בקרקעית הים העמוקה מול סמואה האמריקאית</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8238">
+          <p class="comparison-text">הנושא מכוסה כאן רק על ידי Der Spiegel, ולכן אין להצביע על זוויות מתחרות אלא רק על האופן שבו המקור היחיד הזה בוחר למסגר את הסיפור. Der Spiegel מדווח כי ממשל ארה&quot;ב העמיד למכירה פומבית את זיכיונות הכרייה הראשונים בקרקעית הים ליד סמואה האמריקאית, זאת על אף פסיקת בית משפט שקבעה כי ההליך אינו חוקי לאור חוקי הגנה על מינים בסכנת הכחדה. הכתבה מדגישה את המתח בין ההחלטה הממשלתית לבין תגובת עורכי דין סביבתיים, המובאים במישרין בכתבה כשהם מצהירים שינקטו בכל האמצעים המשפטיים כדי להביא לביטול הפקעת ההסכמים, כך שהדגש של Der Spiegel נופל על הממד המשפטי-סביבתי של הפרשה ועל הקונפליקט הצפוי בין הרשויות לארגוני הסביבה.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8238" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8238">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8238" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 149</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8239" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8239">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">פוליטיקה פנימית</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">תבוסת טראמפ בבחירות אמצע הקדנציה</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8239">
+          <p class="comparison-text">שתי הכתבות, שתיהן ב-Der Spiegel, בוחנות את אותו אירוע, תבוסת טראמפ בבחירות האמצע, אך מזוויות שונות. הכתבה הראשונה, ללא שם כותב ולכן מייצגת עמדה מערכתית, ממסגרת את הבחירות כמשאל עם על טראמפ עצמו וטוענת שהתבוסה המוחצת נבעה מהענשת הציבור על כאב כלכלי (מכסים, מחירי דלק) ועל התנהלות סמכותנית, ומציינת כי ייתכן שמדובר בתחילת סופה של התנועה הטראמפיסטית, תוך הדגשה שניצחון הדמוקרטים נבע מחולשת טראמפ ולא מכוחם שלהם. לעומת זאת, הכתבה השנייה, בטור ב-Der Spiegel מאת קלאוס הקינג, מסיטה את תשומת הלב מהמפסיד אל המנצח: הוא טוען שלמרות הניצחון, המפלגה הדמוקרטית נותרת חסרת הנהגה ברורה כבר שנתיים ומפולגת בין האגף הפרוגרסיבי למתון, ומזהיר שמחלוקת זו עלולה לסכן את סיכוייה בבחירות הנשיאות ב-2028. כך, בעוד הכתבה הראשונה מתמקדת בשקיעת טראמפ, הקינג מזהיר מפני שאננות דמוקרטית ומפנה את הזרקור לבעיות הפנימיות של המפלגה המנצחת.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8239" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8239">
+            מראי מקום (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8239" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 152 — “Trumps blaues Wunder”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 153 — “Nach den Midterms: Demokraten im Richtungsstreit”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8240" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8240">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">דיפלומטיה ויחסים בינלאומיים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מגמה גלובלית של נסיגת אוטוקרטיה מול דמוקרטיה</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8240">
+          <p class="comparison-text">בשני טורים ב-Der Spiegel, מיכאל סאוגה הוא הקול היחיד שמטפל בנושא, ומציג שתי פנים משלימות של אותו ניתוח. בטור הראשון הוא חוגג מה שהוא מכנה &quot;קאמבק&quot; של הדמוקרטיה, ומצביע על גל מפתיע של הפלות בוחרים נגד אוטוקרטים ופופוליסטים (אורבן, בולסונארו, וורוצ&#x27;יץ&#x27;, הרפובליקנים של טראמפ) בשנת 2026, ומסביר את נפילתם בשילוב של שלושה גורמים: מצב כלכלי, נחישות של יריבים בינלאומיים, וכוחם של החברה האזרחית והמוסדות של שלטון החוק, תוך שהוא מדגיש את המקרה האמריקאי שבו איזונים ובלמים ועמידות של מדינות הפדרציה ריסנו את טראמפ. בטור השני הוא ממתן את האופטימיות שלו וממקד בכך שהמלחמה נגד האוטוקרטיה &quot;לא נוצחה&quot;, וטוען כי שחיתות, כשל כלכלי וקרבה לרוסיה הם שמכרסמים בתמיכה באוטוקרטים כמו טראמפ, אורבן ווורוצ&#x27;יץ&#x27;, אך מזהיר כי הדרך הנכונה להתמודד עמם היא הגנה בטוחה בעצמה על ערכים דמוקרטיים באמצעות מוסדות עצמאיים, שלטון החוק וצמיחה כלכלית מחודשת, ולא ניסיונות הדחה או פיוס כלפיהם. יחד, שני הטורים בונים תמונה דו שלבית: תחילה תיאור התופעה הגלובלית של נסיגת האוטוקרטיה, ולאחר מכן אזהרה שהניצחון עדיין אינו מובטח וטעון ערנות מתמשכת.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8240" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8240">
+            מראי מקום (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8240" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 154 — “Das Comeback der Demokratie”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 155 — “Der Krieg gegen die Autokratie ist…”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8241" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8241">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">פוליטיקה פנימית</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">ניצחון השמרנים בבחירות בספרד ושיתוף פעולה עם ווקס</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8241">
+          <p class="comparison-text">כל ארבע הכתבות על נושא זה מתפרסמות ב-Neue Zürcher Zeitung, אך כל אחת מציעה זווית שונה. בטור ב-Neue Zürcher Zeitung, אנטוניו פומגלי ממסגר את הניצחון של השמרנים (PP) מעל סוציאליסטים של סנצ&#x27;ס בעיקר כאירוע אירופי: מכה קשה לסוציאל דמוקרטיה באיחוד האירופי, שתשלוט בקרוב רק בשלוש מדינות חברות, ואף מקור סיכון פוליטי חדש עבור אורסולה פון דר לין אם PP יחבור לווקס. לעומת זאת, כתבת הפרופיל של פלוריאן האופט מתמקדת באיש עצמו, אלברטו נונייס פייחו, ומציירת אותו כמנהל פרגמטי וגמיש שהפך מבירוקרט חסר צבע למנהיג נחוש, אשר ניצב כעת מול האתגר של ממשל בשיתוף עם ווקס הימני הקיצוני. בכתבה נפרדת, אותו כתב מדווח על תוצאות הבחירות עצמן בנימה עובדתית יותר: ניצחון PP חלש מהצפוי, היווצרות ממשלה עם ווקס, הראשונה מסוגה מאז דיקטטורת פרנקו לפני חמישים שנה, ופרישתו של סנצ&#x27;ס מראשות המפלגה הסוציאליסטית, תוך הדגשת הקיטוב העמוק בנוף הפוליטי הספרדי. בטור נפרד ב-Neue Zürcher Zeitung, יוליה מון נוקטת גישה נורמטיבית ומזהירה: היא טוענת שה-PP חייב לנצל את כוחו החדש כדי להתמודד עם משבר הדיור, התשתיות וההסתגלות לאקלים, אך במקביל להציב גבולות ברורים לדרישות ההגירה הקשוחות של ווקס, שמתנגשות עם החוק האירופי ותלויות בשיתוף פעולה עם מדינות כמו מרוקו. כך, בעוד שתי הכתבות העובדתיות מתעדות את האירוע ואת דמותו המרכזית, שני הטורים מציגים עמדות פרשניות מנוגדות בדגש: האחד רואה בתוצאה סמל לנסיגה אירופית רחבה, והשני רואה בה אתגר פנימי ספרדי הדורש ריסון זהיר של השותף הימני.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8241" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8241">
+            מראי מקום (4)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8241" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 1 — “Europas Linke im Niedergang”</li>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 3 — “Spaniens künftiger Regierungschef steht für Strategie…”</li>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 3 — “Die Konservativen gewinnen – aber weniger…”</li>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 19 — “Die Konservativen müssen Vox klare Grenzen…”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8242" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8242">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">פוליטיקה פנימית</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מחאות המונים בצרפת</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8242">
+          <p class="comparison-text">סוגיה זו מכוסה במקור יחיד בלבד. Der Spiegel מדווח דיווח עובדתי על גל המחאות שפרץ ברחבי צרפת, שהחל בתלונות על מצב בתי הספר והתרחב למחאה רחבה יותר נגד רמת החיים והשקעה ציבורית. הכתבה מתארת כיצד ההפגנות דרדרו לאלימות המונית, עם למעלה מ-2500 חנויות שנפגעו ברחבי המדינה ברוב מקרים כתוצאה מביזה, השחתה והצתה, ומציינת שהממשלה הגיבה בהבטחת מימון נוסף, צעד שהמפגינים ראו בו כלא מספק. Der Spiegel מוסיף גם כי גל המהומות לא נעצר בגבולות צרפת אלא התפשט למדינות אירופיות נוספות, ובכך ממסגר את האירועים כחלק מתופעה אירופית רחבה יותר ולא כמשבר צרפתי מבודד.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8242" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8242">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8242" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 134</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8243" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8243">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">ביטחון וסכסוכים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">הסכם שלום לעזה ופריסת כוחות בינלאומיים</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8243">
+          <p class="comparison-text">מדובר במקור יחיד המתייחס לנושא זה. ב-Neue Zürcher Zeitung מדווח יוהנס ק. בוקנהיימר כי הקבינט המדיני ביטחוני הישראלי אישר ביום ראשון פריסה ראשונית של חיילים זרים ברצועת עזה, במסגרת תוכנית השלום של טראמפ, בעקבות לחץ מוושינגטון על נתניהו. הכתבה מדגישה כי מדובר באישור מוגבל, תוך שהיא מצביעה על מחלוקות שטרם נפתרו בין הצדדים בנוגע לרצף האירועים: פירוק נשק החמאס, נסיגת ישראל ותנאי השיקום, ומציירת תמונה של הסכמה שברירית ולא סגורה יותר מאשר של פריצת דרך דיפלומטית.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8243" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8243">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8243" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 2</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8244" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8244">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">פוליטיקה פנימית</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">גורלו המשפטי של סרקוזי בפרשת לוב</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8244">
+          <p class="comparison-text">הנושא מכוסה כאן במקור יחיד. בכתבה חתומה בידי Daniel Steinvorth, Neue Zürcher Zeitung מדווח באופן עובדתי כי בית הערעורים הצרפתי אישר את עונש המאסר של חמש שנים שהוטל על סרקוזי בפרשת מימון קמפיין הבחירות שלו מלוב, אך נמנע מהוצאת צו מעצר, כך שהוא נותר חופשי בזמן שהוא מערער לבית המשפט לערעורים (בית המשפט לשעבר (Cour de Cassation. הכתבה מדגישה את הממד ההיסטורי של האירוע, בציינה שמעולם בתולדות הרפובליקה החמישית לא נכלא ראש מדינה לשעבר, ומציבה את המקרה כאבן דרך חריגה במערכת המשפט הצרפתית ובמעמדם של נשיאים לשעבר, מבלי להביע עמדה פוליטית מפורשת לכאן או לכאן.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8244" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8244">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8244" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 2</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8245" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8245">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">הגירה וחברה</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">גל הגירה ים תיכוני מלוב ליוון</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8245">
+          <p class="comparison-text">הנושא מכוסה במקור יחיד. בכתבה חתומה בידי ניקול אנליקר, Neue Zürcher Zeitung מדווח באופן עובדתי על הגעתם של אלפי מהגרים מלוב לכרתים בתוך סוף שבוע אחד, ומתאר זאת כגל החמור ביותר מאז תחילת השנה. הכתבה מייחסת את הזינוק לירידה בשיתוף הפעולה של משמר החופים הלובי, ומציינת את תגובת יוון: איום בהשעיית הטיפול בבקשות המקלט ותוכנית להקמת מרכז החזרה אירופי ברואנדה. מאחר שמדובר במקור בודד, אין זווית השוואתית נוספת לדווח עליה; הדגש של הכתבה הוא תיאורי ומבוסס נתונים, תוך הבאת ציטוט של גורם רשמי יווני שדיבר בטלוויזיה על &quot;48 השעות הקשות ביותר&quot; עבור האי.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8245" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8245">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8245" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 2</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8246" data-category="energy_environment">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8246">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">אנרגיה וסביבה</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מימון גרמני לקרן שימור יערות הגשם בברזיל</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8246">
+          <p class="comparison-text">הנושא מכוסה רק על ידי מקור אחד. בטור ב-Neue Zürcher Zeitung, אנה שילר מציגה זווית ביקורתית כלפי ההחלטה הגרמנית להשקיע מיליארד יורו בקרן Tropical Forest Forever Facility הברזילאית. היא מדגישה כי כלכלנים מזהירים שהסתמכות הקרן על אגרות חוב מסוכנות של שווקים מתעוררים עלולה להוביל לאובדן מלא של הפיקדונות הממשלתיים, ומציינת כי הממשלה הגרמנית אישרה את המימון חרף שאלות פתוחות ולא פתורות לגבי מנגנון הפעולה הפיננסי של הקרן. בכך מדובר בכתבה שמטרתה להטיל ספק באחריותיות הפיננסית של ההחלטה, ולא לדווח עליה כהישג סביבתי גרידא.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8246" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8246">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8246" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 6</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8247" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8247">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">פוליטיקה פנימית</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">הרכבת ממשלה בשוודיה אחרי קריסת המשא ומתן השמאלי</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8247">
+          <p class="comparison-text">בנושא זה מופיע מקור יחיד. בטור ב-Neue Zürcher Zeitung, לינדה קופונן טוענת כי מפלגת השמאל (Vänsterpartiet) היא שגרמה לקריסת משא ומתן הקואליציה בשוודיה, בשל התעקשותה על תיק שרים כתנאי בלתי מתפשר, מה שאפשר לממשלת המיעוט הימנית של אולף קריסטרסון להישאר בשלטון חרף מנדט חלש. הכותבת מדגישה כי בתוך מפלגת השמאל עצמה איש לא ציפה שהמשא ומתן ייכשל, ומצביעה על התהפכות המדיניות הדרמטית של מפלגת המרכז (Centerpartiet) כגורם המכריע שהכריע את הכף נגד גיבוש בלוק שמאלי חלופי. מאחר שמדובר במאמר יחיד המכסה את הנושא, אין כאן זוויות מתחרות להשוות ביניהן, אלא פרשנות ממוקדת המטילה את האחריות לכישלון באופן מובהק על הצד השמאלי.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8247" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8247">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8247" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 6</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8248" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8248">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">דיפלומטיה ויחסים בינלאומיים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">יחסי שווייץ-האיחוד האירופי וחבילת ההסכמים הבילטרליים</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8248">
+          <p class="comparison-text">בנושא זה מופיעה כרגע רק כתבה אחת, מאת Niklaus Nuspliger ב-Neue Zürcher Zeitung, המתמקדת ביציאתם לפעולה של תומכי חבילת ההסכמים עם האיחוד האירופי. הכתבה מתארת כיצד ארגון הכלכלה Economiesuisse משיק קמפיין פומבי כדי לאזן את המומנטום שצברו המתנגדים הספקנים כלפי האיחוד, וטוענת כי ללא Bilaterale III צפוי להישחק בהדרגה הגישה המועדפת של שווייץ לשוק האירופי, לרבות בענפים שאינם קשורים ישירות להסכמים הקיימים. מאחר שזהו המקור היחיד המכסה את הנושא, אין אפשרות להשוות בין נקודות מבט שונות, אך ניכר שהכתבה מציגה את עמדת התומכים בהסכמים כצד שנאלץ להתגונן מול גל ביקורת גובר.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8248" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8248">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8248" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 7</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8249" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8249">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">פוליטיקה פנימית</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">התנגדות שקטה לשלטון פוטין ברוסיה</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8249">
+          <p class="comparison-text">הנושא מכוסה במקור יחיד. בכתבה ב-Neue Zürcher Zeitung, אינה הרטוויך מתעדת כיצד אזרחים רוסים, לנוכח איסור על הפגנות פומביות, פונים למעשי התנגדות זעירים ומקודדים, כוסות תה, ברווזוני גומי, שירה, מברשות אסלה, כדי לבטא מחאה נגד השלטון בלי להסתכן במעצר. הכתבה ממסגרת את התופעה לא כעדות לפסיביות של החברה הרוסית, אלא דווקא כסימן לכך שהשתיקה הכוללת שאפיינה את רוסיה בשנים האחרונות אינה בהכרח הסכמה, אלא הסתרה של אי שביעות רצון שממשיכה להתקיים מתחת לפני השטח בדרכים יצירתיות ובלתי צפויות.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8249" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8249">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8249" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 16</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8250" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8250">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">הגירה וחברה</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מדיניות הגירה בצרפת ועלותה</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8250">
+          <p class="comparison-text">הנושא מכוסה במקור יחיד: בראיון ב-Neue Zürcher Zeitung, שערך דניאל ריקנבכר, מציג ניקולא פוברו מונטי, ראש מכון מחקר, עמדה חריפה לפיה צרפת איבדה שליטה על ההגירה, שעלותה הפיסקלית הנקייה מוערכת בכ-40 מיליארד יורו בשנה. פוברו מונטי טוען כי ההגירה מחריפה בעיות חברתיות ותרבותיות, וכי ללא הגבלות מחמירות יותר על מקלט מדיני ואיחוד משפחות, צרפת צפויה לעבור טרנספורמציה דמוגרפית ולהתפורר לקהילות דיאספורה נפרדות. מכיוון שמדובר במקור אחד בלבד, אין כאן התמודדות בין זוויות שונות, אלא הצגת עמדה פרשנית חד צדדית של בר השיח, המתפרסמת תחת מסגרת של ראיון עיתונאי.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8250" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8250">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8250" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 5</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8251" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8251">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">ביטחון וסכסוכים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">סכסוך גבולות אתיופיה-אריתריאה</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8251">
+          <p class="comparison-text">הנושא מכוסה במקור יחיד. בכתבה ב-Neue Zürcher Zeitung, סמואל מיסטלי מדווח על הסלמה צבאית בין אתיופיה לאריתריאה, כולל תקיפות אוויריות והחלפות אש ארטילרית לאורך הגבול החל מאמצע נובמבר. הכתבה מציגה את העימות כסיכון רחב יותר ליציבות האזורית, תוך ציטוט אנליסטים המזהירים כי הסכסוך עלול למשוך מדינות שכנות כמו סודן, מצרים וסומליה אל תוך המערבולת, ובכך ממסגרת אירוע גבולי נקודתי כבעל פוטנציאל אסטרטגי רחב בקרן אפריקה ואזור הים האדום. מאחר שאין מקורות נוספים המכסים את הנושא, לא ניתן להצביע על זוויות מנוגדות או דגשים שונים בין עיתונים.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8251" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8251">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8251" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 4</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8252" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8252">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">טכנולוגיה ומדיה</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">ויכוח על סיכוני בינה מלאכותית ואינטרסים כלכליים</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8252">
+          <p class="comparison-text">כל שלוש הכתבות בנושא זה מגיעות מ-Der Spiegel, ויחד הן מצטיירות כסדרה המפרקת את השיח הציבורי על סיכוני בינה מלאכותית ומגלה בו אינטרסים כלכליים. כתבה אחת, הלא חתומה, טוענת כי מאחורי הוויכוח הגלוי בין &quot;נביאי הזעם&quot; החוששים מבינה מלאכותית סוררת לבין האופטימיסטים הטכנולוגיים מסתתר מניע משותף: כוח כלכלי, וזאת חרף תקריות אבטחה שכבר נגרמו על ידי סוכני בינה מלאכותית פורעי חוק. כתבה שנייה, גם היא לא חתומה, ממקדת את הביקורת באיש אחד, ג&#x27;נסן הואנג, מנכ&quot;ל Nvidia, וטוענת שהאופטימיות הפומבית שלו לגבי בינה מלאכותית משרתת את האינטרס הכלכלי העצום של חברתו ברגולציה רופפת, תוך שהוא משתמש בקרבתו הפוליטית לטראמפ (וגם בזיקותיו לשי ג&#x27;ינפינג בסין) כדי להגן על עסקי Nvidia. בטור ב-Der Spiegel, סיימון בוק מוסיף זווית משלימה ומנוגדת לכאורה: הוא בוחן דווקא את האזהרות הדרמטיות של מנהיגי OpenAI ו-Anthropic מפני סיכונים קיומיים, וטוען שגם התרעות אלה אינן תמימות אלא חלק מאסטרטגיה של &quot;שבי רגולטורי&quot;, ניסיון לקבע באמצעות חקיקה את מעמדם הנוכחי של השחקנים הגדולים ולהקשות על מתחרים קטנים וסיניים. כך, בעוד שתי הכתבות הראשונות חושפות אינטרס כלכלי מאחורי השיח האופטימי המזלזל בסיכונים, הטור של בוק חושף אינטרס כלכלי דומה דווקא מאחורי השיח הפסימי המדגיש אותם, ויחד הן מציירות תמונה של תעשייה שבה כל הצדדים, בין אם מזהירים ובין אם מרגיעים, פועלים מתוך שיקולי כוח ורווח.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8252" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8252">
+            מראי מקום (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8252" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 143 — “Geld oder Leben?”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 144 — “Nvidia, Huang und der KI-Boom: &quot;Don&#x27;t…”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 145 — “Die Strickleiterstrategie der KI-Konzerne”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8253" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8253">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">כלכלה וסחר</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">תחרות השקעות גיאופוליטית בתשתיות אפריקה</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8253">
+          <p class="comparison-text">שני הכתבות, שתיהן מבית Neue Zürcher Zeitung, עוסקות באותה תופעה אך משלימות זו את זו בדגש. כתבתו של סמואל מיסטלי מתארת גל חדש של השקעות ענק בתשתיות אפריקה, הנובע מסין, ממדינות המערב, ממדינות המפרץ ומאפריקה עצמה, וממסגרת זאת כחלק ממרוץ גיאופוליטי רחב על יבשת שמשקלה הדמוגרפי והכלכלי הולך וגדל; הוא משאיר פתוחה את השאלה אם הגל יחלץ את אפריקה מהעוני או יוביל למשבר חובות נוסף. הכתבה השנייה, שאינה חתומה בשם מחבר ולכן משקפת עמדה מערכתית, מרחיבה את התמונה ומדגישה כי מדובר כבר לא בתחרות דו-צדדית בין סין למערב אלא בתחרות מרובת שחקנים שבה בולטות גם מדינות המפרץ, ובייחוד איחוד האמירויות, אשר Neue Zürcher Zeitong מציג כגורם כפול פנים: הוא משקיע בתשתיות אפריקאיות ובד בבד מזין מלחמות באזור, כדוגמת זו בסודאן. כתבה זו גם מדגישה יותר מהראשונה את העובדה שאפריקה אינה עוד רק זירה פסיבית לתחרות בין כוחות זרים, אלא מגייסת הון משלה והופכת לשחקנית פעילה בתחרות עצמה.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8253" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8253">
+            מראי מקום (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8253" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 22 — “Milliarden fliessen in grosse Infrastrukturprojekte in…”</li>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 23 — “Die Ankunft der Neureichen – Chinas,…”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8254" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8254">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">כלכלה וסחר</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">רכישת Ashland על ידי Clariant בתעשיית הכימיקלים</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8254">
+          <p class="comparison-text">הנושא מכוסה במקור יחיד: Neue Zürcher Zeitung, בכתבה חתומה בידי Dominik Feldges. הכתבה ממסגרת את הרכישה של Ashland בכ-4.7 מיליארד דולר כנקודת מפנה עבור Clariant, חברה שבשנים האחרונות התאפיינה בצמצום מתמיד באמצעות מכירת נכסים, ועתה מבקשת לשוב למסלול צמיחה, בתמיכת הנפקת הון ובעל מניות גדול חדש, קרן CD&amp;R. מכיוון שמדובר במקור בודד, אין זווית נגדית או דגש חלופי להציג, אלא רק את הנרטיב שמציג Feldges על שינוי אסטרטגי בחברה הכימית השווייצרית.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8254" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8254">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8254" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 23</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8255" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8255">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">טכנולוגיה ומדיה</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">פרשת הברחת שבבי Nvidia לסין וקשרי המנכ&quot;ל</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8255">
+          <p class="comparison-text">הנושא מכוסה כולו בידי Neue Zürcher Zeitung בשתי כתבות שונות באופיין לגמרי. הראשונה, כתבה חוקרת חתומה בידי קתרין ביכנבאכר, חושפת רשת חברות סבוכה שבנו אליס הואנג, המזוהה רומנטית עם מנכ&quot;ל Nvidia ג&#x27;נסן הואנג, ובעלה, רשת שלטענת הכתבה שימשה להברחת שבבי Nvidia מתקדמים לסין חרף מגבלות הייצוא האמריקאיות, ומעלה שאלות לגבי מה בדיוק ידע ג&#x27;נסן הואנג עצמו על הפעילות. הכתבה השנייה היא טור דעה חתום בידי פיטר א. פישר, המרחיב את הזווית מהפרשה הקונקרטית לסוגיה עקרונית יותר: הוא מזהיר כי השבתתו מחדש של מנכ&quot;ל Nvidia בידי טראמפ וערבוב האינטרסים הפוליטיים והעסקיים במשפחתו מהדהדים את הדינמיקה ההרסנית שהולידה את הקפיטליזם החברתי המושחת של פוטין ברוסיה, וטוען כי קפיטליזם יעיל מחייב הפרדה קפדנית בין פוליטיקה לעסקים, הפרדה שלדבריו ארצות הברית חייבת להגן עליה בטרם יהיה מאוחר מדי. כך, בעוד הכתבה הראשונה מתמקדת בחקר העובדות הספציפיות של פרשת ההברחה, הטור השני משתמש בה כקרש קפיצה לביקורת רחבה יותר על שחיקת הגבולות בין שלטון להון בארצות הברית.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8255" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8255">
+            מראי מקום (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8255" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 4 — “Der Nvidia-Skandal geht über die Liebesaffäre…”</li>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 17 — “Wehret den Anfängen”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8256" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8256">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">ביטחון וסכסוכים</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">אלימות מתנחלים בגדה המערבית</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8256">
+          <p class="comparison-text">הנושא מכוסה כאן רק על ידי Der Spiegel, המדווח על תקיפה אלימה המיוחסת למתנחלים ישראלים נגד צלמת אמריקאית ותושבים פלסטינים בכפר במהלך מסיק הזיתים בגדה המערבית. הכתבה, הנושאת כותרת המצטטת את קורבן התקיפה (&quot;הוכיתי, לא נשברתי&quot;), מבקרת את היעדר האכיפה המשפטית נגד תקיפות כאלה ומטילה ביקורת על ממשלת ישראל על שאינה פועלת בנחישות מספקת למיגור התופעה. מאחר שמדובר במקור יחיד המסקר את האירוע, אין כאן זווית השוואתית בין עיתונים, אלא רק עמדתו הביקורתית העצמאית של Der Spiegel.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8256" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8256">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8256" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 137</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8257" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8257">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">טכנולוגיה ומדיה</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">עמק הסיליקון, טכנו-מיליארדרים ואיום על הדמוקרטיה</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8257">
+          <p class="comparison-text">בנושא זה מופיעה רק כתבה אחת, אם כי בשני חלקים: ראיון דו-חלקי עם ההיסטוריונית Jill Lepore ב-Der Spiegel. מאחר שמדובר בראיון אחד מפוצל לשני פרקים ולא בשני מקורות שונים, אין כאן השוואה בין נקודות מבט מתחרות אלא פריסה רחבה יותר של אותה עמדה. בחלק הראשון Lepore מתמקדת במה שהיא מכנה &quot;המדינה המלאכותית&quot;: טענתה שאליטת ההייטק בעמק הסיליקון שואפת לכוח העולה על זה של המדינה עצמה, ומחליפה את הדיון הציבורי הדמוקרטי ברשתות חברתיות ובבינה מלאכותית, תהליך שלדבריה מוביל לשקיעת המדינה הלאומית הליברלית ולהתפוררות הגבולות הלאומיים. בחלק השני Lepore מרחיבה ומחדדת את הזווית ההיסטורית: היא טוענת שאילון מאסק ומיליארדרים טכנולוגיים אחרים מחיים רעיונות טכנוקרטיים שכבר נפסלו בשנות השלושים, ושהם מסכנים בכך הן את הדמוקרטיה והן את המשאבים הטבעיים, ואף מתארת ניסיון של מאסק להשפיע על בחירות באיטליה, בבריטניה ובגרמניה מתוך &quot;חזון גדול לעתיד&quot; שמקורו למעשה ברעיונות ישנים ומופרכים. עם זאת, Lepore אינה מציגה תמונה של גזירה בלתי נמנעת, ושני החלקים יחד משרטטים עמדה אחת עקבית שרואה בעליית הטכנו-מיליארדרים איום היסטורי וקונקרטי על המדינה הדמוקרטית, תוך שהיא משאירה פתח לאפשרות של התנגדות.</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8257" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8257">
+            מראי מקום (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8257" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 141 — “Interview mit Jill Lepore über Silicon…”</li>
+            <li>Der Spiegel, 1.12.2026, עמ' 142 — “Interview mit Jill Lepore über Technokratie,…”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8258" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8258">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">כלכלה וסחר</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מדיניות פיסקלית בצרפת וחוב ממשלתי</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8258">
+          <p class="comparison-text">הכתבה היחידה שעוסקת בנושא זה היא טור ב-Neue Zürcher Zeitung מאת דניאל שטיינפורט, המתייחס בביקורתיות להצעתו של מקרון ל&quot;כלל זהב&quot; פיסקלי. שטיינפורט טוען כי מקרון מגלה משמעת תקציבית באיחור, לאחר שנים של גידול בחוב הממשלתי וקיצוצי מסים ללא קיצוץ מקביל בהוצאות. לדבריו, ה&quot;כלל הזהב&quot; המוצע הוא כלי חלש בהרבה מחוב הממשלתי השוויצרי או הגרמני, שכן הוא קובע בעיקר חובות תכנון ולא מגבלות כמותיות ממשיות על גידול החוב החדש, בניגוד למודל השוויצרי. מאחר שמדובר במקור יחיד, אין כאן עימות גלוי בין זוויות שונות, אלא פרספקטיבה ביקורתית אחת המדגישה את הפער בין הרטוריקה הצרפתית לבין הכלים המוסדיים הנוקשים יותר שאומצו במקומות אחרים באירופה.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8258" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8258">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8258" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 19</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8259" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8259">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">פוליטיקה פנימית</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">מחלוקת הנהגה במפלגת העם השווייצרית (SVP)</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8259">
+          <p class="comparison-text">שתי הכתבות, שתיהן ב-Neue Zürcher Zeitung, עוסקות באותו אירוע, אך מציעות שתי זוויות משלימות ולא חופפות. הכתבה הראשונה, חתומה בידי כריסטינה נויהאוס, ממוקדת בהתנצלותו של תומאס אשי על התנהגותו במדרגות הבית הפדרלי מול המשטרה הפדרלית, וממסגרת את הפרשה בעיקר כסיפור של משבר אישי ומחלוקת פנים מפלגתית סביב מועמדותם שלו ושל מיכאל גרבר למועצה הפדרלית. הכתבה השנייה, המובאת כריאיון ישיר עם אשי עצמו, מרחיבה את היריעה הרבה מעבר להתנצלות: אשי מגן על מועמדותו, ומנצל את הבמה כדי להציג עמדות מדיניות, בפרט קריאה לתעדוף מחודש של מדיניות הביטחון השווייצרית לנוכח שינוי המצב הביטחוני באירופה, לצד התייחסות ליחסים הדו צדדיים בין שווייץ לאיחוד האירופי ולמצב הכספים של המדינה. כך, בעוד הכתבה הראשונה מתמקדת בממד הסקנדל האישי והמאבק הפנימי במפלגה, הכתבה השנייה משתמשת באותו אירוע כנקודת פתיחה להצגת תוכנית מדיניות רחבה יותר של המועמד.</p>
+          <p class="section-sources">מקורות: <b>Neue Zürcher Zeitung</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8259" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8259">
+            מראי מקום (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8259" hidden>
+            <ul>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 1 — “Thomas Aeschi entschuldigt sich”</li>
+            <li>Neue Zürcher Zeitung, 1.12.2026, עמ' 8 — “«Mein Verhalten auf der Treppe war…”</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-8260" data-category="additional_coverage">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-8260">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">כיסוי נוסף</span>
+            <span class="coverage-badge">1 מקור · 1 שפה</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Germany&#x27;s domestic coalition politics and transatlantic alliance (Westbindung)</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-8260">
+          <p class="comparison-text">כיסוי נוסף (לא שובץ להשוואה בין מקורות): The author argues that the two forces that have held postwar Germany together - the internal CDU/CSU-SPD consensus and the external Western alliance (US/NATO/EU) - are both weakening, with Trump&#x27;s erratic relationship with Europe and apparent sympathy for Putin undermining Germany&#x27;s security guarantees, while domestic trust between the governing parties erodes toward the political fringes. ציטוט מרכזי: &quot;In diesem Jahr schien es oft, als verstünde sich Trump besser mit Russlands Autokraten Wladimir Putin als mit den demokratischen Regierungen in Europa.&quot;</p>
+          <p class="section-sources">מקורות: <b>Der Spiegel</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-8260" data-copied-label="הועתק!">🔗 העתק קישור</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-8260">
+            מראי מקום (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-8260" hidden>
+            <ul>
+            <li>Der Spiegel, 1.12.2026, עמ' 6</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-link" href="accessibility.html">הצהרת נגישות</a>
+    <a class="footer-link" href="terms.html">תנאי שימוש</a>
+    <a class="footer-link" href="privacy.html">מדיניות פרטיות</a>
+  </footer>
+  <script>
+    function toggleSection(header) {
+      var body = document.getElementById(header.getAttribute('aria-controls'));
+      var wasExpanded = header.getAttribute('aria-expanded') === 'true';
+      header.setAttribute('aria-expanded', String(!wasExpanded));
+      body.hidden = wasExpanded;
+    }
+
+    document.addEventListener('click', function (e) {
+      var shareBtn = e.target.closest('.share-link-btn');
+      if (shareBtn) {
+        var url = location.origin + location.pathname + '#' + shareBtn.getAttribute('data-anchor');
+        navigator.clipboard.writeText(url).then(function () {
+          if (!shareBtn.dataset.original) { shareBtn.dataset.original = shareBtn.textContent; }
+          shareBtn.textContent = shareBtn.getAttribute('data-copied-label');
+          clearTimeout(shareBtn._copyTimeout);
+          shareBtn._copyTimeout = setTimeout(function () {
+            shareBtn.textContent = shareBtn.dataset.original;
+          }, 1600);
+        });
+        return;
+      }
+
+      var header = e.target.closest('.section-header');
+      if (header) {
+        toggleSection(header);
+        return;
+      }
+
+      var toggleAll = e.target.closest('.toggle-all-btn');
+      if (toggleAll) {
+        var headers = document.querySelectorAll('.section-header');
+        var anyCollapsed = Array.prototype.some.call(headers, function (h) {
+          return h.getAttribute('aria-expanded') === 'false';
+        });
+        headers.forEach(function (h) {
+          var body = document.getElementById(h.getAttribute('aria-controls'));
+          h.setAttribute('aria-expanded', String(anyCollapsed));
+          body.hidden = !anyCollapsed;
+        });
+        return;
+      }
+
+      var toggle = e.target.closest('.citations-toggle');
+      document.querySelectorAll('.citations-popup:not([hidden])').forEach(function (popup) {
+        if (!toggle || popup.id !== toggle.getAttribute('aria-controls')) {
+          popup.hidden = true;
+          var btn = document.querySelector('[aria-controls="' + popup.id + '"]');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      if (toggle) {
+        var popup = document.getElementById(toggle.getAttribute('aria-controls'));
+        var wasHidden = popup.hidden;
+        popup.hidden = !wasHidden;
+        toggle.setAttribute('aria-expanded', String(wasHidden));
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.citations-popup:not([hidden])').forEach(function (popup) {
+          popup.hidden = true;
+        });
+        return;
+      }
+      var header = e.target.closest('.section-header');
+      if (header && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        toggleSection(header);
+      }
+    });
+  </script>
+</body>
+</html>
