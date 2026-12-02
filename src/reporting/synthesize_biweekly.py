@@ -226,6 +226,14 @@ def clear_checkpoints(start: str, end: str) -> int:
 # See PROJECT_LOG 4.80/4.82.
 BIWEEKLY_GROUPING_RATIO_THRESHOLD = 0.08
 
+# Failure gate AFTER the one retry (added 2026-11-19; before it, only an empty or truncated answer stopped the run, so a final
+# grouping that dropped most sections would have been written and published). Above this (strictly) the reduce raises
+# ReduceFailedError, nothing is written, and the overnight wrapper counts the night as `failed`. Calibration: the two final
+# ratios on record (biweekly_reduce_runs) are 9.0% (11.11) and 10.7% (19.11); the first attempt of 19.11 was 97.5% and the
+# retry fixed it. 50% leaves about five times the observed final ratio, so it stops only a grouping that lost most of the
+# input, never a merely noisy one.
+BIWEEKLY_REDUCE_FAIL_RATIO = 0.50
+
 TARGET_TOKENS_PER_MAP_WINDOW = 45000
 GIST_CHARS = 280
 
@@ -683,6 +691,7 @@ def run_reduce(client, map_results, sections_by_id, period=None):
     retries = 0
     retry_used = False
     final_stop = stop_reason
+    first_attempt_ratio = ratio
 
     if ratio > BIWEEKLY_GROUPING_RATIO_THRESHOLD:
         retries += 1
@@ -706,11 +715,37 @@ def run_reduce(client, map_results, sections_by_id, period=None):
         "output_tokens": sum(u["output_tokens"] for u in usages),
     }
     print(f"  [reduce] -> {len(topics)} final topic(s), final: {len(missing)} missing, {len(duplicated)} duplicated")
-    log_run("ok" if topics else "empty", len(topics), len(missing), len(duplicated), ratio, retries > 0, retry_used,
-            total_usage["input_tokens"], total_usage["output_tokens"], final_stop)
+    gate_failed = bool(topics) and ratio > BIWEEKLY_REDUCE_FAIL_RATIO
+    log_run("empty" if not topics else ("gate_failed" if gate_failed else "ok"), len(topics), len(missing), len(duplicated),
+            ratio, retries > 0, retry_used, total_usage["input_tokens"], total_usage["output_tokens"], final_stop)
     if not topics:
         raise ReduceFailedError(f"reduce returned no topics for {n_lines} groups - nothing was checkpointed or written")
+    if gate_failed:
+        saved = save_reduce_gate_failure(end_date, topics, missing, duplicated, ratio, first_attempt_ratio, retries > 0, final_stop)
+        raise ReduceFailedError(
+            f"final grouping is unusable: {len(missing)} missing + {len(duplicated)} duplicated of {len(valid_ids)} sections "
+            f"({ratio:.1%}) is above the {BIWEEKLY_REDUCE_FAIL_RATIO:.0%} failure gate after {retries} retry(ies) - "
+            f"nothing was checkpointed, written or published{'; the answer was saved to ' + saved if saved else ''}")
     return topics, total_usage, retries
+
+
+def save_reduce_gate_failure(end_date, topics, missing, duplicated, ratio, first_attempt_ratio, retried, stop_reason) -> str | None:
+    """Keeps the grouping that failed the gate in data/processed/review_flags/<end>.biweekly_reduce_gate_failed.json (git-ignored)
+    so the failure can be examined. Returns the file name, or None if it could not be written. Never raises."""
+    try:
+        if not end_date:
+            return None
+        payload = {"period_end": end_date, "final_problem_ratio": ratio, "first_attempt_problem_ratio": first_attempt_ratio,
+                   "retried": retried, "fail_gate": BIWEEKLY_REDUCE_FAIL_RATIO, "retry_threshold": BIWEEKLY_GROUPING_RATIO_THRESHOLD,
+                   "stop_reason": stop_reason, "missing_section_ids": sorted(missing), "duplicated_section_ids": sorted(duplicated),
+                   "topics": topics}
+        REVIEW_FLAGS_DIR.mkdir(parents=True, exist_ok=True)
+        name = f"{end_date}.biweekly_reduce_gate_failed.json"
+        (REVIEW_FLAGS_DIR / name).write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        return f"review_flags/{name}"
+    except Exception as exc:  # noqa: BLE001 - a failed save must not hide the gate failure itself
+        print(f"    [reduce] could not save the gate-failed grouping: {exc!r}")
+        return None
 
 
 def run_stage1(client, conn, start: str, end: str) -> list[dict]:
