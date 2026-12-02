@@ -25,6 +25,7 @@ from src.common.db import (
     get_section_citations,
     init_db,
 )
+from src.common.thin_day import banner_text, thin_day_status
 
 try:
     from weasyprint import HTML as WeasyHTML
@@ -927,6 +928,15 @@ def _revision_note_html(lang: str, created_at: str | None, updated_at: str | Non
     return f'<p class="revision-note">{esc(text)}</p>\n      '
 
 
+def _thin_day_note_html(report_date: str, lang: str, thin_day: dict | None) -> str:
+    """Thin-day banner (src/common/thin_day.py, PLAN.md v2): numbers only, built from the DB at every render,
+    so render and publish reproduce it and docs/ is never hand-edited. Same look as the 25.11 manual note."""
+    if not thin_day:
+        return ""
+    text = banner_text(report_date, thin_day["readable"], thin_day["expected"], lang)
+    return f'<p class="thin-day-note" role="note">{esc(text)}</p>\n      '
+
+
 def build_report_html(
     report_date: str,
     sources: list[str],
@@ -935,6 +945,7 @@ def build_report_html(
     category_nav: list[tuple[str, int]],
     created_at: str | None = None,
     updated_at: str | None = None,
+    thin_day: dict | None = None,
 ) -> str:
     is_he = lang == "he"
     dir_attr = "rtl" if is_he else "ltr"
@@ -950,6 +961,7 @@ def build_report_html(
         "he": "עיתונים שנסקרו היום:", "en": "Sources covering today:", "de": "Heutige Quellen:",
     }[lang]
     revision_note = _revision_note_html(lang, created_at, updated_at)
+    thin_day_note = _thin_day_note_html(report_date, lang, thin_day)
 
     source_pills = "".join(f"<li>{esc(NEWSPAPER_DISPLAY_NAMES.get(s, s))}</li>" for s in sources)
 
@@ -1054,6 +1066,7 @@ def build_report_html(
     text-transform: uppercase;
   }}
   .report-title {{ margin: 0 0 1.5rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.01em; }}
+  .thin-day-note {{ margin: -.5rem 0 1.25rem; padding: .5rem .9rem; border-inline-start: 3px solid var(--masthead-accent); background: var(--bg); color: var(--text); font-size: .9rem; line-height: 1.5; }}
   .revision-note {{ margin: -1rem 0 1.5rem; font-size: .85rem; color: var(--text-muted); font-style: italic; }}
   .sources-row {{ display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }}
   .sources-label {{ font-size: .85rem; color: var(--text-muted); font-weight: 500; white-space: nowrap; }}
@@ -1286,7 +1299,7 @@ def build_report_html(
     <div class="masthead-inner">
       <p class="eyebrow">{esc(eyebrow)}</p>
       <h1 class="report-title">{esc(page_title)}</h1>
-      {revision_note}<div class="sources-row">
+      {revision_note}{thin_day_note}<div class="sources-row">
         <span class="sources-label">{esc(sources_label)}</span>
         <ul class="sources-pills">{source_pills}</ul>
       </div>
@@ -1426,6 +1439,10 @@ def render_report(conn, report_date: str) -> None:
 
     _ensure_font_asset()
 
+    thin_day = thin_day_status(conn, report_date)
+    if thin_day:
+        print(f"  thin-day: {thin_day['readable']} newspaper(s) against a usual {thin_day['expected']:g} - banner shown")
+
     # Order topics by cross-border reach (language_count desc, source_count
     # desc as tiebreaker) - a zoom-out-to-zoom-in reading order, not the
     # arbitrary order stage-1 grouping happened to return them in. Fallback
@@ -1455,6 +1472,7 @@ def render_report(conn, report_date: str) -> None:
         html_str = build_report_html(
             report_date, sources, sections, lang, category_nav,
             created_at=report_row["created_at"], updated_at=report_row["updated_at"],
+            thin_day=thin_day,
         )
 
         t_html = time.perf_counter() - t_html
