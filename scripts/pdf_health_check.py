@@ -40,8 +40,29 @@ sys.stdout.reconfigure(encoding="utf-8")
 TEXT_LEN_THRESHOLD = 20
 PDFLIB_MARKER = "pdf-lib"
 
+# OCR-aware mode (2026-12-02; used only when the daily run has the OCR stage switched on): content decides, not metadata. Three
+# pages spread over the file are sampled; the file holds a real edition if at least one of them returns this many characters of
+# embedded text (lines mentioning tradingref.com are not counted). pdf-lib in the metadata then is information only.
+REAL_PAGE_MIN_CHARS = 800
+TRADINGREF_MARKER = "tradingref.com"
+SAMPLE_PAGE_COUNT = 3
 
-def check_pdf(path: Path) -> dict:
+
+def sample_page_indexes(n_pages: int, count: int = SAMPLE_PAGE_COUNT) -> list[int]:
+    """Same rule as src/extraction/ocr_engine.sample_page_indexes: the middle of `count` equal slices (never page 0 alone)."""
+    if n_pages <= 0:
+        return []
+    if n_pages <= count:
+        return list(range(n_pages))
+    return sorted({min(n_pages - 1, int((i + 0.5) * n_pages / count)) for i in range(count)})
+
+
+def real_text_len(text: str | None) -> int:
+    kept = [l for l in (text or "").splitlines() if TRADINGREF_MARKER not in l.lower()]
+    return len(chr(10).join(kept).strip())
+
+
+def check_pdf(path: Path, ocr_aware: bool = False) -> dict:
     """Runs both heuristics against page 0. Always returns the raw signals
     alongside the verdict, so a caller can inspect either way, not just act
     on the boolean."""
@@ -55,6 +76,8 @@ def check_pdf(path: Path) -> dict:
         "suspect": False,
         "verdict": "ok",
         "error": None,
+        "sample_text_lens": None,
+        "real_text": None,
     }
     if not path.exists():
         result["error"] = "file not found on disk"
@@ -75,9 +98,18 @@ def check_pdf(path: Path) -> dict:
                 result["page0_text_len"] = len(text)
                 result["page0_images"] = len(page0.images)
                 result["text_image_signature"] = len(text) <= TEXT_LEN_THRESHOLD and len(page0.images) >= 1
+                if ocr_aware:
+                    lens = []
+                    for i in sample_page_indexes(len(pdf.pages)):
+                        try:
+                            lens.append(real_text_len(pdf.pages[i].extract_text()))
+                        except Exception:  # a page that cannot be read counts as no text
+                            lens.append(0)
+                    result["sample_text_lens"] = lens
+                    result["real_text"] = any(n >= REAL_PAGE_MIN_CHARS for n in lens)
     except Exception as e:
         result["error"] = repr(e)
-    result["verdict"] = classify(result)
+    result["verdict"] = classify_ocr_aware(result) if ocr_aware else classify(result)
     result["suspect"] = result["verdict"] == "suspect"
     return result
 
@@ -96,6 +128,19 @@ def classify(signals: dict) -> str:
     return "ok"
 
 
+def classify_ocr_aware(signals: dict) -> str:
+    """'needs_ocr' | 'ok' (never 'suspect' - whether an image-only file is a real edition is decided by the OCR stage).
+
+    A file with real embedded text on a sampled page is 'ok' whatever its metadata says. Otherwise, a file with the pdf-lib
+    signature or the bare-image first page needs OCR (the OCR stage then runs its own three-page real-edition test and holds the
+    file as suspect if no page reads as a newspaper). Anything else is left alone as 'ok'."""
+    if signals.get("real_text"):
+        return "ok"
+    if signals.get("pdflib_signature") or signals.get("text_image_signature"):
+        return "needs_ocr"
+    return "ok"
+
+
 def _reason_text(r: dict) -> str:
     reasons = []
     if r["pdflib_signature"]:
@@ -109,11 +154,11 @@ def _print_result(label: str, r: dict) -> None:
     if r["error"]:
         print(f"  [ERROR  ] {label}  ({r['error']})")
         return
-    verdict = {"suspect": "SUSPECT", "warn": "WARN", "ok": "ok"}[r["verdict"]]
+    verdict = {"suspect": "SUSPECT", "warn": "WARN", "ok": "ok", "needs_ocr": "NEEDOCR"}[r["verdict"]]
     print(f"  [{verdict:7s}] {label}  ({_reason_text(r) or '-'})")
 
 
-def run(file_name_contains: str | None = None, as_json: bool = False, report_date: str | None = None) -> dict:
+def run(file_name_contains: str | None = None, as_json: bool = False, report_date: str | None = None, ocr_aware: bool = False) -> dict:
     """Returns {"checked": [...], "ok": [...], "suspects": [...]} - each entry
     {"id", "file_name"} - so a caller (like scripts/daily_autorun.py) can act
     on the verdict programmatically instead of scraping the printed text.
@@ -147,7 +192,7 @@ def run(file_name_contains: str | None = None, as_json: bool = False, report_dat
         ).fetchall()
     conn.close()
 
-    summary = {"checked": [], "ok": [], "suspects": [], "warnings": []}
+    summary = {"checked": [], "ok": [], "suspects": [], "warnings": [], "needs_ocr": []}
     if not rows:
         if as_json:
             print(json.dumps(summary))
@@ -158,11 +203,13 @@ def run(file_name_contains: str | None = None, as_json: bool = False, report_dat
     if not as_json:
         print(f"Checking {len(rows)} file(s)...\n")
     for row in rows:
-        result = check_pdf(Path(row["local_path"]))
+        result = check_pdf(Path(row["local_path"]), ocr_aware=ocr_aware)
         entry = {"id": row["id"], "file_name": row["file_name"]}
         summary["checked"].append(entry)
         if result["suspect"]:
             summary["suspects"].append({**entry, "reason": "pdf_health_check SUSPECT: " + _reason_text(result)})
+        elif result["verdict"] == "needs_ocr":
+            summary["needs_ocr"].append({**entry, "reason": _reason_text(result), "sample_text_lens": result["sample_text_lens"]})
         else:
             summary["ok"].append(entry)  # a WARN file is still screened as usual
             if result["verdict"] == "warn":
@@ -200,5 +247,11 @@ if __name__ == "__main__":
         help="Check every file whose REPORT_DATE_SQL matches this YYYY-MM-DD, regardless of "
              "extraction_status - overrides --file and the default pending-only scope.",
     )
+    parser.add_argument(
+        "--ocr-aware",
+        action="store_true",
+        help="Content-based mode for when the OCR stage is on: sample 3 spread pages; files with no real text that carry the "
+             "pdf-lib signature or a bare-image first page are listed under needs_ocr instead of being blocked.",
+    )
     args = parser.parse_args()
-    run(file_name_contains=args.file_name_contains, as_json=args.json, report_date=args.report_date)
+    run(file_name_contains=args.file_name_contains, as_json=args.json, report_date=args.report_date, ocr_aware=args.ocr_aware)

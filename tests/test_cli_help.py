@@ -18,6 +18,7 @@ HELP_MODULES = [
     "src.reporting.synthesize",
     "src.reporting.render",
     "scripts.pdf_health_check",
+    "src.extraction.ocr",
 ]
 # Modules launched by daily_autorun WITHOUT a parser: --help would run them for real (fetch talks to Telegram, publish
 # rebuilds docs/), so they are only imported. If one gains a parser, move it to HELP_MODULES (the test below fails first).

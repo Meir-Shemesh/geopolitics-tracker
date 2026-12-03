@@ -49,6 +49,9 @@ TABLE_COLUMNS: dict[str, dict[str, str]] = {
         # SHA-256 of the normalized page text, filled by screen.py (ensure_text_hashes); '' = page too short to
         # compare, NULL = not computed yet. Used for page-level duplicate detection (PROJECT_LOG 4.113).
         "text_hash": "TEXT",
+        # Where raw_text came from: NULL = the PDF's own text layer, 'ocr' = written by the OCR stage (src/extraction/ocr.py,
+        # added 2026-12-02). Informational; no pipeline step branches on it except the OCR stage's own candidate selection.
+        "text_source": "TEXT",
     },
     "page_screening": {
         "id": "INTEGER PRIMARY KEY AUTOINCREMENT",

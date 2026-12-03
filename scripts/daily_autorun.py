@@ -113,6 +113,9 @@ TIMEOUTS = {
     # a batch wait of 12 min + cancel (up to 2) + a full regular stage 2 (7-15 min) = about 34 min.
     "synthesize": 45 * 60,
     "orphan_review": 5 * 60,
+    # OCR stage (src/extraction/ocr.py, only when automation_state/config.json has "ocr_stage": true): the stage keeps its own
+    # 45 min budget; this ceiling is only the backstop for a hung process. Never fatal for the day.
+    "ocr": 50 * 60,
     # Raised 15 -> 25 min on 2026-10-13 and 25 -> 60 min on 2026-10-16 (PROJECT_LOG
     # 4.101): render time scales with the number of sections (PDF generation is
     # ~12 min per language at 137 sections). 16.10 (137 sections, the largest day
@@ -478,6 +481,38 @@ def extract_skip_notes(stdout: str) -> list[str]:
     return [line.split(marker, 1)[1].strip() for line in (stdout or "").splitlines() if marker in line]
 
 
+def parse_ocr_summary(stdout: str) -> dict:
+    """The JSON summary the OCR stage prints as its last line, or an empty summary if it is missing or unreadable (the stage is
+    never fatal, so a missing summary just means nothing was recovered)."""
+    empty = {"recovered": [], "failed": [], "unavailable": [], "skipped": [], "pages": 0, "note": None}
+    try:
+        for line in reversed((stdout or "").strip().splitlines()):
+            line = line.strip()
+            if line.startswith("{"):
+                data = json.loads(line)
+                return {**empty, **data}
+    except Exception:  # noqa: BLE001
+        pass
+    return empty
+
+
+def ocr_screening_plan(good_files: list[dict], suspects: list[dict], needs_ocr: list[dict], summary: dict) -> tuple[list[dict], list[dict], list[dict]]:
+    """After the OCR stage: (files to screen by name, files kept out of screening, holds to record).
+    Files recovered by OCR join the screening list; files that were candidates but not recovered (failed, unavailable, skipped as
+    a byte-identical duplicate, or missing from the summary altogether) are kept out. Pure."""
+    recovered = {r["id"] for r in summary.get("recovered", [])}
+    reasons = {r["id"]: r.get("reason") for key in ("failed", "unavailable", "skipped") for r in summary.get(key, [])}
+    to_screen = list(good_files) + [n for n in needs_ocr if n["id"] in recovered]
+    excluded, holds = list(suspects), []
+    for n in needs_ocr:
+        if n["id"] in recovered:
+            continue
+        reason = reasons.get(n["id"]) or "image-only edition, not recovered by the OCR stage"
+        excluded.append({"id": n["id"], "file_name": n["file_name"], "reason": reason})
+        holds.append({"id": n["id"], "reason": "OCR stage: " + reason})
+    return to_screen, excluded, holds
+
+
 def record_screening_holds(log, entries: list[dict]) -> None:
     """Persist why each file was kept out of screening, so a later report_date shift can explain itself."""
     from src.common.db import get_connection, record_screening_hold
@@ -611,11 +646,16 @@ def main() -> int:
 
         suspects: list[dict] = []
         good_files: list[dict] = []
+        needs_ocr: list[dict] = []
+        ocr_on = bool(config.get("ocr_stage", False))
+        ocr_summary: dict | None = None
         if day_ok:
             # --date (not the default pending-only scope) so this is robust even if something
             # already extracted one of today's files before this step ran (observed once in
             # testing - see scripts/pdf_health_check.py's --date docstring for why).
-            r = run_step(log, "pdf_health_check", ["scripts.pdf_health_check", "--date", today, "--json"])
+            ocr_on = bool(config.get("ocr_stage", False))
+            health_args = ["scripts.pdf_health_check", "--date", today, "--json"] + (["--ocr-aware"] if ocr_on else [])
+            r = run_step(log, "pdf_health_check", health_args)
             results["pdf_health_check"] = r
             day_ok = r.ok
             if day_ok:
@@ -623,6 +663,7 @@ def main() -> int:
                     summary = json.loads(r.stdout.strip().splitlines()[-1]) if r.stdout.strip() else {}
                     suspects = summary.get("suspects", [])
                     good_files = summary.get("ok", [])
+                    needs_ocr = summary.get("needs_ocr", [])
                     for w in summary.get("warnings", []):
                         log(f"pdf_health_check WARNING (non-blocking, file is screened as usual): {w['file_name']} - {w['reason']}")
                     if suspects:
@@ -638,6 +679,27 @@ def main() -> int:
             for note in extract_skip_notes(r.stdout):
                 extract_skips.append(note)
                 log(f"EXTRACT_SKIPPED: {note}")
+
+        if day_ok and ocr_on and needs_ocr:
+            # Optional and never fatal: whatever happens here, the day continues exactly as it did before the OCR stage existed.
+            ids = ",".join(str(n["id"]) for n in needs_ocr)
+            log(f"OCR stage: {len(needs_ocr)} image-only file(s) to read: " + ", ".join(n["file_name"] for n in needs_ocr))
+            try:
+                r = run_step(log, "ocr", ["src.extraction.ocr", "--date", today, "--ids", ids])
+                results["ocr"] = r
+                ocr_summary = parse_ocr_summary(r.stdout)
+            except Exception as e:  # noqa: BLE001
+                log(f"OCR stage crashed in the wrapper ({e!r}) - continuing without OCR.")
+                ocr_summary = parse_ocr_summary("")
+            to_screen, excluded, holds = ocr_screening_plan(good_files, suspects, needs_ocr, ocr_summary)
+            if holds:
+                record_screening_holds(log, holds)
+            log(f"OCR stage result: {len(ocr_summary['recovered'])} recovered, {len(holds)} kept out of screening "
+                f"({ocr_summary.get('note') or 'no note'})")
+            good_files, suspects = to_screen, excluded
+        elif day_ok and needs_ocr:
+            # health check ran in OCR-aware mode only when ocr_on, so this cannot happen; guard anyway: keep them out of screening.
+            suspects = suspects + [{"id": n["id"], "file_name": n["file_name"], "reason": "needs OCR, OCR stage off"} for n in needs_ocr]
 
         if day_ok:
             if suspects:
@@ -735,6 +797,10 @@ def main() -> int:
             lines.append(f"  *** WARNING: {len(extract_skips)} file(s) skipped by extract (per-file timeout), left pending - "
                          f"they will join the NEXT day's report (REPORT_DATE_SHIFT) unless handled by hand: ***")
             lines += [f"    - {note}" for note in extract_skips]
+        if ocr_summary is not None:
+            lines.append(f"  OCR stage: {len(ocr_summary['recovered'])} file(s) recovered ({ocr_summary.get('pages', 0)} pages), "
+                         f"{len(ocr_summary['failed'])} failed, {len(ocr_summary['unavailable'])} unavailable"
+                         + (f" - {ocr_summary['note']}" if ocr_summary.get("note") else ""))
         lines.append(f"  biweekly check: {biweekly_note}")
         lines.append(f"  synthesize input volume: {volume_note}")
         if shift_notes:
