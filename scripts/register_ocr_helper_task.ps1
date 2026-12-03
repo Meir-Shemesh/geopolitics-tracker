@@ -9,6 +9,7 @@ param([switch]$Remove)
 $name = 'GeoOcrHelper'
 if ($Remove) { schtasks /Delete /TN $name /F; exit $LASTEXITCODE }
 $script = Join-Path $PSScriptRoot 'ocr_helper.ps1'
-$action = "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$script`""
+# The repository path can contain spaces (OneDrive folder): schtasks needs the inner quotes escaped as \" inside /TR.
+$action = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"' + $script + '\"'
 schtasks /Create /TN $name /TR $action /SC ONCE /SD 01/01/2030 /ST 00:00 /IT /F
 exit $LASTEXITCODE
