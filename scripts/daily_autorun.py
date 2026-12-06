@@ -484,7 +484,7 @@ def extract_skip_notes(stdout: str) -> list[str]:
 def parse_ocr_summary(stdout: str) -> dict:
     """The JSON summary the OCR stage prints as its last line, or an empty summary if it is missing or unreadable (the stage is
     never fatal, so a missing summary just means nothing was recovered)."""
-    empty = {"recovered": [], "failed": [], "unavailable": [], "skipped": [], "pages": 0, "note": None}
+    empty = {"recovered": [], "failed": [], "unavailable": [], "skipped": [], "over_file_cap": [], "pages": 0, "note": None}
     try:
         for line in reversed((stdout or "").strip().splitlines()):
             line = line.strip()
@@ -835,6 +835,9 @@ def main() -> int:
         if ocr_summary is not None:
             lines.append(f"  OCR stage: {len(ocr_summary['recovered'])} file(s) recovered ({ocr_summary.get('pages', 0)} pages), "
                          f"{len(ocr_summary['failed'])} failed, {len(ocr_summary['unavailable'])} unavailable"
+                         + (f", {len(ocr_summary['over_file_cap'])} over the per-file page cap ("
+                            + ", ".join(f"{o['file_name']}: {o['pages']} pages" for o in ocr_summary['over_file_cap']) + ")"
+                            if ocr_summary.get("over_file_cap") else "")
                          + (f" - {ocr_summary['note']}" if ocr_summary.get("note") else ""))
         lines.append(f"  biweekly check: {biweekly_note}")
         lines.append(f"  synthesize input volume: {volume_note}")

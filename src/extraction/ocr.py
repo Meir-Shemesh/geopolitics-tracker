@@ -13,7 +13,9 @@ Rules:
     language is installed) and held out of screening.
   - Real-edition test before the full run: three pages spread over the document are OCR'd first; the file is real if at least
     one of them returns 800+ characters (lines mentioning tradingref.com are not counted). Otherwise it is held as suspect.
-  - Caps: 450 pages a day, 15 minutes a file, 45 minutes for the stage. A file that times out keeps the pages it finished.
+  - Caps: 450 pages a day, 90 pages for a single file (OCR_MAX_FILE_PAGES; larger files are held with a reason, config.json
+    "ocr_max_file_pages" can only lower it), 15 minutes a file, 45 minutes for the stage. A file that times out keeps the pages it
+    finished, and the helper task is ended (schtasks /End) and awaited before the next file starts.
   - A file that is byte-identical to an earlier file of the same newspaper that has usable text is not OCR'd (screening treats it as a
     duplicate); a twin without text does not excuse it.
   - Page images live outside the repository and OneDrive (<LOCALAPPDATA>/geopolitics/ocr_jobs, or config.json "ocr_jobs_dir") and
@@ -52,6 +54,18 @@ def load_config(path: Path = CONFIG_FILE) -> dict:
 
 
 MAX_PAGES_KEY = "ocr_max_pages"
+MAX_FILE_PAGES_KEY = "ocr_max_file_pages"
+OCR_MAX_FILE_PAGES = 90                    # a single file above this is not OCR'd (weekend editions, e.g. the NYT Sunday paper, 141 MB)
+OVER_FILE_CAP_REASON = "מעל תקרת עמודים לקובץ, כנראה מהדורת סוף שבוע"
+
+
+def resolve_max_file_pages(config: dict) -> int:
+    """Per-file page cap: config.json "ocr_max_file_pages" (a positive integer; it can only LOWER the cap, never raise it above
+    OCR_MAX_FILE_PAGES) or OCR_MAX_FILE_PAGES. An invalid value is ignored."""
+    value = config.get(MAX_FILE_PAGES_KEY)
+    if isinstance(value, int) and not isinstance(value, bool) and value > 0:
+        return min(value, OCR_MAX_FILE_PAGES)
+    return OCR_MAX_FILE_PAGES
 
 
 def resolve_max_pages(config: dict) -> int:
@@ -124,10 +138,10 @@ def write_ocr_pages(conn, file_id: int, texts: dict[int, str]) -> int:
 
 def run(report_date: str, ids: list[int] | None = None, mode: str = "task", runner=eng.ocr_pngs, work_dir: Path | None = None,
         clock=time.monotonic, max_pages: int = MAX_PAGES_PER_DAY, file_budget: float = FILE_BUDGET_SECONDS,
-        stage_budget: float = STAGE_BUDGET_SECONDS, conn=None) -> dict:
+        stage_budget: float = STAGE_BUDGET_SECONDS, conn=None, max_file_pages: int = OCR_MAX_FILE_PAGES) -> dict:
     """The stage. Returns the summary dict (also printed as the last line by main). Never raises for a per-file problem."""
     t0 = clock()
-    summary = {"recovered": [], "failed": [], "unavailable": [], "skipped": [], "pages": 0, "seconds": 0.0, "note": None}
+    summary = {"recovered": [], "failed": [], "unavailable": [], "skipped": [], "over_file_cap": [], "pages": 0, "seconds": 0.0, "note": None}
     own_conn = conn is None
     conn = conn or get_connection()
     init_db(conn)
@@ -142,6 +156,13 @@ def run(report_date: str, ids: list[int] | None = None, mode: str = "task", runn
                 reason = "image-only edition; OCR unavailable for German (no de-DE OCR language installed)"
                 record_screening_hold(conn, c["id"], reason)
                 summary["unavailable"].append({"id": c["id"], "file_name": c["file_name"], "reason": reason})
+                print(f"  {c['file_name']}: {reason}")
+                continue
+            if c["pages"] > max_file_pages:
+                reason = f"{OVER_FILE_CAP_REASON} ({c['pages']} עמודים, תקרה {max_file_pages})"
+                record_screening_hold(conn, c["id"], reason)
+                summary["failed"].append({"id": c["id"], "file_name": c["file_name"], "reason": reason})
+                summary["over_file_cap"].append({"id": c["id"], "file_name": c["file_name"], "pages": c["pages"], "cap": max_file_pages})
                 print(f"  {c['file_name']}: {reason}")
                 continue
             twin = identical_file_elsewhere(conn, c)
@@ -266,7 +287,7 @@ def main() -> int:
         print(json.dumps({"recovered": [], "failed": [], "unavailable": [], "skipped": [], "pages": 0, "seconds": 0.0, "note": "disabled"}))
         return 0
     ids = [int(x) for x in args.ids.split(",") if x.strip()] if args.ids else None
-    summary = run(args.date, ids, mode=config.get(MODE_KEY, "task"), max_pages=resolve_max_pages(config))
+    summary = run(args.date, ids, mode=config.get(MODE_KEY, "task"), max_pages=resolve_max_pages(config), max_file_pages=resolve_max_file_pages(config))
     print(f"OCR stage done: {len(summary['recovered'])} file(s) recovered ({summary['pages']} pages), {len(summary['failed'])} failed, "
           f"{len(summary['unavailable'])} unavailable, {len(summary['skipped'])} skipped, {summary['seconds']}s")
     print(json.dumps(summary, ensure_ascii=False))

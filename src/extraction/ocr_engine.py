@@ -122,6 +122,20 @@ def _wait_task_idle(max_wait: float = 90.0, poll: float = 2.0) -> None:
         time.sleep(poll)
 
 
+def _end_helper(mode: str, max_wait: float = 60.0) -> None:
+    """After a file ran out of time: ends the helper task (it would otherwise keep working through the images of the file we gave up
+    on, and the next file's `schtasks /Run` would be dropped as a second instance) and waits until the task is idle. Never raises:
+    a failure here only costs the next file its start attempts, which already degrade to OcrUnavailable. Mode 'direct' has no task."""
+    if mode != "task":
+        return
+    try:
+        subprocess.run(["schtasks", "/End", "/TN", HELPER_TASK_NAME], capture_output=True, text=True, timeout=60,
+                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        _wait_task_idle(max_wait=max_wait)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def _start_helper(job: Path, mode: str) -> None:
     """mode 'task' starts the interactive scheduled task; mode 'direct' runs the helper script in this process tree (for a
     developer sitting in an interactive session; also what the tests of this module never use)."""
@@ -139,10 +153,10 @@ def _start_helper(job: Path, mode: str) -> None:
 
 
 def ocr_pngs(pngs: dict[str, Path], timeout_seconds: float, mode: str = "task", job_name: str | None = None,
-             start_wait: float = START_WAIT_SECONDS, poll: float = POLL_SECONDS, starter=_start_helper) -> dict[str, str]:
+             start_wait: float = START_WAIT_SECONDS, poll: float = POLL_SECONDS, starter=_start_helper, ender=_end_helper) -> dict[str, str]:
     """OCRs the given {key: png path} through the helper and returns {key: text}. Keys whose page failed are missing from the
     result. Raises OcrUnavailable if the helper never started or reported a fatal error, TimeoutError if it did not finish in
-    `timeout_seconds` (whatever pages were finished are still returned inside the exception's `partial` attribute)."""
+    `timeout_seconds` (the helper task is ended and waited for first; the pages it finished are returned inside the exception's `partial` attribute)."""
     job = JOBS_DIR / (job_name or time.strftime("job_%Y%m%d_%H%M%S"))
     if job.exists():
         shutil.rmtree(job)
@@ -170,6 +184,7 @@ def ocr_pngs(pngs: dict[str, Path], timeout_seconds: float, mode: str = "task", 
             raise OcrUnavailable(f"the OCR helper did not start within {start_wait * attempts:.0f}s (no interactive session, or the task is not registered)")
         if elapsed > timeout_seconds:
             err = TimeoutError(f"OCR job {job.name} not finished after {timeout_seconds:.0f}s")
+            ender(mode)                              # stop the helper first, so the pages it finishes meanwhile are collected below
             err.partial = _collect(job, key_of)
             raise err
         time.sleep(poll)

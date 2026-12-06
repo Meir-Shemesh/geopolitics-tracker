@@ -153,8 +153,38 @@ class HelperHandOffTest(unittest.TestCase):
     def test_timeout_returns_what_was_finished(self):
         with self.assertRaises(TimeoutError) as cm:
             eng.ocr_pngs({"k1": self.png, "k2": self.png}, 0.3, job_name="t", poll=0.01,
-                         starter=self.fake_helper({"00000": "done one"}, never_done=True))
+                         starter=self.fake_helper({"00000": "done one"}, never_done=True), ender=lambda mode: None)
         self.assertEqual(cm.exception.partial, {"k1": "done one"})
+
+    def test_a_timeout_ends_the_helper_before_the_partial_pages_are_collected(self):
+        events = []
+        def ender(mode):
+            events.append(("end", mode))
+        with self.assertRaises(TimeoutError):
+            eng.ocr_pngs({"k": self.png}, 0.2, job_name="t", poll=0.01, mode="task",
+                         starter=self.fake_helper({}, never_done=True), ender=ender)
+        self.assertEqual(events, [("end", "task")])
+
+    def test_a_job_that_finishes_never_ends_the_helper(self):
+        events = []
+        eng.ocr_pngs({"k": self.png}, 10, job_name="t", poll=0.01, starter=self.fake_helper({"00000": "x"}), ender=lambda m: events.append(m))
+        self.assertEqual(events, [])
+
+    def test_end_helper_runs_schtasks_end_then_waits_for_idle(self):
+        calls = []
+        def fake_run(cmd, **kw):
+            calls.append(cmd)
+            return mock.Mock(returncode=0, stdout="", stderr="")
+        with mock.patch.object(eng.subprocess, "run", side_effect=fake_run), mock.patch.object(eng, "_wait_task_idle") as idle:
+            eng._end_helper("task")
+        self.assertEqual(calls, [["schtasks", "/End", "/TN", "GeoOcrHelper"]])
+        idle.assert_called_once()
+
+    def test_end_helper_does_nothing_in_direct_mode_and_never_raises(self):
+        with mock.patch.object(eng.subprocess, "run", side_effect=AssertionError("must not run")):
+            eng._end_helper("direct")
+        with mock.patch.object(eng.subprocess, "run", side_effect=OSError("no schtasks")):
+            eng._end_helper("task")
 
     def test_starter_failure_propagates_as_unavailable(self):
         def starter(job, mode):
@@ -351,6 +381,31 @@ class StageTest(unittest.TestCase):
         self.assertEqual(ocr.resolve_max_pages({"ocr_max_pages": 9000}), 450)
         for bad in (0, -5, "300", None, True, 1.5):
             self.assertEqual(ocr.resolve_max_pages({"ocr_max_pages": bad}), 450, bad)
+
+    def test_a_file_over_the_per_file_page_cap_is_held_with_a_reason_and_never_sent(self):
+        big, small = self.add_file("USA Today", 120), self.add_file("Globe and Mail", 10)
+        runner = self.runner_returning()
+        s = self.run_stage(runner=runner)
+        self.assertEqual([r["id"] for r in s["recovered"]], [small])
+        self.assertEqual([r["id"] for r in s["failed"]], [big])
+        self.assertEqual(s["over_file_cap"], [{"id": big, "file_name": f"USA Today {1}.pdf", "pages": 120, "cap": 90}])
+        self.assertIn("מעל תקרת עמודים לקובץ, כנראה מהדורת סוף שבוע", self.hold(big))
+        self.assertEqual(self.texts(big), [""] * 120)
+        self.assertNotIn(f"file_{big}", runner.calls)
+
+    def test_exactly_the_cap_is_allowed_and_the_cap_can_be_lowered(self):
+        fid = self.add_file("USA Today", 90)
+        self.assertEqual([r["id"] for r in self.run_stage()["recovered"]], [fid])
+        other = self.add_file("Globe and Mail", 40)
+        s = self.run_stage(max_file_pages=30)
+        self.assertEqual([r["id"] for r in s["failed"]], [other])
+
+    def test_the_per_file_cap_can_be_lowered_in_config_but_never_raised(self):
+        self.assertEqual(ocr.resolve_max_file_pages({}), 90)
+        self.assertEqual(ocr.resolve_max_file_pages({"ocr_max_file_pages": 60}), 60)
+        self.assertEqual(ocr.resolve_max_file_pages({"ocr_max_file_pages": 500}), 90)
+        for bad in (0, -5, "60", None, True, 1.5):
+            self.assertEqual(ocr.resolve_max_file_pages({"ocr_max_file_pages": bad}), 90, bad)
 
     def test_flag_default_is_off(self):
         self.assertFalse(ocr.ocr_enabled({}))
