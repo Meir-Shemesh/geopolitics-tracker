@@ -513,6 +513,23 @@ def ocr_screening_plan(good_files: list[dict], suspects: list[dict], needs_ocr: 
     return to_screen, excluded, holds
 
 
+def carryover_text_files(conn, skip_ids: set[int]) -> list[dict]:
+    """Files from an earlier day that still have unscreened pages WITH real text and no screening hold - e.g. an extract that ended in
+    its per-file timeout and finished the next day (the report says it "joins tomorrow's report"). The health check is scoped to
+    today's report_date, so in OCR mode (screen by file, never blanket) such a file would otherwise never be screened. Image-only files
+    held on earlier days carry a hold reason or have no text and are deliberately NOT returned (a blanket pass over them is what moved
+    34 report_dates on 2026-12-04). Never raises."""
+    try:
+        rows = conn.execute(
+            "SELECT df.id, df.file_name FROM downloaded_files df WHERE df.screening_hold_reason IS NULL AND EXISTS ("
+            " SELECT 1 FROM extracted_pages ep WHERE ep.file_id = df.id AND LENGTH(TRIM(COALESCE(ep.raw_text, ''))) >= 100"
+            " AND NOT EXISTS (SELECT 1 FROM page_screening ps WHERE ps.file_id = ep.file_id AND ps.page_number = ep.page_number))"
+            " ORDER BY df.id").fetchall()
+    except Exception:  # noqa: BLE001 - bookkeeping only
+        return []
+    return [{"id": r[0], "file_name": r[1]} for r in rows if r[0] not in skip_ids]
+
+
 def record_screening_holds(log, entries: list[dict]) -> None:
     """Persist why each file was kept out of screening, so a later report_date shift can explain itself."""
     from src.common.db import get_connection, record_screening_hold
@@ -709,6 +726,21 @@ def main() -> int:
                 names = ", ".join(s["file_name"] for s in suspects)
                 log(f"pdf_health_check flagged {len(suspects)} SUSPECT file(s), excluded from screening: {names}")
                 screen_ok = True
+                if ocr_on:
+                    try:
+                        from src.common.db import get_connection
+                        _conn = get_connection()
+                        try:
+                            carry = carryover_text_files(_conn, {f["id"] for f in good_files} | {f["id"] for f in suspects})
+                        finally:
+                            _conn.close()
+                    except Exception as e:  # noqa: BLE001
+                        carry = []
+                        log(f"Could not look for carry-over files ({e!r}).")
+                    if carry:
+                        log("Carry-over file(s) from an earlier day with unscreened text pages, screened by file: "
+                            + ", ".join(c["file_name"] for c in carry))
+                    good_files = good_files + carry
                 for entry in good_files:
                     r = run_step(log, "screen", ["src.analysis.screen", "--file", entry["file_name"]])
                     screen_ok = screen_ok and r.ok
