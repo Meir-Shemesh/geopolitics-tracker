@@ -54,6 +54,13 @@ class LookalikeAliasTest(unittest.TestCase):
         self.assertNotIn("CG", named_countries("die Demokratische Republik Kongo"))
         self.assertIn("CG", named_countries("Congo-Brazzaville"))
 
+    def test_regions_of_new_countries_match_comparable_existing_ones(self):
+        from src.common.geo_taxonomy import COUNTRY_TO_REGION as R
+        self.assertEqual(R["NP"], R["IN"])      # South Asia is far_east here
+        self.assertEqual(R["HT"], R["CU"])      # the Caribbean is south_america here
+        self.assertEqual(R["GL"], R["CA"])      # geography, as the map region chips do; Denmark stays europe
+        self.assertEqual(R["DK"], "europe")
+
 
 if __name__ == "__main__":
     unittest.main()

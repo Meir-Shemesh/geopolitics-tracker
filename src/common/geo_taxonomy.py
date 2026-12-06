@@ -111,7 +111,7 @@ COUNTRY_LIST = {
     "CD": {"name_en": "DR Congo", "name_he": "קונגו הדמוקרטית", "name_de": "Demokratische Republik Kongo"},
     "SO": {"name_en": "Somalia", "name_he": "סומליה", "name_de": "Somalia"},
     "MU": {"name_en": "Mauritius", "name_he": "מאוריציוס", "name_de": "Mauritius"},
-    # Added 2026-12 (country-tag bug): countries named in the archive and missing here were tagged with a
+    # Added 2026-11-30 (country-tag bug): countries named in the archive and missing here were tagged with a
     # lookalike code from the closed enum (Uganda -> UA, Lithuania -> LY, Paraguay -> PA, Zambia -> ZA).
     "MM": {"name_en": "Myanmar", "name_he": "מיאנמר", "name_de": "Myanmar"},
     "ID": {"name_en": "Indonesia", "name_he": "אינדונזיה", "name_de": "Indonesien"},
@@ -186,7 +186,7 @@ COUNTRY_TO_REGION = {
     "NP": "far_east",
     "BH": "middle_east",
     "OM": "middle_east",
-    "GL": "europe",
+    "GL": "north_america",  # geography, like the map region chips (CA, US); politically Danish (DK stays europe)
     "AL": "europe",
     "BA": "europe",
     "ME": "europe",
