@@ -702,7 +702,10 @@ def main() -> int:
             suspects = suspects + [{"id": n["id"], "file_name": n["file_name"], "reason": "needs OCR, OCR stage off"} for n in needs_ocr]
 
         if day_ok:
-            if suspects:
+            # In OCR mode the health check never reports SUSPECT, so `suspects` is empty even while older image-only files
+            # (held on earlier days) still wait unscreened. A blanket pass would then "first-screen" them as empty pages and
+            # move their report_date onto today (seen 2026-12-04: 34 files). Screen by file whenever OCR mode is on.
+            if suspects or ocr_on:
                 names = ", ".join(s["file_name"] for s in suspects)
                 log(f"pdf_health_check flagged {len(suspects)} SUSPECT file(s), excluded from screening: {names}")
                 screen_ok = True
