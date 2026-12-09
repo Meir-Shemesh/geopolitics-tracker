@@ -153,6 +153,31 @@ def missing_days_problem(conn, period: tuple[date, date]) -> str | None:
     return f"{len(missing)} of {total} day(s) have no published daily report: {', '.join(missing)}"
 
 
+MAX_ALLOWED_MISSING_DAYS = 2
+
+
+def allowed_missing_days() -> int:
+    """How many days without a published daily report the overnight run may tolerate, from
+    automation_state/config.json `biweekly_allow_missing_days`. Default 0 (the strict rule); capped at
+    MAX_ALLOWED_MISSING_DAYS so a typo can never switch the safeguard off. Anything unreadable means 0."""
+    try:
+        value = int(autorun.load_json(autorun.CONFIG_FILE, {}).get("biweekly_allow_missing_days", 0))
+    except Exception:
+        return 0
+    return max(0, min(value, MAX_ALLOWED_MISSING_DAYS))
+
+
+def tolerated_missing_days(conn, period: tuple[date, date], allow: int) -> list[str]:
+    """The missing days when there are 1..allow of them (so the run may proceed with
+    --allow-missing-days), otherwise []. Only consulted after missing_days_problem found a problem."""
+    start, end = period
+    missing = missing_published_days(
+        start, end, get_report_dates_in_range(conn, start.isoformat(), end.isoformat()),
+        autorun.PROJECT_ROOT / "docs",
+    )
+    return missing if 0 < len(missing) <= allow else []
+
+
 def notify_started(period: tuple[date, date], log_path: Path, log) -> bool:
     """Short "the run has begun" email, sent once every pre-check has passed and just before the first
     step. Purely informational: it never changes state, never counts toward the circuit breaker, and a
@@ -294,6 +319,9 @@ def main() -> int:
         try:
             period = select_due(today, lambda end: biweekly_period_exists(conn, end))
             problem = missing_days_problem(conn, period) if period else None
+            tolerated: list[str] = []
+            if problem:
+                tolerated = tolerated_missing_days(conn, period, allowed_missing_days())
         finally:
             conn.close()
 
@@ -324,6 +352,11 @@ def main() -> int:
             "  python -m src.publishing.publish",
             "  (then commit + push docs/ and reports/)",
         ]
+
+        if problem and tolerated:
+            log(f"Proceeding with --allow-missing-days (config biweekly_allow_missing_days "
+                f"covers {len(tolerated)} day(s)): {', '.join(tolerated)}")
+            problem = None
 
         if problem:
             log(f"NOT RUNNING: {problem}")
@@ -356,7 +389,8 @@ def main() -> int:
         wrote_period = False
         git_note = "not attempted (an earlier step failed)"
         for name, step_args in (
-            ("synthesize_biweekly", ["src.reporting.synthesize_biweekly", "--start", start, "--end", end]),
+            ("synthesize_biweekly", ["src.reporting.synthesize_biweekly", "--start", start, "--end", end]
+             + (["--allow-missing-days"] if tolerated else [])),
             ("publish", ["src.publishing.publish"]),
         ):
             r = autorun.run_step(log, name, step_args)
