@@ -155,6 +155,11 @@ def guess_newspaper(file_name: str) -> str | None:
         # "Der Spiegel"). Not an MVP source.
         return None
     if "spiegel" in normalized:
+        if "tagesspiegel" in normalized:
+            # Der Tagesspiegel is a separate Berlin daily (own publisher and editorial staff), not Der Spiegel; the
+            # plain substring match filed file 942 ("Der Tagesspiegel - 10. Dezember 2026.pdf") as Der Spiegel and its
+            # 10 articles reached the 2026-12-10 report under that name. Not an MVP source. Decided 2026-12-10.
+            return None
         if "wissen" in normalized or "spezial" in normalized or "bestseller" in normalized:
             # Separate Spiegel-group titles ("Der Spiegel Wissen", "Der Spiegel - Spezial"), not the weekly Der Spiegel.
             # Decided 2026-11-19 (files 617 and 224).
