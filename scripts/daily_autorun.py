@@ -131,7 +131,10 @@ TIMEOUTS = {
     # separate "render_biweekly" step exists - publish.py builds every
     # biweekly_periods row's pages on every run, same as for daily reports.
     "synthesize_biweekly": 40 * 60,
-    "publish": 10 * 60,
+    # Raised 10 -> 40 min on 2026-12-15: the 15:00 run on 15.12 hit the old ceiling while the machine was loaded (the Hebrew PDF
+    # render took 107 s instead of ~11 s); publish takes ~3 min on a quiet machine, ~10 min on 14.12. Shared with
+    # scripts/biweekly_autorun.py (same run_step / TIMEOUTS lookup by step name).
+    "publish": 40 * 60,
     "git": 5 * 60,
 }
 
