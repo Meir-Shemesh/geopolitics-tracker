@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") {
+        document.documentElement.setAttribute("data-theme", stored);
+      }
+    } catch (e) {}
+  })();
+  function __themeIsDark() {
+    var stored = document.documentElement.getAttribute("data-theme");
+    if (stored === "dark") return true;
+    if (stored === "light") return false;
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  function __syncThemeToggles() {
+    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(__themeIsDark()));
+    });
+  }
+  function __toggleTheme() {
+    try {
+      var next = __themeIsDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    } catch (e) {}
+    __syncThemeToggles();
+  }
+  document.addEventListener("DOMContentLoaded", __syncThemeToggles);
+</script>
+<script>
+  (function () {
+    try {
+      if (navigator.sendBeacon) {
+        var payload = JSON.stringify({ referrer: document.referrer });
+        navigator.sendBeacon("https://geopolitics-analytics.meirshemesh.workers.dev/collect", new Blob([payload], { type: "text/plain" }));
+      }
+    } catch (e) {}
+  })();
+</script>
+<title>דוח מגמות דו-שבועי - 3.12–16.12.2026 - מעקב גאופוליטיקה יומי</title>
+<link rel="icon" href="../assets/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+<style>
+  @font-face {
+    font-family: "Assistant";
+    src: url("../assets/fonts/Assistant-Variable.ttf") format("truetype-variations");
+    font-weight: 200 800;
+  }
+
+  :root {
+    --bg: #e8dfc9;
+    --bg-elevated: #fffbf2;
+    --text: #1c1712;
+    --text-muted: #5f5240;
+    --border: #cdb98d;
+    --masthead-accent: #8f2c22;
+    --accent2: #a8702f;
+    --pill-bg: #fffbf2;
+    --pill-text: #1c1712;
+    --pill-border: #cdb98d;
+    --chip-selected-text: #ffffff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b1815;
+      --bg-elevated: #242019;
+      --text: #f1ebe0;
+      --text-muted: #b6ac98;
+      --border: #3c3527;
+      --masthead-accent: #df6f5f;
+      --accent2: #dba75c;
+      --pill-bg: #242019;
+      --pill-text: #f1ebe0;
+      --pill-border: #3c3527;
+      --chip-selected-text: #2a1210;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1b1815;
+    --bg-elevated: #242019;
+    --text: #f1ebe0;
+    --text-muted: #b6ac98;
+    --border: #3c3527;
+    --masthead-accent: #df6f5f;
+    --accent2: #dba75c;
+    --pill-bg: #242019;
+    --pill-text: #f1ebe0;
+    --pill-border: #3c3527;
+    --chip-selected-text: #2a1210;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Assistant", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  
+  .top-nav {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 0.65rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .top-nav-logo-link { display: flex; align-items: center; }
+  .top-nav-logo { height: 56px; width: auto; display: block; }
+  .top-nav-links { display: flex; align-items: center; gap: 1.1rem; }
+  .top-nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .top-nav-link:hover {
+    color: var(--masthead-accent);
+    text-decoration: underline;
+  }
+
+  .masthead {
+    background: var(--bg-elevated);
+    border-bottom: 3px solid var(--masthead-accent);
+    padding: 2.25rem 1.5rem 1.75rem;
+  }
+  .masthead-inner { max-width: 44rem; margin: 0 auto; }
+  .biweekly-badge {
+    display: inline-block;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--masthead-accent);
+    border-radius: 999px;
+    padding: .3rem .9rem;
+    margin-bottom: .75rem;
+  }
+  /* direction:ltr - the date-range string ("30.9.2026-17.9") is almost
+     entirely Latin/numeric with no Hebrew characters of its own; left
+     undeclared inside an RTL masthead it bidi-reorders and overflows past
+     the viewport edge on narrow screens (same fix already used for
+     citation boxes elsewhere in this project, see render.py). */
+  .report-title { margin: 0; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.01em; direction: ltr; text-align: right; }
+  .biweekly-overview {
+    max-width: 44rem;
+    margin: 1.5rem auto 0;
+    padding: 0 1.5rem;
+    font-size: 1.02rem;
+    color: var(--text-muted);
+  }
+
+  main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+  .biweekly-topic {
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .biweekly-topic:first-child { padding-top: 0; }
+  .biweekly-topic-title { margin: 0 0 .4rem; font-size: 1.3rem; font-weight: 700; }
+  /* overflow-wrap: a long comma-separated Latin-script source list mixed
+     with a short Hebrew/German prefix can overflow the viewport on narrow
+     screens instead of wrapping - same class of bidi-mixing issue the
+     citation boxes handle elsewhere in this project, fixed here with a
+     blunter, reliably-safe wrap rule rather than isolating direction. */
+  .biweekly-topic-byline { margin: 0 0 .8rem; font-size: .82rem; color: var(--text-muted); overflow-wrap: break-word; }
+  .biweekly-topic-text { margin: 0; font-size: 1rem; }
+  .biweekly-daily-links {
+    margin-top: .9rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .45rem;
+    direction: ltr;
+  }
+  .biweekly-daily-links-label {
+    font-size: .78rem;
+    color: var(--text-muted);
+    margin-inline-end: .3rem;
+  }
+  .daily-link {
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--masthead-accent);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .2rem .65rem;
+  }
+  .daily-link:hover { border-color: var(--masthead-accent); text-decoration: underline; }
+
+  @media print {
+  :root {
+    --bg: #e8dfc9 !important;
+    --bg-elevated: #fffbf2 !important;
+    --text: #1c1712 !important;
+    --text-muted: #5f5240 !important;
+    --border: #cdb98d !important;
+    --masthead-accent: #8f2c22 !important;
+    --accent2: #a8702f !important;
+    --pill-bg: #fffbf2 !important;
+    --pill-text: #1c1712 !important;
+    --pill-border: #cdb98d !important;
+    --chip-selected-text: #ffffff !important;
+    --tok-security_conflict-color: #8a3324 !important;
+    --tok-security_conflict-bg: #f7e6e2 !important;
+    --tok-diplomacy_international-color: #2a5b8a !important;
+    --tok-diplomacy_international-bg: #e3edf5 !important;
+    --tok-trade_economics-color: #8a6114 !important;
+    --tok-trade_economics-bg: #faf1dd !important;
+    --tok-domestic_politics-color: #5c3d82 !important;
+    --tok-domestic_politics-bg: #f0e9f6 !important;
+    --tok-migration_society-color: #1f6f76 !important;
+    --tok-migration_society-bg: #e6f3f2 !important;
+    --tok-society_culture-color: #a5457a !important;
+    --tok-society_culture-bg: #f8e8f0 !important;
+    --tok-technology_media-color: #3d6b3d !important;
+    --tok-technology_media-bg: #e9f2e6 !important;
+    --tok-energy_environment-color: #7a6a1a !important;
+    --tok-energy_environment-bg: #f5f0dd !important;
+    --tok-additional_coverage-color: #6b6560 !important;
+    --tok-additional_coverage-bg: #efece6 !important;
+  }
+  }
+  
+  .site-footer {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    font-size: .8rem;
+  }
+  .footer-link { color: var(--text-muted); text-decoration: none; }
+  .footer-link:hover { color: var(--masthead-accent); text-decoration: underline; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--masthead-accent);
+    outline-offset: 2px;
+  }
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border, var(--border));
+    background: var(--pill-bg, var(--bg-elevated));
+    color: var(--pill-text, var(--text));
+    cursor: pointer;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  /* border-color only, not the icon's `color` - measured contrast: --accent2
+     against the light pill background is 4.05:1, clearing the 3:1 minimum
+     for a non-text UI element (this border) but short of the 4.5:1 normal-
+     text minimum, so it's not used for the icon glyph itself (which stays
+     --masthead-accent, already verified safe everywhere, on hover too). */
+  .theme-toggle:hover { color: var(--masthead-accent); border-color: var(--accent2); }
+  .theme-toggle-icon { display: none; }
+  .theme-toggle .icon-moon { display: inline; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: inline; }
+  }
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+  :root[data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
+  /* "Contact" dropdown (added 2026-10-08) - built on native <details>/
+     <summary> (see contact_menu_html()), styled here so every page type
+     that injects shared_chrome_css() gets it without a separate per-page
+     CSS edit (the exact kind of page this project has historically missed -
+     see CLAUDE.md on Contact/Advanced filter once forgotten on the
+     homepage/archive, which build their own nav/CSS separately). */
+  .contact-menu { position: relative; }
+  .contact-menu summary { list-style: none; cursor: pointer; }
+  .contact-menu summary::-webkit-details-marker { display: none; }
+  .contact-menu-popup {
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    margin-top: .4rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 9rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    padding: .4rem;
+    z-index: 50;
+  }
+  .contact-menu-popup a {
+    padding: .4rem .6rem;
+    border-radius: .35rem;
+    font-size: .82rem;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .contact-menu-popup a:hover { background: var(--bg); color: var(--masthead-accent); }
+  @media print {
+    .site-footer { display: none; }
+    .theme-toggle { display: none; }
+    .contact-menu { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a class="top-nav-logo-link" href="../index.html" aria-label="מעקב גאופוליטיקה יומי - דף הבית"><img class="top-nav-logo" src="../assets/images/MS_Logo.png" alt=""></a>
+    <div class="top-nav-links">
+      
+      <a class="top-nav-link" href="trendsreports.html">← לכל הדוחות</a>
+      <a class="top-nav-link" href="filter.html">סינון מתקדם</a>
+      <a class="top-nav-link" href="trends.html">מגמות</a>
+      <a class="top-nav-link top-nav-lang-link" href="../en/biweekly_2026-12-03_2026-12-16_en.html">English</a>
+      <a class="top-nav-link top-nav-lang-link" href="../de/biweekly_2026-12-03_2026-12-16_de.html">Deutsch</a>
+      <details class="contact-menu">
+      <summary class="top-nav-link">צור קשר</summary>
+      <div class="contact-menu-popup" role="menu">
+        <a role="menuitem" href="mailto:meir@meirshemesh.com">אימייל</a>
+        <a role="menuitem" href="https://meirshemesh.com" target="_blank" rel="noopener">אתר אישי</a>
+        <a role="menuitem" href="https://www.linkedin.com/in/meir-shemesh-a18633aa/" target="_blank" rel="noopener">לינקדאין</a>
+      </div>
+    </details>
+    <script>
+      document.addEventListener("click", function (e) {
+        document.querySelectorAll("details.contact-menu[open]").forEach(function (d) {
+          if (!d.contains(e.target)) d.removeAttribute("open");
+        });
+      });
+    </script>
+      <button type="button" class="theme-toggle" onclick="__toggleTheme()" aria-label="מצב כהה" aria-pressed="false"><span class="theme-toggle-icon icon-sun" aria-hidden="true">☀</span><span class="theme-toggle-icon icon-moon" aria-hidden="true">☾</span></button>
+    </div>
+  </nav>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <span class="biweekly-badge">דוח מגמות דו-שבועי</span>
+      <h1 class="report-title">3.12–16.12.2026</h1>
+    </div>
+  </header>
+  <p class="biweekly-overview">השבועיים האחרונים לא התאפיינו בסיפור דומיננטי יחיד אלא במספר משברים מקבילים: בישראל מתחולל משבר קואליציוני סביב עימות נתניהו-אייזנקוט, בארצות הברית עמדו למבחן נציב פד, הנשיא נבחן בעימות עם הקונגרס סביב מימון מלחמת איראן וסיוע לאוקראינה, וענקית השבבים אנבידיה נחקרה בסנאט בנוגע להברחות שבבים לסין. נושא חוצה גבולות בולט הוא עליית הימין הרדיקלי באירופה, הן בספרד והן בגרמניה (זקסן-אנהלט), לצד דיפלומטיה סוערת סביב המלחמה ברוסיה-אוקראינה. מעבר לכך, נושאי בינה מלאכותית (ביטחון קוונטי, חשש מבועה, קריאות לרגולציה) מצטברים לכדי דאגה גוברת לגבי השפעת הטכנולוגיה על ביטחון לאומי ויציבות כלכלית.</p>
+  <main>
+    
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">ישראל: מהתמודדות קואליציונית נתניהו-איזנקוט ועד ממשלת איזנקוט</h2>
+      <p class="biweekly-topic-byline">13 מתוך 14 יום · 13 מקורות: Daily Telegraph, Der Spiegel, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Observer, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">הסיקור עבר מתיאור מרוץ קואליציוני פתוח בין נתניהו לאיזנקוט, לכינון ממשלת איזנקוט ולדיון בשאלה אם השינוי אמיתי. בתחילת דצמבר (3 בדצמבר, 4 בדצמבר) המקורות עדיין מתלבטים אם איזנקוט יעז לשתף פעולה עם מפלגות ערביות, כאשר The Economist דוחק בו לנהוג בנחישות. סביב 10 ו-11 בדצמבר הכתבות מדווחות על ניצחונו בהצבעת אמון ועל נפילת נתניהו, אך כבר The Washington Post מזהיר מהסתה אלימה המזכירה את תקופת רצח רבין. עד 13 ו-16 בדצמבר מתגלה פער: Die Welt מתאר את איזנקוט כמי ש&quot;מחבר את ישראל לעולם&quot;, בעוד The Observer ו-The Guardian מדגישים המשכיות, כולל הרחבת ההתנחלויות ומינוי ליברמן, ו-USA Today מתעד את נתניהו המנסה &quot;לשחק באש&quot; ולחזור לשלטון.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-03_he.html#section-8501">3.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8302">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8480">5.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8562">7.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8631">7.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8641">8.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8767">9.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8817">10.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8911">11.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9348">12.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9211">13.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9266">14.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9373">15.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9409">15.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9448">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9491">16.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9497">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">פרשת ג&#x27;נסן הואנג, Nvidia והברחת שבבים לסין</h2>
+      <p class="biweekly-topic-byline">13 מתוך 14 יום · 12 מקורות: Daily Telegraph, Der Spiegel, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">הסיקור עבר ממוקד אישי/דרמטי להעמקה מוסדית ופוליטית. בתחילת דצמבר (3-5) שלטה הדרמה: הפרשה האישית של הואנג, &quot;איני זוכר&quot; חוזר ונשנה, ותגובת השוק. עד מחצית דצמבר הדגש עבר לחשיפות מבניות: כתבות Der Spiegel (11 בדצמבר) חשפו שוק שחור של שבבים בסין, Frankfurter Allgemeine Zeitung (12 בדצמבר) טענה שהפרשה מסתעפת לממשל טראמפ עצמו, ועד 16 בדצמבר The Daily Telegraph חשף ניגוד עניינים אפשרי של שר המסחר לאטניק דרך חברת המשפחה שלו, קנטור פיצג&#x27;רלד. כלומר מה שנפתח כסקנדל אישי וספקטקולרי הפך בהדרגה לחקירה מערכתית רחבה יותר על אכיפה, ממשל תאגידי וטוהר המידות בממשל. בולט ההבדל: Der Spiegel ו-Frankfurter Allgemeine Zeitung הדגישו היבטים מוסדיים וגיאופוליטיים חמורים, בעוד The Washington Post ו-Los Angeles Times המשיכו להתמקד גם בתיאטרון הפוליטי בוושינגטון.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-03_he.html#section-8508">3.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8296">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8461">5.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8559">7.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8643">8.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8731">9.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8828">10.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8908">11.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8948">11.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8969">11.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8985">11.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-9041">11.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9085">12.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9214">13.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9258">14.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9382">15.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9442">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9522">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">מלחמת רוסיה-אוקראינה: בין דיפלומטיית הפסקת אש לספקנות גוברת</h2>
+      <p class="biweekly-topic-byline">10 מתוך 14 יום · 12 מקורות: Daily Telegraph, Der Spiegel, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">בתחילת התקופה (3-4 בדצמבר) הדגש היה על אזהרות נאט&quot;ו מפני הסלמה רוסית, מחלוקות על יירוט טילים והלחימה ההיברידית, לצד תיעוד נזקי התקיפות על קייב וחרקיב. בהדרגה המוקד עבר לדיפלומטיה: ב-7 בדצמבר The Washington Post ו-Die Welt כבר הטילו ספק עמוק בכוונות פוטין ובכשירות השליחים קושנר וויטקוף, וב-13-16 בדצמבר הדיווחים (Los Angeles Times, The Guardian) מתארים הפסקות אש לכאורה סביב ראש השנה שמלוות בהתקפות נמשכות, פיגוע חיסול בקייב והצהרת ה-G20 שהתעלמה מהמלחמה. כך נבנתה תמונה שבה &quot;הישגים&quot; דיפלומטיים מוצגים כחסרי תוכן אמיתי. ראוי לציין שהעיתונות דוברת הגרמנית (Die Welt, Der Spiegel) התמקדה בחשדנות כלפי וושינגטון ובדאגה לעתיד הקואליציה האירופית, בעוד מקורות אמריקאיים כ-The Washington Post ביקרו בעיקר את יכולת השליחים האמריקאים עצמם.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-03_he.html#section-8511">3.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8298">4.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8301">4.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8303">4.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8325">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8482">5.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8498">5.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8546">7.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8557">7.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8564">7.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8585">7.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8906">11.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8962">11.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-9007">11.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-9008">11.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9075">12.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9078">12.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9213">13.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9270">14.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9360">15.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9399">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9481">16.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9482">16.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9483">16.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9485">16.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9486">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">עליית הימין הקיצוני בספרד ובאירופה</h2>
+      <p class="biweekly-topic-byline">11 מתוך 14 יום · 12 מקורות: Daily Telegraph, Der Spiegel, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Observer, Süddeutsche Zeitung, USA Today</p>
+      <p class="biweekly-topic-text">הכיסוי עבר מניתוח אידאולוגי רחב למיקוד בחיכוכים טקטיים קונקרטיים בתוך הימין עצמו. ב3 בדצמבר The Guardian דן בשאלות מסגור גדולות: האם ניצחון Vox הוא &quot;לילה אפל לדמוקרטיה&quot; או דווקא עדות להתעוררותה. עד 8 בדצמבר, הכתבות על מפגש לה פן ומלוני ב-Rome כבר חלוקות בשאלה טכנית: האם מדובר בברית ממשית, כפי שטען Frankfurter Allgemeine Zeitung, או ביחסים שבריריים בלבד לפי Die Welt. ב10 וב12 בדצמבר הדיווחים מצטמצמים לסכסוכים פנימיים ספציפיים, כמו מרד טאג&#x27;אני נגד לה פן באיטליה ושיתוף הפעולה המפוקפק של קצ&#x27;ינסקי בפולין. בעוד The Guardian נוקט נימה מוסרית מזהירה, המקורות הגרמניים מתמקדים בניתוח טקטי קר של כוחות פנימיים.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-03_he.html#section-8513">3.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8312">4.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8327">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8484">5.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8567">7.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8642">8.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8734">9.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8775">9.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8830">10.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9093">12.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9159">12.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9231">13.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9277">14.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9278">14.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9416">15.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">הפד, העלאת הריבית ועצמאות הבנק המרכזי מול טראמפ</h2>
+      <p class="biweekly-topic-byline">8 מתוך 14 יום · 11 מקורות: Daily Telegraph, Die Welt, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Observer, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">הסיפור עבר מציפייה כלכלית טכנית למאבק פוליטי ממושך על עצם עצמאות הבנק המרכזי. ב-8 בדצמבר הכתבה היחידה שעסקה בנושא, ב-Frankfurter Allgemeine Zeitung, התמקדה בציפיות אנליסטים להעלאת ריבית. לאחר ההעלאה בפועל, ב-10 בדצמבר, רוב כלי התקשורת (The Daily Telegraph, The Globe and Mail, The Guardian, Neue Zürcher Zeitung, The Washington Post, USA Today) דיווחו על עימות ישיר בין טראמפ ליו&quot;ר הפד קווין וורש. עד 14 ו-15 בדצמבר הדגש עבר לניסיון הממשל להדיח את הנגידה ליסה קוק: The Washington Post הזהיר מ&quot;מארב&quot; משפטי, ואילו Los Angeles Times חשף שהבית הלבן הודה כי אין חקירה פלילית פעילה נגדה, מה שהחליש את הבסיס להדחה. ככלל, מקורות אמריקאיים כמו The Washington Post נטו לנקיטת עמדה נורמטיבית בעד עצמאות הפד, בעוד דיווחים אירופיים התמקדו יותר בהשלכות הכלכליות הרחבות.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-08_he.html#section-8665">8.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8764">9.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8824">10.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8939">11.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9098">12.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9153">12.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9243">13.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9315">14.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9419">15.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">האזהרה על AI וקריפטוגרפיה: מאיום תיאורטי להתקפות בפועל</h2>
+      <p class="biweekly-topic-byline">8 מתוך 14 יום · 10 מקורות: Daily Telegraph, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Süddeutsche Zeitung, Washington Post</p>
+      <p class="biweekly-topic-text">הכיסוי עבר ממחלוקת מופשטת על עצם קיומו של הסיכון, להוכחה מוחשית שהתקפות המואצות בבינה מלאכותית כבר מתרחשות. בתחילת דצמבר, ב-3 וב-11 בדצמבר, הדיון התמקד בשאלה אם האזהרה של ה-NSA מוגזמת: The Washington Post וטור של Izabella Kaminska ב-The Daily Telegraph קראו לאיפוק, בעוד The Guardian וה-Economist דחפו למעבר דחוף להצפנה פוסט קוונטית. עד 15-16 בדצמבר הוויכוח התיישן: The Globe and Mail, The Washington Post ו-The Daily Telegraph תיעדו פריצות בפועל לעשרות סוכנויות ממשלתיות אמריקאיות, לשירותי אבטלה אמריקאים ולחברות קנדיות וגרמניות. ההבדל המרכזי נותר גיאוגרפי: הדיווחים האמריקאיים והקנדיים הדגישו איום על הביטחון הלאומי, ואילו Süddeutsche Zeitung תיאר מרוץ חימוש טכנולוגי דו-צדדי בענף הביטוח.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-03_he.html#section-8540">3.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8338">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8492">5.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8721">8.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8926">11.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8942">11.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9320">14.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9405">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9498">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">עליית ה-AfD לשלטון בזקסן-אנהלט</h2>
+      <p class="biweekly-topic-byline">8 מתוך 14 יום · 10 מקורות: Daily Telegraph, Der Spiegel, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Observer, Süddeutsche Zeitung</p>
+      <p class="biweekly-topic-text">הסיקור עבר מהלם היסטורי קולקטיבי לפילוג פוליטי גלוי. ב-4 בדצמבר Der Spiegel הציג את הניצחון כ&quot;שבר&quot; חסר תקדים מאז הנאצים, וב-11 בדצמבר, עם השבעת אולריך זיגמונד, כמעט כל המקורות (Süddeutsche Zeitung, The Guardian, Der Spiegel) אימצו טון חרדה היסטורית דומה, תוך השוואות ל-1933 ול-1932 באנהלט. אולם עד 13 ו-16 בדצמבר, Die Welt הפכה לבמה מרכזית לקולות חולקים: הרלד מרטנשטיין ומתיאס דפנר תקפו את ההשוואות לנאצים ואת רעיון האיסור על המפלגה, בעוד אולף פושארדט שיבח ממש את זיגמונד. במקביל Neue Zürcher Zeitung (אריק גויר) טען שה&quot;חומת האש&quot; עצמה מזינה את עליית המפלגה. כך נוצר פער גובר בין אזעקה מוסרית לבין טיעוני נורמליזציה פרגמטיים, בעוד חשיפות (Die Welt, 15 בדצמבר) על עבר ניאו-נאצי של פקידים הוסיפו ממד עובדתי קודר לוויכוח.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-04_he.html#section-8307">4.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8392">4.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8395">4.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8560">7.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8919">11.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8922">11.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8981">11.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9077">12.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9133">12.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9163">12.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9165">12.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9207">13.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9279">14.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9387">15.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9388">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9476">16.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9546">16.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9550">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">עזה: נפגעים אזרחיים, משבר הומניטרי וכוח ייצוב בינלאומי</h2>
+      <p class="biweekly-topic-byline">9 מתוך 14 יום · 9 מקורות: Die Welt, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Observer, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">הדיווחים נפתחים בתקווה זהירה סביב כוח ייצוב בינלאומי ומסתיימים בתמונה של קריסה הומניטרית מתמשכת ללא פתרון מדיני. ב-4 וב-5 בדצמבר מתארים The Guardian ו-The Washington Post את פריסת החיילים כצעד ראשוני בלבד, תוך הדגשה שנשיקת ישראל נמשכת ושפירוק חמאס לא נפתר. עד 11 ו-12 בדצמבר הכתיבה עוברת לתיעוד שיטפונות שהציפו מעל 103,600 אוהלים, ו-The Globe and Mail מוסיף זווית קודרת של פינוי גופות ביד חשופה בהיעדר ציוד. ב-13 בדצמבר, Los Angeles Times ו-USA Today מתעדים הרוגים אזרחים חדשים חרף ההפוגה הרשמית, בעוד הפסקת האש עצמה כמעט ואינה נזכרת כהישג. ההבדל המרכזי הוא בין The Guardian, המדגיש כישלון מדיני ואחריות בינלאומית, לבין Michal Herzog ב-The Observer, המעבירה את הדיון להדגשת קורבנות ישראליות.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-03_he.html#section-8517">3.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8299">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8490">5.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8558">7.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8599">7.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8678">8.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8999">11.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9123">12.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9208">13.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9412">15.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9413">15.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9414">15.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">איראן: סנקציות, סגר ימי ומתיחות מול ארה&quot;ב</h2>
+      <p class="biweekly-topic-byline">11 מתוך 14 יום · 8 מקורות: Daily Telegraph, Die Welt, Frankfurter Allgemeine Zeitung, Guardian, Los Angeles Times, Neue Zürcher Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">בתחילת התקופה (3-5 בדצמבר) הסיקור התמקד בעימות אסטרטגי: The Washington Post הציג את הסנקציות כהצלחה אמריקאית, מול The Guardian שתיאר איראן נחושה אך נואשת המאיימת לפרוץ את הסגר בהורמוז. עם הזמן המוקד עבר אל המחיר הפנימי: עד 9-10 בדצמבר The Washington Post עצמו מצטט את שר האוצר האמריקאי המתהדר ב&quot;חופשות&quot; כפויות באיראן כהוכחת הצלחה, ואילו Frankfurter Allgemeine Zeitung ו-Neue Zürcher Zeitung מתעדים עוני, אינפלציה ותחלואה כלכלית בלי שינוי מדיני. עד 14-15 בדצמבר מתווספת תמונה פסימית יותר: מומחה ישראלי ב-Die Welt קובע שתקיפה צבאית לא תפתור דבר, ו-The Washington Post מותח ביקורת חריפה על ניהול המלחמה האמריקאי. ההבדל המרכזי: המקורות האמריקאיים נוטים להדגיש הישג מדיניות, בעוד המקורות האירופיים מדגישים את הסבל האנושי והספק ביעילות הלחץ.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-03_he.html#section-8516">3.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8401">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8452">5.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8548">7.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8553">7.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8561">7.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8596">7.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8733">9.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8815">10.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8857">10.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-9043">11.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-9048">11.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9209">13.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9287">14.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9389">15.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9407">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9528">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">מירוץ החימוש החללי בין סין, ארה&quot;ב ורוסיה</h2>
+      <p class="biweekly-topic-byline">9 מתוך 14 יום · 8 מקורות: Der Spiegel, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Guardian, Observer, Süddeutsche Zeitung, Washington Post</p>
+      <p class="biweekly-topic-text">הסיקור עבר מדיווח עובדתי מצומצם על ניסוי נשק סיני בודד להכללה רחבה של &quot;מירוץ חימוש&quot; גלובלי החובק את ארה&quot;ב, רוסיה, סין ואירופה, תוך מעבר מתיאור עיתונאי לקריאה מפורשת למדיניות. ב-3 וב-4 בדצמבר The Guardian, The Washington Post ו-Die Welt דיווחו בעיקר על הצהרת הפנטגון לגבי ניסוי סיני, תוך ציון ההכחשה הסינית. עד ה-11 וה-13 בדצמבר The Economist ו-The Observer הרחיבו את המסגור לכלל איום מערכתי (לוויינים גרעיניים, לייזרים, פגיעה בתשתיות), וקראו לאמנה בינלאומית מחייבת. ב-14 בדצמבר סיימון טיסדייל ב-The Guardian כינה זאת &quot;ניבול מוסרי סביבתי&quot; המחייב אסדרה דחופה. במקביל, לקראת סוף התקופה (15, 16 בדצמבר) הדגש עבר לשאיפת אירופה לעצמאות חללית מארה&quot;ב.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-03_he.html#section-8518">3.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8393">4.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8556">7.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8654">8.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8902">11.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-9016">11.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9229">13.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9308">14.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9438">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9533">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">המרוץ לנשיאות צרפת 2027: מהברית השמאלית לעלייתו של ליסנאר</h2>
+      <p class="biweekly-topic-byline">7 מתוך 14 יום · 8 מקורות: Daily Telegraph, Der Spiegel, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Guardian, Süddeutsche Zeitung, Washington Post</p>
+      <p class="biweekly-topic-text">המוקד עבר באופן מהותי מהברית הפנימית במחנה השמאל אל עלייתו המפתיעה של דייוויד ליסנאר, ראש עיריית קאן, כמועמד מרכז ימין האתגר את מארין לה פן. ב10 בדצמבר Süddeutsche Zeitung עסק במתחים בין ז&#x27;אן לוק מלנשון לירוקים סביב נאט&quot;ו ואוקראינה, אך כבר ב13 ו14 בדצמבר The Daily Telegraph, The Guardian ו-The Washington Post מתארים את ליסנאר כתופעה המשבשת את התרחיש הצפוי של עימות לה פן מול מלנשון. עד 16 בדצמבר Die Welt מציגה את עלייתו כסימן לרדיקליזציה אפילו בימין הבורגני. ההבדל המרכזי: עיתונים גרמנים התמקדו בתוכן האידאולוגי, בעוד הבריטים והאמריקאים הדגישו את הדינמיקה האסטרטגית של המירוץ.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-10_he.html#section-8896">10.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8924">11.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9119">12.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9228">13.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9267">14.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9365">15.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9368">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9480">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">מועמדות ה-UAE לראשות האו&quot;ם על רקע מלחמת סודן</h2>
+      <p class="biweekly-topic-byline">7 מתוך 14 יום · 7 מקורות: Daily Telegraph, Economist, Frankfurter Allgemeine Zeitung, Guardian, Observer, Süddeutsche Zeitung, Washington Post</p>
+      <p class="biweekly-topic-text">הסיפור התרחב מדיווח מצומצם על נסיגת ה-UAE מתיווך לשלום בסודן (The Economist, 4 בדצמבר) לסערה פוליטית רחבה סביב מועמדות השגרירה לאנה נוסייבה לראשות האו&quot;ם. עד 11 בדצמבר, The Daily Telegraph וטור של איין דנקן סמית חושפים לחץ על ראש הממשלה בורנהם מצד חברי פרלמנט, לצד כתיבה ענפה ב-The Guardian (נסרין מאליק, מארק טאונסנד, פטריק וינטור) המקשרת בין המועמדות לתמיכת האמירויות בכוחות התמיכה המהירה. The Guardian מציג גם דעה חולקת מצד מייקל סטופורד. בסה&quot;כ נרשמת החמרה הדרגתית מביקורת דיפלומטית מצומצמת לקמפיין ציבורי רחב נגד המועמדות.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-04_he.html#section-8352">4.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8353">4.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8598">7.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8656">8.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8909">11.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-9010">11.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9120">12.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9236">13.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9440">15.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">הקריאה לרגולציה גלובלית על בינה מלאכותית</h2>
+      <p class="biweekly-topic-byline">5 מתוך 14 יום · 7 מקורות: Daily Telegraph, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">הסיקור עבר ממוקד אתי ומוסרי לניתוח גיאופוליטי וכלכלי קר. ב4 וב9 בדצמבר, The Guardian, The Daily Telegraph ו-The Washington Post הציגו קריאות דחופות לרסן בינה מלאכותית מסוכנת, מאזהרת קיום ועד הצעות למעבדות ממשלתיות. עד 16 בדצמבר הדיון נשחק לוויכוח על אינטרסים: Daily Telegraph טען שרטוריקת הסיכון היא תירוץ מונופוליסטי, בעוד Washington Post ו-Los Angeles Times קישרו את נושא הרגולציה ישירות לסכסוך הטכנולוגי והמסחרי בין ארה&quot;ב לסין.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-04_he.html#section-8405">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8465">5.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8476">5.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8739">9.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8841">10.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9495">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">בועת ה-AI: מהצדקה גאופוליטית לסדקים פיננסיים</h2>
+      <p class="biweekly-topic-byline">8 מתוך 14 יום · 7 מקורות: Daily Telegraph, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Washington Post</p>
+      <p class="biweekly-topic-text">המסגור עבר מהגנה אידאולוגית לתיעוד נזק כלכלי מוחשי. ב-4 בדצמבר תיאר ה-Los Angeles Times את מנהיגי עמק הסיליקון כמי שמצדיקים את ההשקעות הענקיות ב-AI כהכרח לביטחון לאומי ולניצחון על סין, תוך הסטת ביקורת כלכלית לרטוריקה גאופוליטית. אך כבר ב-5 בדצמבר דיווח The Guardian על גל מכירות עולמי במניות הטכנולוגיה בעקבות פספוס יעדי הכנסות של OpenAI, וה-OECD הזהיר מתרחיש של התרסקות בורסאית. עד 12 ו-16 בדצמבר הסיפור הפך ממשי יותר: Frankfurter Allgemeine Zeitung תיאר קשיי מימון בחברות &quot;ענן נאו&quot;, ו-The Washington Post תקף את רעיון רזרבת הביטקוין האסטרטגית האמריקאית. ההבדל המרכזי: הדיווחים הראשונים התמקדו בשיח צדקני, ואילו המאוחרים עסקו בהפסדים כספיים בפועל.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-04_he.html#section-8421">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8475">5.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8497">5.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8714">8.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8856">10.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9096">12.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9153">12.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9306">14.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9393">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9520">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">מתיחות ארה&quot;ב-קובה: מאיומים סמליים לתכנון פלישה</h2>
+      <p class="biweekly-topic-byline">6 מתוך 14 יום · 7 מקורות: Daily Telegraph, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">הסיקור עבר מאירוע סמלי ומבודד לאיום צבאי ממשי ומתגבש. בתחילת דצמבר, ב5 וב9 בו, Los Angeles Times ו-The Globe and Mail תיארו בעיקר את הפלת העלונים מעל הוואנה כפרשה נקודתית, לצד רמזים של טראמפ לפעולה צבאית אפשרית. עד ל16 בדצמבר, Los Angeles Times דיווח כי ממשל טראמפ שוקל ברצינות תקיפה צבאית, עם תוכניות פלישה של הפנטגון ולחץ על ההנהגה הקובנית לגלות לטורקיה. Neue Zürcher Zeitung, לעומת זאת, בחן השלכות ארוכות טווח של הסנקציות על תדמית המשטר בעולם.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-05_he.html#section-8449">5.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8776">9.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8891">10.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-9043">11.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9209">13.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9547">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">מאבק בקונגרס על מימון מלחמת איראן וסיוע לאוקראינה</h2>
+      <p class="biweekly-topic-byline">7 מתוך 14 יום · 7 מקורות: Die Welt, Frankfurter Allgemeine Zeitung, Guardian, Los Angeles Times, Neue Zürcher Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">הכיסוי עבר ממשא ומתן תקציבי פתוח, הכולל איום דרמטי של טראמפ ב-9 בדצמבר לקצץ סיוע לאוקראינה ולסגת מנאט&quot;ו, לתחושת סגירה שנחשפת כמדומה בלבד. ב-12 בדצמבר דיווח הסנאט אישר הצעת חוק זמנית, וב-13 בדצמבר USA Today הציג זאת כפתרון מוצלח, בעוד The Washington Post הדגיש שהעימות האמיתי על מימון המלחמה רק נדחה. עד ל-14 בדצמבר הפער התחדד: USA Today הכריז שטראמפ ניצח ודמוקרטים אנטי-מלחמתיים הפסידו, בעוד The Washington Post תיאר משא ומתן מתמשך ובלתי פתור.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-08_he.html#section-8691">8.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8741">9.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8888">10.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8889">10.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-9045">11.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9137">12.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9140">12.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9241">13.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9309">14.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">מעבר לרכב חשמלי באירופה: בין יעד מבני לדחיפה אחורה</h2>
+      <p class="biweekly-topic-byline">5 מתוך 14 יום · 6 מקורות: Die Welt, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Neue Zürcher Zeitung, Süddeutsche Zeitung</p>
+      <p class="biweekly-topic-text">המסגור עבר מהישג מבני ליוקרתי לדאגה תעשייתית ולנסיגה רגולטורית. ב3 וב4 בדצמבר The Guardian חגג כך שרכבים חשמליים עקפו רכבי בנזין באיחוד לראשונה, כחלק מ&quot;שינוי עולמי&quot; בלתי הפיך. עד 15 ו16 בדצמבר הדגש התהפך: Frankfurter Allgemeine Zeitung פרסם ראיון עם נשיאת VDA הקוראת לבטל את איסור מנועי הבעירה, ו Die Welt דיווח שרוב בפרלמנט האירופי תומך בהחלשת היעד מ100% ל95% הפחתה. המקורות הגרמניים (Neue Zürcher Zeitung, Frankfurter Allgemeine Zeitung) הדגישו תחרותיות תעשייתית וסבסוד ממשלתי, בעוד The Guardian מיקד בהשלכות הגיאופוליטיות על נהגים.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-03_he.html#section-8521">3.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8414">4.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8597">7.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8616">7.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9410">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9501">16.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9553">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">עתיד המפלגה הרפובליקנית ומרוץ 2028</h2>
+      <p class="biweekly-topic-byline">7 מתוך 14 יום · 6 מקורות: Daily Telegraph, Guardian, Los Angeles Times, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">המיקוד עבר מאבחנה כללית על משבר הזהות הרפובליקני לניתוח קונקרטי של התפוררות מעמדו של ה&#x27;ג&#x27;יי.די. ואנס כיורש הטבעי של טראמפ. ב3 בדצמבר The Washington Post תיאר דפוס חוזר של נסיגה לפוליטיקת תלונות; עד 7 ו9 בדצמבר הדיווחים (Los Angeles Times, The Washington Post, USA Today) כבר קושרים זאת ישירות להפסדי האמצע ולמלחמת איראן, ומתעדים מאבק פנימי גלוי בין ואנס, קרוז, פול ומאסק. The Guardian, לעומת זאת, מסגר את ואנס כאופורטוניסט ולא כאידאולוג אמיתי.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-03_he.html#section-8538">3.12</a><a class="daily-link" href="report_2026-12-03_he.html#section-8539">3.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8606">7.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8716">8.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8746">9.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8772">9.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8883">10.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8894">10.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9445">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9513">16.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9515">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">תקיפות החות&#x27;ים בסעודיה והסלמת המלחמה בתימן</h2>
+      <p class="biweekly-topic-byline">6 מתוך 14 יום · 6 מקורות: Daily Telegraph, Economist, Guardian, Los Angeles Times, Observer, Washington Post</p>
+      <p class="biweekly-topic-text">הכיסוי עבר מדיווח בודד וממוקד בזירה הצבאית לניתוח רחב ורב-זוויתי של משבר אזורי. ב-4 בדצמבר רק ה-Los Angeles Times דיווח על שיתוף הפעולה הצבאי הסורי-סעודי החדש שנחשף בעקבות תקיפת חות&#x27;ים. עד 10 ו-13 בדצמבר ארבעה עיתונים שונים כבר כיסו את אותה תקיפה בבירות: The Washington Post הדגיש את העקירה ההמונית בתימן, ו-The Observer הראה כיצד התקיפות הופכות לאיום כלכלי על חזון 2030 הסעודי, מעבר לממד הצבאי הצר. ההבדל המרכזי: The Daily Telegraph התמקד בהישגים טקטיים בריטיים ואישור ניצחונות סעודיים, ואילו The Guardian וה-Observer הדגישו את ההקשר האזורי הרחב, האיראני והכלכלי.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-04_he.html#section-8425">4.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8624">7.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8652">8.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8813">10.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8937">11.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9233">13.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">הנהגת הדמוקרטים בסנאט (שומר)</h2>
+      <p class="biweekly-topic-byline">7 מתוך 14 יום · 5 מקורות: Economist, Globe and Mail, Guardian, Los Angeles Times, Washington Post</p>
+      <p class="biweekly-topic-text">הסיקור עבר מהתמקדות במאבק פנימי על עמדת המפלגה כלפי ישראל לתיאור פרידה ומעבר דורי. ב-4 בדצמבר תיאר The Economist את ניצחונו של צ&#x27;אק שומר על כריס ואן הולן כביטוי למחלוקת גוברת סביב ישראל, וב-5 בדצמבר הציג The Guardian זעם של בוחרים דמוקרטים על עמדתו הפרו ישראלית. לעומת זאת, ב-7 בדצמבר, עם הודעתו על פרישה ב-2028, המסגור השתנה לסיפור של מורשת ומאבק ירושה, כפי שהציגו The Globe and Mail ו-The Guardian. The Globe and Mail הרחיב יותר בנושא ההמשכיות מאשר The Guardian.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-03_he.html#section-8519">3.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8382">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8495">5.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8582">7.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8672">8.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8996">11.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9444">15.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">שובו של אדמונדו גונזלס לוונצואלה ותהליך המעבר</h2>
+      <p class="biweekly-topic-byline">6 מתוך 14 יום · 5 מקורות: Die Welt, Economist, Frankfurter Allgemeine Zeitung, Guardian, Washington Post</p>
+      <p class="biweekly-topic-text">הכיסוי עבר מסיפור בודד ונקודתי לתמונה רב-מוקדית ומורכבת יותר. ב-4 וב-5 בדצמבר רק The Guardian דיווח על שובו של גונזלס, בטון זהיר שהציג את המעבר כ&quot;טרום מעבר&quot; בלבד. עד ה-7 וה-8 בדצמבר, Frankfurter Allgemeine Zeitung ו-Die Welt תיעדו אלימות של תומכי מדורו נגד מצ&#x27;אדו וגונזלס, כסימן לכך שמשטר הצל עדיין מתפקד. עד ה-16 בדצמבר, ארבעה כלי תקשורת כיסו את חנינת האסירים הפוליטיים, כש-The Guardian וה-The Washington Post מדגישים את מעורבות וושינגטון מאחורי הקלעים, לעומת Frankfurter Allgemeine Zeitung שמשקף בעיקר את נרטיב הממשלה.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-04_he.html#section-8343">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8496">5.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8630">7.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8649">8.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8941">11.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9492">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">הדחת ספורטאים רוסים ופילוג אירופי בנושא</h2>
+      <p class="biweekly-topic-byline">5 מתוך 14 יום · 5 מקורות: Die Welt, Frankfurter Allgemeine Zeitung, Globe and Mail, Neue Zürcher Zeitung, Süddeutsche Zeitung</p>
+      <p class="biweekly-topic-text">הסיפור התרחב מתלונה קנדית בודדת נגד World Aquatics ב-4 בדצמבר לדיון מערכתי רחב בתוך האיחוד האירופי על החרמת ספורטאים רוסים. עד 15 ו-16 בדצמבר, Süddeutsche Zeitung ו-Frankfurter Allgemeine Zeitung מתארים מחלוקת פנים אירופית חריפה: מדינות באלטיות וסקנדינביות דוחפות לאיסור נוקשה, בעוד גרמניה, ובפרט ראש ממשלת בוואריה מרקוס זדר, מואשמת ברמיזה על שיקולים הקשורים למועמדות מינכן לאולימפיאדת 2036. הכתבים יוהנס אומילר וכריסטוף בקר תוקפים את זדר ואת נשיאת הוועד האולימפי קירסטי קוונטרי בחריפות אישית, בניגוד לטון המוסרי הבלתי מתחרה של Die Welt בתחילת התקופה.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-04_he.html#section-8399">4.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8759">9.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9335">14.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9357">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9488">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">הרצח הגזעני בעמדת רכבת תחתית בניו יורק והדי הזעזוע</h2>
+      <p class="biweekly-topic-byline">5 מתוך 14 יום · 5 מקורות: Daily Telegraph, Frankfurter Allgemeine Zeitung, Los Angeles Times, Neue Zürcher Zeitung, Süddeutsche Zeitung</p>
+      <p class="biweekly-topic-text">המסגור התרחב מאירוע ביטחוני מקומי לפולמוס זהות רחב יותר. ב-9 בדצמבר תיאר Los Angeles Times בעיקר את ההדים הדיפלומטיים מול סין, ו-Neue Zürcher Zeitung ב-10 בדצמבר הציג זאת כעימות דיפלומטי בין וושינגטון לבייג&#x27;ינג לצד הדאגה המקומית. עד 16 בדצמבר, טור ב-Neue Zürcher Zeitung הפך את הזווית פנימה, בטענה שפוליטיקת הזהות של השמאל מסתירה דאגות ביטחון אמיתיות. ככלל, מקורות אמריקאים התמקדו בגזע ובביטחון, ואילו מקורות גרמניים ושוויצריים הדגישו את הזווית הבינלאומית והאידיאולוגית.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-09_he.html#section-8777">9.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8848">10.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9160">12.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9280">14.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9518">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">אכיפת הגירה בארה&quot;ב ותנאי המעצר של ICE</h2>
+      <p class="biweekly-topic-byline">8 מתוך 14 יום · 4 מקורות: Guardian, Los Angeles Times, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">הסיפור נפתח ב4 בדצמבר בדיווחי The Guardian על שביתות רעב מקומיות במתקני מעצר בודדים ועל סכסוך ICE-LAPD בלוס אנג&#x27;לס, אך עד 13 בדצמבר, ב-Washington Post, השביתות תוארו כגל ארצי של כאלף משתתפים המגיע ל&quot;נקודת רתיחה&quot;. במקביל, הסיפור התרחב ממקרים פרטניים לכשל מערכתי: ב-9 וב10 בדצמבר חשף Washington Post שההליך הגיע לבית המשפט העליון, תוך תיעוד שגם שופטי הגירה עצמם הופעלו עליהם לחץ פוליטי שיטתי (ג&#x27;ון וודרו קוקס, 10 בדצמבר). כלומר, הכיסוי עבר מאירועים מבודדים לטענת דפוס מוסדי רחב של פגיעה בהליך ההוגן. The Guardian ו-Washington Post התמקדו בעדויות קורבנות ושיטות פיקוח כושלות, ואילו Los Angeles Times ו-USA Today הדגישו דיונים משפטיים ונתונים סטטיסטיים יבשים יותר.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-04_he.html#section-8341">4.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8342">4.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8422">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8448">5.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8626">7.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8688">8.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8744">9.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8865">10.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8866">10.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9245">13.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9316">14.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">בריטניה: ממשלת בורנהאם בין ביקורת פנימית למשבר אמון חיצוני</h2>
+      <p class="biweekly-topic-byline">6 מתוך 14 יום · 4 מקורות: Daily Telegraph, Die Welt, Frankfurter Allgemeine Zeitung, Guardian</p>
+      <p class="biweekly-topic-text">הכיסוי עבר מביקורת על מדיניות פנימית לפרשת אמון חריפה יותר. ב-9 בדצמבר הביקורת התמקדה במדיניות: Camilla Tominey ב-The Daily Telegraph תקפה את כישורי בורנהאם, בעוד The Guardian דיווח בנימה טכנית על דו&quot;ח קייסי בנושא הטיפול הסיעודי. עד 15 ל-16 בדצמבר התפוצצה פרשה חריפה בהרבה: הצהרתו על &quot;תבוסה אסטרטגית&quot; לרוסיה עוררה התקפה פוליטית מצד בוריס ג&#x27;ונסון, ובמקביל Tominey חשפה קשריו עם משקיעים ממפרץ פרס. The Daily Telegraph האדיר את משבר האמון ואילו The Guardian הציג זאת כתיאטרון פוליטי מנופח.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-09_he.html#section-8761">9.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-9017">11.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9118">12.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9224">13.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9359">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9475">16.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9538">16.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9543">16.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9544">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">יחסי סחר קנדה-ארצות הברית, מכסים ותעשיית הרכב</h2>
+      <p class="biweekly-topic-byline">10 מתוך 14 יום · 3 מקורות: Daily Telegraph, Economist, Globe and Mail</p>
+      <p class="biweekly-topic-text">הסיקור, שבא כמעט כולו מ-The Globe and Mail, עבר ממסגור של משא ומתן קשה אך פתור בר השגה, למסגור של עימות משפיל וממושך ללא פתרון באופק. ב-3 בדצמבר תואר נתב&quot;ג כנסיונות אוטווה לצמצם מכסים סקטוריאליים לקראת פסגת ה-G20, וב-10 בדצמבר דן סולזנקו האם כדאי לקנדה לחתום הסכם ביניים מוקדם. עד 12 בדצמבר הדיווח המשותף של מוֹרוֹ, קילדזה, רנדל ולויץ תיאר את השר לוטניק &quot;יוצא מכליו&quot; כלפי קרני ומאיים ב&quot;מדינה 51&quot;, ועד 16 בדצמבר, בפסגת ה-G20 עצמה, קרני תיאר את השיחות כבלתי זזות לשום כיוון, כשטראמפ מאיים במכסים חדשים על רכב תוך שהוא טוען שהסכם קרוב. The Economist, מנגד, התמקד לכל אורך התקופה בשאלה המבנית אם תעשיית הרכב הקנדית תשרוד בכלל.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-03_he.html#section-8503">3.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8459">5.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8590">7.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8591">7.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8669">8.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8749">9.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8854">10.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8956">11.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9102">12.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9111">12.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9338">14.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9530">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">עתידו הרעוע של שר ההגנה הגסת</h2>
+      <p class="biweekly-topic-byline">5 מתוך 14 יום · 3 מקורות: Daily Telegraph, Los Angeles Times, Washington Post</p>
+      <p class="biweekly-topic-text">הכיסוי עבר מהתמקדות בשאלה אם הגסת יתפטר או יפוטר, בעקבות מלחמת איראן השנויה במחלוקת, להתמקדות במחלוקות מוסדיות רחבות יותר בתוך הפנטגון. ב-3 וב-4 בדצמבר דיווחו The Washington Post ו-The Daily Telegraph על לחץ פוליטי ישיר להחלפתו, כולל האפשרות שרון דה־סנטיס יחליף אותו. עד 15 בדצמבר הדיווח של The Washington Post עסק כבר בקריסת מינוי גנרל לנייב וסכסוכי מינויים צבאיים, כסימן לשחיקה מבנית ולא רק אישית בעמדתו. בנוסף, טור ב-Los Angeles Times מ-13 בדצמבר הציג זווית שונה לחלוטין, ביקורת על קידום הנצרות בפנטגון.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-03_he.html#section-8533">3.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8320">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8489">5.12</a><a class="daily-link" href="report_2026-12-13_he.html#section-9254">13.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9443">15.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">התנגדות ציבורית למרכזי נתונים של בינה מלאכותית</h2>
+      <p class="biweekly-topic-byline">6 מתוך 14 יום · 3 מקורות: Der Spiegel, Globe and Mail, Guardian</p>
+      <p class="biweekly-topic-text">הדיווח עבר מתיעוד עובדתי של עלויות הסביבה והחשמל של מרכזי הנתונים, לדיון ערכי ישיר בשאלה אם ההתנגדות הציבורית לגיטימית או מכשול שיש להתגבר עליו. ב-4 וב-5 בדצמבר Der Spiegel וה-Guardian התמקדו בנתונים: ויתור על אזורי הגנת מים בגרמניה, וחיזוי שמרכזי נתונים בבריטניה עלולים לצרוך למעלה ממחצית מצריכת החשמל הארצית. עד 7 ו-10 בדצמבר הפולמוס התחדד: ב-The Globe and Mail ג&#x27;ון טרלי יואארט כינה את ההתנגדות הקנדית &quot;סתירה מביכה&quot;, בעוד ג&#x27;ורג&#x27; מונביו ב-The Guardian טען שהממשלה הבריטית מנצלת את הנושא כדי לפרק הגנות תכנוניות. הבדל מרכזי: מקורות קנדיים נוטים למסגר התנגדות כאיום כלכלי, ואילו The Guardian הבריטי מציג אותה כביקורת ציבורית לגיטימית על כוח לא מפוקח.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-04_he.html#section-8311">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8474">5.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8608">7.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8860">10.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-9014">11.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9324">14.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">תעשיית הרכב האירופית מול התחרות הסינית</h2>
+      <p class="biweekly-topic-byline">5 מתוך 14 יום · 3 מקורות: Frankfurter Allgemeine Zeitung, Globe and Mail, Süddeutsche Zeitung</p>
+      <p class="biweekly-topic-text">הכיסוי החמיר בהדרגה: ב5 בדצמבר הציג Eric Reguly ב-The Globe and Mail נימה מאוזנת יחסית, וטען שתמיכה ממשלתית ומיזמים משותפים עם חברות סיניות עשויים לסמן תחתית ולא קריסה מתמשכת. עד 12 ו15 בדצמבר הטון שלו (וגם של Tony Keller ו-Jeanna Smialek, שם) הפך חד ומבוהל יותר, ותיאר דעיכה תעשייתית שיטתית של אירופה מול &quot;China Shock 2.0&quot; ומדיניות ממשלתית סינית, תוך ביקורת על חוסר מוכנות מדיניים אירופיים. בעוד The Globe and Mail מתמקד בנרטיב גלובלי של שקיעה תעשייתית, Frankfurter Allgemeine Zeitung ו-Süddeutsche Zeitung (7 ו16 בדצמבר) בחנו היבטים גרמניים וסחריים ממוקדים יותר, כמו קיצוצים אצל Mercedes ואיומי ייצוא שבבים.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-05_he.html#section-8444">5.12</a><a class="daily-link" href="report_2026-12-07_he.html#section-8568">7.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9107">12.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9401">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9567">16.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">מימון ה-BBC והמאבק בתעמולה אלגוריתמית</h2>
+      <p class="biweekly-topic-byline">5 מתוך 14 יום · 3 מקורות: Daily Telegraph, Guardian, Washington Post</p>
+      <p class="biweekly-topic-text">הדיון סביב מימון ה-BBC עבר מהתמקדות בעימות מדיני קונקרטי אל הצגת הסוגיה כקרב גורלי על ריבונות תקשורתית. ב-5 בדצמבר הציג The Guardian זווית כפולה: גם מחלוקת דיפלומטית עם ממשל טראמפ בנוגע להרחבת אגרת הרישיון לשירותי סטרימינג, וגם טיעון ערכי בעד ה-BBC כסכר מול &quot;סלופגנדה&quot; אלגוריתמית. עד 15 בדצמבר, ב-The Daily Telegraph, היו&quot;ר סמיר שאה כבר מנסח את הסוגיה במובהק כקרב על ריבונות מידע מול תאגידים אמריקאים וסינים. לעומת זאת, The Washington Post (9 בדצמבר) דחה מודל חיוב כפייתי מלכתחילה וקרא לתחרות מסחרית חופשית.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-05_he.html#section-8499">5.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8640">8.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8782">9.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8904">11.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9384">15.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">הסכם האיפוס בין בריטניה לאיחוד האירופי: ניוד נוער והברחת גורים</h2>
+      <p class="biweekly-topic-byline">6 מתוך 14 יום · 2 מקורות: Daily Telegraph, Guardian</p>
+      <p class="biweekly-topic-text">הסיקור עבר מתיאור טכני וממוקד נקודתי של פרטי ההסכם לביקורת פוליטית רחבה ועקרונית על עצם ההתקרבות לאיחוד. ב-4 בדצמבר The Guardian דיווח באופן עובדתי על מנגנון ההגרלה לוויזות ניוד נוער, וב-5 בדצמבר הוסיף פרטי מכסות ארץ-ארץ, בעוד The Daily Telegraph כבר אז הדגיש את פרצת הברחת הגורים. עד 9 בדצמבר הפערים הפכו לעימות סדנאי: The Daily Telegraph התמקד בעלויות כלכליות קונקרטיות (תוספת טיסות, רגולציית היתוך גרעיני, יבול מהונדס), בעוד The Guardian תקף את עצם הטיעון נגד ההתקרבות כמבוסס על מיתוסי ברקזיט. עד 15 בדצמבר הדיון נסב על חרדה פוליטית פנימית בממשלה.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-04_he.html#section-8317">4.12</a><a class="daily-link" href="report_2026-12-04_he.html#section-8403">4.12</a><a class="daily-link" href="report_2026-12-05_he.html#section-8478">5.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8747">9.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8814">10.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8831">10.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9300">14.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9452">15.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">ביקור מודי בקנדה והפשרת היחסים בין קנדה להודו</h2>
+      <p class="biweekly-topic-byline">6 מתוך 14 יום · 2 מקורות: Daily Telegraph, Globe and Mail</p>
+      <p class="biweekly-topic-text">הסיקור עבר מחשדנות לקראת ביקורו של מודי להסכמי מסחר וביטחון קונקרטיים, תוך שמירה מתמשכת על ביקורת פנימית. ב-5 וב-8 בדצמבר תיאר ה-Globe and Mail אי אמון ציבורי בקנדה סביב רצח הרדיפ סינג ניג&#x27;אר ושאלה אם ראש הממשלה קרני יופיע לצד מודי. עד 11 ו-14 בדצמבר הדיווח התמקד בחתימת הסכם השותפות הכלכלית ובשתים עשרה אמנות נלוות, שתוארו כ&quot;איפוס&quot; ביחסים, אך טורים נלווים (טריצ&#x27;ור, קלארק) המשיכו להטיל ספק בתועלת ובחשבונאות המוסרית. ה-Daily Telegraph, בניגוד ל-Globe and Mail, הדגיש את המחיר הפוליטי הפנימי לקרני מול הקהילה הסיקית.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-05_he.html#section-8456">5.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8720">8.12</a><a class="daily-link" href="report_2026-12-10_he.html#section-8858">10.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-8990">11.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9103">12.12</a><a class="daily-link" href="report_2026-12-14_he.html#section-9338">14.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">יחסי שווייץ-האיחוד האירופי וחבילת Bilaterale III</h2>
+      <p class="biweekly-topic-byline">7 מתוך 14 יום · 1 מקורות: Neue Zürcher Zeitung</p>
+      <p class="biweekly-topic-text">הסיקור, כולו ב-Neue Zürcher Zeitung, עבר מניתוח רב-זוויתי של הוויכוח (כלכלי, משפטי, גיאוגרפי) ב-7 בדצמבר אל תיאור הולך ומתמקד בתרגיל סרק פרלמנטרי: עד 16 בדצמבר הכתבה מתארת כיצד ה-SVP שולט בדיון עם אזהרות דיסטופיות אך מובס שוב ושוב בהצבעות מול קואליציה של FDP, Mitte והשמאל. בין לבין, ב-9 בדצמבר, מכתב קורא הציג את ההתנגדות כאינטרס כלכלי צר ולא כעמדה עקרונית. כך עובר הסיפור מהצגת מחלוקת מהותית להדגשת פער בין רטוריקה פוליטית לחוסר אונים מעשי.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">ראו בדוחות היומיים:</span>
+        <a class="daily-link" href="report_2026-12-07_he.html#section-8609">7.12</a><a class="daily-link" href="report_2026-12-08_he.html#section-8697">8.12</a><a class="daily-link" href="report_2026-12-09_he.html#section-8800">9.12</a><a class="daily-link" href="report_2026-12-11_he.html#section-9022">11.12</a><a class="daily-link" href="report_2026-12-12_he.html#section-9150">12.12</a><a class="daily-link" href="report_2026-12-15_he.html#section-9426">15.12</a><a class="daily-link" href="report_2026-12-16_he.html#section-9556">16.12</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-link" href="accessibility.html">הצהרת נגישות</a>
+    <a class="footer-link" href="terms.html">תנאי שימוש</a>
+    <a class="footer-link" href="privacy.html">מדיניות פרטיות</a>
+  </footer>
+</body>
+</html>
