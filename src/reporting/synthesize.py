@@ -642,6 +642,159 @@ def _suspicious_retry_feedback(comparison: dict | None) -> str:
             + DAILY_RULES_REMINDER) if found else ""
 
 
+# --- Mixed-script rescue for topics that would otherwise split into per-article fallback sections -----------------
+# 2026-12-12: one corrupted word ("פארid") survived the retry and turned a 23-article topic into 23 separate sections.
+# 12.12, 13.12 and 14.12 each lost a comparison this way. When fused Hebrew/Latin letters are the ONLY defect left,
+# first repair just those words with a small call; if that fails, allow one more full rewrite. Per-article fallback
+# stays the last resort. Applies from MIXED_SCRIPT_RESCUE_MIN_ARTICLES articles up (1 = every topic).
+MIXED_SCRIPT_RESCUE_MIN_ARTICLES = 1
+MIXED_SCRIPT_REPAIR_MAX_WORDS = 8  # more than this is not a stray typo; rewrite instead
+_REPAIR_CONTEXT = 60
+# Cost cap for the whole rescue path in one process (= one daily run). Observed 4.12-15.12: 4 topics needed it, a repair
+# costs ~$0.003 and a failed rescue incl. one full rewrite ~$0.08. Once the cap is reached the rescue is skipped and
+# the old behaviour (per-article fallback) applies.
+MIXED_SCRIPT_RESCUE_MAX_COST_USD = 0.50
+_RESCUE_SPENT_USD = 0.0
+_RESCUE_LOCK = threading.Lock()
+
+
+def _usage_cost_usd(usage) -> float:
+    """Estimated Sonnet cost of one usage record (object or dict); never raises."""
+    try:
+        get = (lambda k: usage.get(k, 0)) if isinstance(usage, dict) else (lambda k: getattr(usage, k, 0))
+        return ((get("input_tokens") or 0) * 2e-6 + (get("output_tokens") or 0) * 10e-6
+                + (get("cache_creation_input_tokens") or 0) * 2.5e-6 + (get("cache_read_input_tokens") or 0) * 0.2e-6)
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+
+def _rescue_budget_left() -> bool:
+    with _RESCUE_LOCK:
+        return _RESCUE_SPENT_USD < MIXED_SCRIPT_RESCUE_MAX_COST_USD
+
+
+def _rescue_add_cost(usage) -> None:
+    global _RESCUE_SPENT_USD
+    with _RESCUE_LOCK:
+        _RESCUE_SPENT_USD += _usage_cost_usd(usage)
+
+REPAIR_TOOL = {
+    "name": "record_word_repairs",
+    "description": "Record the corrected form of each broken fragment.",
+    "strict": True,  # without it the model once returned the list as a string holding a code expression
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "repairs": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {"broken": {"type": "string"}, "fixed": {"type": "string"}},
+                    "required": ["broken", "fixed"],
+                    "additionalProperties": False,
+                },
+            }
+        },
+        "required": ["repairs"],
+        "additionalProperties": False,
+    },
+}
+
+
+def _only_mixed_script(comparison: dict) -> bool:
+    """True when fused Hebrew/Latin letters are the one and only reason the comparison is rejected."""
+    if set(_writer_problems(comparison)) != {"mixed_script"}:
+        return False
+    return not any(_looks_suspicious(comparison.get(f"comparison_text_{lang}", "")) for lang in ("he", "en", "de"))
+
+
+def repair_mixed_script(client, topic, comparison: dict) -> tuple[dict, dict] | None:
+    """(usage, repaired comparison), or None when the repair cannot be trusted. Only the broken fragments change."""
+    by_field = _writer_problems(comparison).get("mixed_script", {})
+    broken: dict[str, str] = {}
+    for field, words in by_field.items():
+        for word in words:
+            at = comparison[field].find(word)
+            broken.setdefault(word, comparison[field][max(0, at - _REPAIR_CONTEXT): at + len(word) + _REPAIR_CONTEXT])
+    if not broken or len(broken) > MIXED_SCRIPT_REPAIR_MAX_WORDS:
+        return None
+    listing = "\n".join(f'- broken fragment: "{w}" | context: "{c}"' for w, c in broken.items())
+    try:
+        response = client.messages.create(
+            model=MODEL,
+            max_tokens=600,
+            tools=[REPAIR_TOOL],
+            tool_choice={"type": "tool", "name": "record_word_repairs"},
+            messages=[{"role": "user", "content": (
+                "Each fragment below, taken from a Hebrew or German text, wrongly fuses Hebrew and Latin letters inside "
+                "one word. For each one give the replacement for exactly that fragment (not the surrounding characters), "
+                "written entirely in one script and matching the language of its context. A foreign personal name inside "
+                "Hebrew text is written in Hebrew letters. Each replacement is the corrected text itself, never code or "
+                "an explanation. Use only Hebrew letters or only Latin letters: never Arabic, Persian, Cyrillic or any other "
+                "script, also not for a name of Arabic or Persian origin. If you are not sure of the Hebrew spelling of a "
+                "name, write the whole fragment in Latin letters.\n\n" + listing)}],
+        )
+        record_api_usage("synthesize_stage2_repair", MODEL, response.usage, ref=topic["topic_label_en"][:60])
+        _rescue_add_cost(response.usage)
+        repairs = next(b for b in response.content if b.type == "tool_use").input["repairs"]
+        fixes = {r["broken"]: r["fixed"] for r in repairs}
+        if set(fixes) != set(broken):
+            return None
+        for word, fixed in fixes.items():
+            if not fixed.strip() or "\n" in fixed or abs(len(fixed) - len(word)) > 6 or mixed_script_words(fixed):
+                return None
+        repaired = dict(comparison)
+        for field, words in by_field.items():
+            for word in sorted(words, key=len, reverse=True):
+                repaired[field] = repaired[field].replace(word, fixes[word])
+        if _suspicious_langs(repaired):
+            return None
+        usage = {
+            "input_tokens": response.usage.input_tokens,
+            "output_tokens": response.usage.output_tokens,
+            "cache_creation_input_tokens": getattr(response.usage, "cache_creation_input_tokens", 0) or 0,
+            "cache_read_input_tokens": getattr(response.usage, "cache_read_input_tokens", 0) or 0,
+        }
+    except Exception as exc:  # noqa: BLE001 - a failed repair just means the next step is tried
+        print(f"  word repair for '{topic['topic_label_en']}' failed ({exc}).")
+        return None
+    print(f"  topic '{topic['topic_label_en']}': repaired " + ", ".join(f"{w} -> {f}" for w, f in fixes.items()))
+    return usage, repaired
+
+
+def _rescue_mixed_script(client, topic, topic_articles, comparison) -> tuple[dict, dict] | None:
+    """Targeted repair (two tries, it costs a fraction of a cent), then one more full rewrite (repaired too if
+    needed). None = give up, fall back per article."""
+    repaired = repair_mixed_script(client, topic, comparison) or repair_mixed_script(client, topic, comparison)
+    if repaired:
+        return repaired
+    try:
+        usage, rewritten = write_topic_comparison(
+            client, topic, topic_articles, feedback=_suspicious_retry_feedback(comparison))
+    except Exception as exc:  # noqa: BLE001
+        print(f"  extra rewrite for '{topic['topic_label_en']}' failed ({exc}).")
+        return None
+    _rescue_add_cost(usage)
+    if not _suspicious_langs(rewritten):
+        return usage, rewritten
+    return repair_mixed_script(client, topic, rewritten) if _only_mixed_script(rewritten) else None
+
+
+def _safe_rescue(client, topic, topic_articles, comparison, first_rejected):
+    """The rescue is an add-on: any exception, or an exhausted cost cap, means None = the previous behaviour
+    (per-article fallback). It can never fail the run."""
+    try:
+        if not _rescue_budget_left():
+            print(f"  rescue skipped for '{topic['topic_label_en']}': cost cap ${MIXED_SCRIPT_RESCUE_MAX_COST_USD} reached.")
+            return None
+        # repair whichever of the two answers has nothing wrong but fused letters, the newer one first
+        candidate = next((c for c in (comparison, first_rejected) if c is not None and _only_mixed_script(c)), None)
+        return _rescue_mixed_script(client, topic, topic_articles, candidate) if candidate else None
+    except Exception as exc:  # noqa: BLE001
+        print(f"  rescue for '{topic['topic_label_en']}' crashed ({type(exc).__name__}: {exc}); falling back as before.")
+        return None
+
+
 # --- Nationality-label audit (PROJECT_LOG 4.131) -------------------------------------------------------------------
 # 2026-11-07 section 6139 called "The Guardian, Los Angeles Times and The Washington Post" "all three major American
 # papers", in all three languages. The check below is deliberately narrow: it only reads a LIST of newspaper names that
@@ -976,6 +1129,7 @@ def write_topic_comparison_with_retry(client, topic, topic_articles, first=None)
 
     `first` ((usage, comparison) from the Batches API, SYNTH_USE_BATCH) replaces only the first regular call."""
     retry_feedback = ""
+    first_rejected = None  # kept for the rescue: on 14.12 the retry was worse than the first answer ("placeholder" texts)
     for attempt in range(2):
         try:
             if attempt == 0 and first is not None:
@@ -1000,7 +1154,16 @@ def write_topic_comparison_with_retry(client, topic, topic_articles, first=None)
             _log_stage2_failure(topic, _suspicious_kind(comparison), attempt + 1,
                                 detail="langs=" + ",".join(suspicious_langs) + _problem_summary(comparison), comparison=comparison)
             retry_feedback = _suspicious_retry_feedback(comparison)
+            first_rejected = comparison
             continue
+        rescued = False
+        if suspicious_langs and len(topic_articles) >= MIXED_SCRIPT_RESCUE_MIN_ARTICLES:
+            # repair whichever of the two answers has nothing wrong but fused letters, the newer one first
+            rescue = _safe_rescue(client, topic, topic_articles, comparison, first_rejected)
+            if rescue:
+                usage, comparison = rescue
+                suspicious_langs, rescued = [], True
+                _close_stage2_events(topic, "resolved_by_rescue")
         if suspicious_langs:
             print(
                 f"  topic '{topic['topic_label_en']}' still suspicious after retry "
@@ -1012,7 +1175,8 @@ def write_topic_comparison_with_retry(client, topic, topic_articles, first=None)
                                 detail="langs=" + ",".join(suspicious_langs) + _problem_summary(comparison) + " (still bad after retry)",
                                 comparison=comparison, final=True)
             return None
-        _close_stage2_events(topic, "resolved_by_retry")  # open events here are the failed first attempt only
+        if not rescued:
+            _close_stage2_events(topic, "resolved_by_retry")  # open events here are the failed first attempt only
         usage, comparison = _retry_for_national_framing(client, topic, topic_articles, usage, comparison)
         usage, comparison = _retry_for_hebrew_newspaper_names(client, topic, topic_articles, usage, comparison)
         return usage, _finish_comparison(topic, comparison)
