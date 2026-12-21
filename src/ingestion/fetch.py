@@ -10,6 +10,7 @@ import asyncio
 import os
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -238,6 +239,88 @@ SKIPPED_MESSAGE_IDS: set[int] = {
     30055,
 }
 
+# A single download that stops making progress (machine asleep, network drop,
+# silent server stall) must not eat the whole fetch ceiling: on 17.12 one
+# Telegraph download hung from 16:15 until the 4h ceiling killed the run, and
+# nothing after it was fetched. Progress is measured by Telethon's
+# progress_callback; no bytes for DOWNLOAD_STALL_SECONDS = stalled.
+DOWNLOAD_STALL_SECONDS = 15 * 60
+DOWNLOAD_ATTEMPTS = 2  # first try + one retry after reconnecting
+DOWNLOAD_POLL_SECONDS = 5.0
+# A dead connection can also hang disconnect()/connect() themselves, so each is
+# bounded; a timeout there counts as a stall (DownloadStalled), not a new hang.
+DOWNLOAD_RECONNECT_TIMEOUT_SECONDS = 60.0
+# After this many files in a row that stalled (even after the retry), the
+# network is considered down: end the fetch normally (exit 0) and let the
+# pipeline continue with what was already downloaded.
+MAX_CONSECUTIVE_STALLS = 2
+
+
+class DownloadStalled(Exception):
+    pass
+
+
+async def download_with_stall_guard(
+    client,
+    message,
+    path: str,
+    stall_seconds: float = DOWNLOAD_STALL_SECONDS,
+    attempts: int = DOWNLOAD_ATTEMPTS,
+    poll_seconds: float = DOWNLOAD_POLL_SECONDS,
+    reconnect_timeout: float = DOWNLOAD_RECONNECT_TIMEOUT_SECONDS,
+):
+    """download_media() with a no-progress watchdog, one reconnect+retry, then give up.
+
+    FloodWaitError and any other error from the download itself propagate
+    unchanged (the caller already handles them). A stall that survives the
+    retry raises DownloadStalled, which the caller treats like any failed
+    download: skip this message, keep going, retry on the next run.
+    """
+    for attempt in range(1, attempts + 1):
+        state = {"t": time.monotonic(), "bytes": 0}
+
+        def on_progress(current, total, state=state):
+            state["t"] = time.monotonic()
+            state["bytes"] = current
+
+        task = asyncio.ensure_future(client.download_media(message, file=path, progress_callback=on_progress))
+        while not task.done():
+            await asyncio.wait({task}, timeout=poll_seconds)
+            if task.done() or time.monotonic() - state["t"] <= stall_seconds:
+                continue
+            task.cancel()
+            try:
+                await task
+            except BaseException:
+                pass
+            print(f"  stalled: no progress for {stall_seconds:.0f}s at {state['bytes']} bytes (attempt {attempt}/{attempts})", flush=True)
+            break
+        else:
+            return task.result()
+        if attempt < attempts:
+            print("  reconnecting and retrying once...", flush=True)
+            try:
+                await asyncio.wait_for(client.disconnect(), reconnect_timeout)
+                await asyncio.wait_for(client.connect(), reconnect_timeout)
+            except asyncio.TimeoutError:
+                print(f"  reconnect did not finish within {reconnect_timeout:.0f}s", flush=True)
+                raise DownloadStalled(f"reconnect timed out after {reconnect_timeout:.0f}s") from None
+    raise DownloadStalled(f"no progress for {stall_seconds:.0f}s on {attempts} attempt(s)")
+
+
+async def disconnect_quietly(client, timeout: float | None = None) -> None:
+    """Final disconnect at the end of the fetch, bounded: a dead connection can hang disconnect() forever, which would keep
+    the process (and the whole pipeline) waiting for the 4-hour ceiling after every file was already handled. Any error,
+    including the timeout, is swallowed: the fetch result must never depend on how the connection closes."""
+    if timeout is None:
+        timeout = DOWNLOAD_RECONNECT_TIMEOUT_SECONDS
+    try:
+        await asyncio.wait_for(client.disconnect(), timeout)
+    except asyncio.TimeoutError:
+        print(f"  final disconnect did not finish within {timeout:.0f}s - ignoring it", flush=True)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  final disconnect failed ({exc!r}) - ignoring it", flush=True)
+
 
 async def fetch_channel(client: TelegramClient, channel: str, conn, limit: int = 200) -> dict:
     print(f"  connecting to {channel}...", flush=True)
@@ -253,6 +336,8 @@ async def fetch_channel(client: TelegramClient, channel: str, conn, limit: int =
     skipped_download_failed = 0
     downloaded = 0
     scanned = 0
+    consecutive_stalls = 0
+    aborted_stalled = False
 
     async for message in client.iter_messages(entity, limit=limit):
         scanned += 1
@@ -296,7 +381,7 @@ async def fetch_channel(client: TelegramClient, channel: str, conn, limit: int =
         download_failed = False
         while True:
             try:
-                await client.download_media(message, file=str(local_path))
+                await download_with_stall_guard(client, message, str(local_path))
                 break
             except FloodWaitError as e:
                 print(f"  flood-wait: Telegram asked us to sleep {e.seconds}s before retrying {file_name}", flush=True)
@@ -316,9 +401,15 @@ async def fetch_channel(client: TelegramClient, channel: str, conn, limit: int =
                 print(f"  *** WARNING: download failed for {file_name} ({exc}) - skipping this message, not the whole run ***", flush=True)
                 skipped_download_failed += 1
                 download_failed = True
+                consecutive_stalls = consecutive_stalls + 1 if isinstance(exc, DownloadStalled) else 0
                 break
         if download_failed:
+            if consecutive_stalls >= MAX_CONSECUTIVE_STALLS:
+                print(f"  *** {consecutive_stalls} files in a row stalled - ending the fetch here; continuing with what was downloaded ***", flush=True)
+                aborted_stalled = True
+                break
             continue
+        consecutive_stalls = 0
         download_seconds = (datetime.now(timezone.utc) - download_start).total_seconds()
 
         mark_downloaded(
@@ -342,6 +433,7 @@ async def fetch_channel(client: TelegramClient, channel: str, conn, limit: int =
         "skipped_message_skiplist": skipped_message_skiplist,
         "skipped_download_failed": skipped_download_failed,
         "downloaded": downloaded,
+        "aborted_stalled": aborted_stalled,
     }
 
 
@@ -357,8 +449,13 @@ async def run() -> None:
     limit = compute_scan_limit(get_latest_published_at(conn), datetime.now(timezone.utc))
 
     try:
-        async with TelegramClient(str(SESSION_PATH), int(api_id), api_hash) as client:
+        # same as `async with TelegramClient(...)`, except the closing disconnect is bounded (disconnect_quietly)
+        client = TelegramClient(str(SESSION_PATH), int(api_id), api_hash)
+        await client.start()
+        try:
             stats = await fetch_channel(client, CHANNEL, conn, limit=limit)
+        finally:
+            await disconnect_quietly(client)
     finally:
         conn.close()
 
