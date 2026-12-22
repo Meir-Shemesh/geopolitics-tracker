@@ -31,7 +31,7 @@ IMPORT_ONLY_MODULES = [
 
 def _run(args):
     return subprocess.run([sys.executable, *args], cwd=str(ROOT), capture_output=True, text=True,
-                          encoding="utf-8", errors="replace", timeout=120)
+                          encoding="utf-8", errors="replace", timeout=300)  # was 120; raised 2026-12-09 (8.12: antivirus/OneDrive after a wake)
 
 
 class CliHelpTests(unittest.TestCase):

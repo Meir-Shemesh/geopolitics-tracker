@@ -87,7 +87,11 @@ TIMEOUTS = {
     # Raised 5 -> 10 min on 2026-11-18: the 15:00 run on 18.11 hit the old ceiling (suite normally 37-71 s) while the disk
     # was saturated (sampler: avg 310% busy, queue 3.2, vs <=56% on the 6 days before); the same suite passed in 37-45 s
     # right after. A real hang still costs only 2 x 10 min (see UNITTEST_ATTEMPTS).
-    "unittest": 10 * 60,
+    # Raised 10 -> 20 min on 2026-12-09: on 8.12 the suite ran 452 s at 21:15 (usual 40-250 s) with OneDrive and the
+    # antivirus busy right after a wake; a throttled laptop (Modern Standby) made it 9,270 s. 20 min keeps a real hang
+    # at 2 x 20 min while giving a slow-but-healthy machine room; it does NOT make a sleeping machine safe (see
+    # prevent_system_sleep()).
+    "unittest": 20 * 60,
     # Raised 90 -> 120 min on 2026-11-07 (PROJECT_LOG 4.130): fetch took 39-57 min on recent days; a heavy weekend
     # day should not sit within a few minutes of the old ceiling.
     "fetch": 120 * 60,
@@ -594,11 +598,55 @@ def load_env() -> None:
     load_dotenv(PROJECT_ROOT / ".env")
 
 
+# --- keep the machine awake for the duration of a run (added 2026-12-09) ---------------------------------------------
+# On 2026-12-08 the laptop sat in Modern Standby from ~12:30; the 15:00 wake timer fired only at 15:33 and the machine
+# stayed throttled, so the unittest gate took 9,270 s and failed. SetThreadExecutionState(ES_CONTINUOUS |
+# ES_SYSTEM_REQUIRED) tells Windows the system is in use until released; it is per-thread, so it is taken and released
+# on the main thread, which blocks in subprocess.run for the whole run. It does not change any power setting and does
+# nothing on a non-Windows host.
+ES_CONTINUOUS = 0x80000000
+ES_SYSTEM_REQUIRED = 0x00000001
+
+
+def _set_execution_state(flags: int) -> int:
+    import ctypes
+    return ctypes.windll.kernel32.SetThreadExecutionState(ctypes.c_uint(flags))
+
+
+def prevent_system_sleep(log=None):
+    """Request 'system required' until the returned release() is called. Never raises."""
+    if os.name != "nt":
+        return lambda: None
+    try:
+        _set_execution_state(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
+    except Exception as exc:  # a failed request must not stop the run
+        if log:
+            log(f"  could not request keep-awake ({exc}); continuing without it")
+        return lambda: None
+    if log:
+        log("  keep-awake requested for the duration of the run (SetThreadExecutionState)")
+
+    def release() -> None:
+        try:
+            _set_execution_state(ES_CONTINUOUS)
+        except Exception:
+            pass
+    return release
+
+
 def main() -> int:
     load_env()
     today = date.today().isoformat()
     log, fh, log_path = log_open(today)
     log(f"=== daily_autorun.py starting for {today} ===")
+    release_sleep_lock = prevent_system_sleep(log)
+    try:
+        return _run_day(today, log, fh, log_path)
+    finally:
+        release_sleep_lock()
+
+
+def _run_day(today, log, fh, log_path) -> int:
 
     try:
         if PAUSE_FLAG.exists():

@@ -241,6 +241,14 @@ def disable_scheduled_task(log) -> None:
 
 
 def main() -> int:
+    release_sleep_lock = autorun.prevent_system_sleep()
+    try:
+        return _main()
+    finally:
+        release_sleep_lock()
+
+
+def _main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true",
                         help="Report what would happen; run no step, send no email, change no state file.")

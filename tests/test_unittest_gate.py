@@ -47,7 +47,7 @@ class UnittestGateTest(unittest.TestCase):
         self.log = self.lines.append
 
     def test_the_ceiling_is_ten_minutes_and_there_are_two_attempts(self):
-        self.assertEqual(daily_autorun.TIMEOUTS["unittest"], 600)
+        self.assertEqual(daily_autorun.TIMEOUTS["unittest"], 1200)
         self.assertEqual(daily_autorun.UNITTEST_ATTEMPTS, 2)
 
     def test_a_green_first_attempt_runs_the_suite_once(self):
