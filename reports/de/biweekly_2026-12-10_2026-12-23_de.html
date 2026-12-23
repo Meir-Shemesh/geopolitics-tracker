@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") {
+        document.documentElement.setAttribute("data-theme", stored);
+      }
+    } catch (e) {}
+  })();
+  function __themeIsDark() {
+    var stored = document.documentElement.getAttribute("data-theme");
+    if (stored === "dark") return true;
+    if (stored === "light") return false;
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  function __syncThemeToggles() {
+    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(__themeIsDark()));
+    });
+  }
+  function __toggleTheme() {
+    try {
+      var next = __themeIsDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    } catch (e) {}
+    __syncThemeToggles();
+  }
+  document.addEventListener("DOMContentLoaded", __syncThemeToggles);
+</script>
+<script>
+  (function () {
+    try {
+      if (navigator.sendBeacon) {
+        var payload = JSON.stringify({ referrer: document.referrer });
+        navigator.sendBeacon("https://geopolitics-analytics.meirshemesh.workers.dev/collect", new Blob([payload], { type: "text/plain" }));
+      }
+    } catch (e) {}
+  })();
+</script>
+<title>Zweiwöchentlicher Trendbericht - 10.–23. Dezember 2026 - Tägliche Geopolitik</title>
+<link rel="icon" href="../assets/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+<style>
+  @font-face {
+    font-family: "Assistant";
+    src: url("../assets/fonts/Assistant-Variable.ttf") format("truetype-variations");
+    font-weight: 200 800;
+  }
+
+  :root {
+    --bg: #e8dfc9;
+    --bg-elevated: #fffbf2;
+    --text: #1c1712;
+    --text-muted: #5f5240;
+    --border: #cdb98d;
+    --masthead-accent: #8f2c22;
+    --accent2: #a8702f;
+    --pill-bg: #fffbf2;
+    --pill-text: #1c1712;
+    --pill-border: #cdb98d;
+    --chip-selected-text: #ffffff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b1815;
+      --bg-elevated: #242019;
+      --text: #f1ebe0;
+      --text-muted: #b6ac98;
+      --border: #3c3527;
+      --masthead-accent: #df6f5f;
+      --accent2: #dba75c;
+      --pill-bg: #242019;
+      --pill-text: #f1ebe0;
+      --pill-border: #3c3527;
+      --chip-selected-text: #2a1210;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1b1815;
+    --bg-elevated: #242019;
+    --text: #f1ebe0;
+    --text-muted: #b6ac98;
+    --border: #3c3527;
+    --masthead-accent: #df6f5f;
+    --accent2: #dba75c;
+    --pill-bg: #242019;
+    --pill-text: #f1ebe0;
+    --pill-border: #3c3527;
+    --chip-selected-text: #2a1210;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Assistant", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  
+  .top-nav {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 0.65rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .top-nav-logo-link { display: flex; align-items: center; }
+  .top-nav-logo { height: 56px; width: auto; display: block; }
+  .top-nav-links { display: flex; align-items: center; gap: 1.1rem; }
+  .top-nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .top-nav-link:hover {
+    color: var(--masthead-accent);
+    text-decoration: underline;
+  }
+
+  .masthead {
+    background: var(--bg-elevated);
+    border-bottom: 3px solid var(--masthead-accent);
+    padding: 2.25rem 1.5rem 1.75rem;
+  }
+  .masthead-inner { max-width: 44rem; margin: 0 auto; }
+  .biweekly-badge {
+    display: inline-block;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--masthead-accent);
+    border-radius: 999px;
+    padding: .3rem .9rem;
+    margin-bottom: .75rem;
+  }
+  /* direction:ltr - the date-range string ("30.9.2026-17.9") is almost
+     entirely Latin/numeric with no Hebrew characters of its own; left
+     undeclared inside an RTL masthead it bidi-reorders and overflows past
+     the viewport edge on narrow screens (same fix already used for
+     citation boxes elsewhere in this project, see render.py). */
+  .report-title { margin: 0; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.01em; direction: ltr; text-align: left; }
+  .biweekly-overview {
+    max-width: 44rem;
+    margin: 1.5rem auto 0;
+    padding: 0 1.5rem;
+    font-size: 1.02rem;
+    color: var(--text-muted);
+  }
+
+  main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+  .biweekly-topic {
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .biweekly-topic:first-child { padding-top: 0; }
+  .biweekly-topic-title { margin: 0 0 .4rem; font-size: 1.3rem; font-weight: 700; }
+  /* overflow-wrap: a long comma-separated Latin-script source list mixed
+     with a short Hebrew/German prefix can overflow the viewport on narrow
+     screens instead of wrapping - same class of bidi-mixing issue the
+     citation boxes handle elsewhere in this project, fixed here with a
+     blunter, reliably-safe wrap rule rather than isolating direction. */
+  .biweekly-topic-byline { margin: 0 0 .8rem; font-size: .82rem; color: var(--text-muted); overflow-wrap: break-word; }
+  .biweekly-topic-text { margin: 0; font-size: 1rem; }
+  .biweekly-daily-links {
+    margin-top: .9rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .45rem;
+    direction: ltr;
+  }
+  .biweekly-daily-links-label {
+    font-size: .78rem;
+    color: var(--text-muted);
+    margin-inline-end: .3rem;
+  }
+  .daily-link {
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--masthead-accent);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .2rem .65rem;
+  }
+  .daily-link:hover { border-color: var(--masthead-accent); text-decoration: underline; }
+
+  @media print {
+  :root {
+    --bg: #e8dfc9 !important;
+    --bg-elevated: #fffbf2 !important;
+    --text: #1c1712 !important;
+    --text-muted: #5f5240 !important;
+    --border: #cdb98d !important;
+    --masthead-accent: #8f2c22 !important;
+    --accent2: #a8702f !important;
+    --pill-bg: #fffbf2 !important;
+    --pill-text: #1c1712 !important;
+    --pill-border: #cdb98d !important;
+    --chip-selected-text: #ffffff !important;
+    --tok-security_conflict-color: #8a3324 !important;
+    --tok-security_conflict-bg: #f7e6e2 !important;
+    --tok-diplomacy_international-color: #2a5b8a !important;
+    --tok-diplomacy_international-bg: #e3edf5 !important;
+    --tok-trade_economics-color: #8a6114 !important;
+    --tok-trade_economics-bg: #faf1dd !important;
+    --tok-domestic_politics-color: #5c3d82 !important;
+    --tok-domestic_politics-bg: #f0e9f6 !important;
+    --tok-migration_society-color: #1f6f76 !important;
+    --tok-migration_society-bg: #e6f3f2 !important;
+    --tok-society_culture-color: #a5457a !important;
+    --tok-society_culture-bg: #f8e8f0 !important;
+    --tok-technology_media-color: #3d6b3d !important;
+    --tok-technology_media-bg: #e9f2e6 !important;
+    --tok-energy_environment-color: #7a6a1a !important;
+    --tok-energy_environment-bg: #f5f0dd !important;
+    --tok-additional_coverage-color: #6b6560 !important;
+    --tok-additional_coverage-bg: #efece6 !important;
+  }
+  }
+  
+  .site-footer {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    font-size: .8rem;
+  }
+  .footer-link { color: var(--text-muted); text-decoration: none; }
+  .footer-link:hover { color: var(--masthead-accent); text-decoration: underline; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--masthead-accent);
+    outline-offset: 2px;
+  }
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border, var(--border));
+    background: var(--pill-bg, var(--bg-elevated));
+    color: var(--pill-text, var(--text));
+    cursor: pointer;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  /* border-color only, not the icon's `color` - measured contrast: --accent2
+     against the light pill background is 4.05:1, clearing the 3:1 minimum
+     for a non-text UI element (this border) but short of the 4.5:1 normal-
+     text minimum, so it's not used for the icon glyph itself (which stays
+     --masthead-accent, already verified safe everywhere, on hover too). */
+  .theme-toggle:hover { color: var(--masthead-accent); border-color: var(--accent2); }
+  .theme-toggle-icon { display: none; }
+  .theme-toggle .icon-moon { display: inline; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: inline; }
+  }
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+  :root[data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
+  /* "Contact" dropdown (added 2026-10-08) - built on native <details>/
+     <summary> (see contact_menu_html()), styled here so every page type
+     that injects shared_chrome_css() gets it without a separate per-page
+     CSS edit (the exact kind of page this project has historically missed -
+     see CLAUDE.md on Contact/Advanced filter once forgotten on the
+     homepage/archive, which build their own nav/CSS separately). */
+  .contact-menu { position: relative; }
+  .contact-menu summary { list-style: none; cursor: pointer; }
+  .contact-menu summary::-webkit-details-marker { display: none; }
+  .contact-menu-popup {
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    margin-top: .4rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 9rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    padding: .4rem;
+    z-index: 50;
+  }
+  .contact-menu-popup a {
+    padding: .4rem .6rem;
+    border-radius: .35rem;
+    font-size: .82rem;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .contact-menu-popup a:hover { background: var(--bg); color: var(--masthead-accent); }
+  @media print {
+    .site-footer { display: none; }
+    .theme-toggle { display: none; }
+    .contact-menu { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a class="top-nav-logo-link" href="../index.html" aria-label="Tägliche Geopolitik - Startseite"><img class="top-nav-logo" src="../assets/images/MS_Logo.png" alt=""></a>
+    <div class="top-nav-links">
+      
+      <a class="top-nav-link" href="trendsreports.html">← Alle Berichte</a>
+      <a class="top-nav-link" href="filter.html">Erweiterte Filterung</a>
+      <a class="top-nav-link" href="trends.html">Trends</a>
+      <a class="top-nav-link top-nav-lang-link" href="../he/biweekly_2026-12-10_2026-12-23_he.html">עברית</a>
+      <a class="top-nav-link top-nav-lang-link" href="../en/biweekly_2026-12-10_2026-12-23_en.html">English</a>
+      <details class="contact-menu">
+      <summary class="top-nav-link">Kontakt</summary>
+      <div class="contact-menu-popup" role="menu">
+        <a role="menuitem" href="mailto:meir@meirshemesh.com">E-Mail</a>
+        <a role="menuitem" href="https://meirshemesh.com" target="_blank" rel="noopener">Webseite</a>
+        <a role="menuitem" href="https://www.linkedin.com/in/meir-shemesh-a18633aa/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </details>
+    <script>
+      document.addEventListener("click", function (e) {
+        document.querySelectorAll("details.contact-menu[open]").forEach(function (d) {
+          if (!d.contains(e.target)) d.removeAttribute("open");
+        });
+      });
+    </script>
+      <button type="button" class="theme-toggle" onclick="__toggleTheme()" aria-label="Dunkelmodus" aria-pressed="false"><span class="theme-toggle-icon icon-sun" aria-hidden="true">☀</span><span class="theme-toggle-icon icon-moon" aria-hidden="true">☾</span></button>
+    </div>
+  </nav>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <span class="biweekly-badge">Zweiwöchentlicher Trendbericht</span>
+      <h1 class="report-title">10.–23. Dezember 2026</h1>
+    </div>
+  </header>
+  <p class="biweekly-overview">Die vergangenen zwei Wochen waren geprägt von westlichen Demokratien unter innenpolitischem Druck bei gleichzeitiger Verhärtung gegenüber äußeren Rivalen: In Israel vollzog sich ein dramatischer Machtwechsel von Netanyahu zu Eisenkot, die AfD in Deutschland setzte ihren Aufstieg fort und entfachte die Verbotsdebatte neu, und ähnliche Bruchlinien zwischen nationalistischen Lagern und Establishment zeigten sich im französischen Präsidentschaftsrennen sowie im Streit um Vances Rede zum &quot;wirtschaftlichen Patriotismus&quot;. Gleichzeitig verband Russland mehrere sonst getrennte Themen, die Kämpfe in der Ukraine, hybride Sabotage gegen Lettland und den Verteidigungsaufbau Deutschlands und der NATO, die alle ein wachsendes Konfrontationsgefühl gegenüber Moskau widerspiegeln. Darüber hinaus ragten zwei eigenständige Themen besonders heraus: der Machtkampf um die US-Notenbank unter Trumps Druck und der Nvidia-Skandal um KI-Chip-Exporte nach China.</p>
+  <main>
+    
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Israels Machtwechsel: von hoffnungsvoller Übergabe zu Straßengewalt</h2>
+      <p class="biweekly-topic-byline">14 von 14 Tagen · 13 Quellen: Daily Telegraph, Der Spiegel, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Observer, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von diplomatischer Hoffnung zu einer Straßenkrise. In den ersten Tagen (10. bis 13. Dezember) stellten Die Welt und die Süddeutsche Zeitung Eisenkots Aufstieg als Chance zur Wiederherstellung von Israels internationalem Ansehen dar, während The Guardian und The Observer bereits warnten, die Rhetorik könne sich politisch kaum niederschlagen. Vom 16. bis 21. Dezember rückten gewalttätige, rassistische Protroteste von Netanjahu-Anhängern in den Mittelpunkt, mit Rufen wie &quot;Tod den Arabern&quot;, Dutzenden verletzten Polizisten (The Guardian nannte 43) und offenen Warnungen vor einem &quot;Bürgerkrieg&quot;; Vergleiche mit dem Klima vor dem Rabin-Attentat, zuerst am 10. Dezember bei The Washington Post, wurden bei Frankfurter Allgemeine Zeitung und Neue Zürcher Zeitung zentral. Am 22. und 23. Dezember verschob sich der Fokus auf das Treffen zwischen Trump und Eisenkot, das Eisenkots zurückhaltenden Iran-Kurs Netanjahus angeblicher Sabotage gegenüberstellte.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8817">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8911">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9348">12.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9211">13.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9266">14.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9373">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9409">15.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9491">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9497">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9578">17.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9593">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9787">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9850">19.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9859">19.12</a><a class="daily-link" href="report_2026-12-20_de.html#section-9967">20.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-10005">21.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10085">22.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10086">22.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10179">23.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10180">23.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10226">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Die AfD an der Macht in Sachsen-Anhalt und die Brandmauer-Krise</h2>
+      <p class="biweekly-topic-byline">11 von 14 Tagen · 12 Quellen: Daily Telegraph, Der Spiegel, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Observer, Süddeutsche Zeitung, USA Today</p>
+      <p class="biweekly-topic-text">Die Berichterstattung begann am 10. Dezember mit Alarm über Ulrich Siegmunds Wahl zum Ministerpräsidenten Sachsen-Anhalts, von Süddeutscher Zeitung und Der Spiegel als historischer Bruch mit Anklängen an 1933 gerahmt. In den folgenden Wochen verschob sich der Fokus von moralischer Empörung zu Verfahrensfragen und Enthüllungen: Am 19. Dezember berichteten Frankfurter Allgemeine Zeitung und Süddeutsche Zeitung nüchtern über eine Bundesrats-Arbeitsgruppe zum Parteiverbot, während Die Welt am 15. und 23. Dezember die neonazistische Vergangenheit von Kabinettsmitgliedern wie Laurens Nothdurft aufdeckte, was die anfänglichen Befürchtungen eher bestätigte als abschwächte. Dabei blieben deutsche Medien zwischen Alarm und Skepsis gegenüber einem Verbot gespalten (Neue Zürcher Zeitung, Die Welt), während The Guardian und Der Spiegel durchgehend kritisch blieben und die AfD mit russischen Interessen verknüpften.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8822">10.12</a><a class="daily-link" href="report_2026-12-10_de.html#section-8887">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8919">11.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8922">11.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8981">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9077">12.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9133">12.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9163">12.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9207">13.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9271">14.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9279">14.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9388">15.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9476">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9479">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9546">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9586">17.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9594">17.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9648">17.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9660">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9695">18.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9707">18.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9760">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9869">19.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9872">19.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9874">19.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10197">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Die Fed gegen Trump: Vom Zinsstreit zum persönlichen Druckmittel</h2>
+      <p class="biweekly-topic-byline">7 von 14 Tagen · 12 Quellen: Daily Telegraph, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Observer, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von institutioneller Bestätigung zu wachsender Alarmstimmung. Am 10./11. Dezember feierten The Daily Telegraph und Die Welt Fed-Chef Kevin Warshs Zinserhöhungen als Beweis dafür, dass die Fed Trumps Druckkampagne standgehalten habe. Bis zum 14./15. Dezember verschob sich der Fokus auf gezielten rechtlichen Druck: The Washington Post sprach von einem &quot;Hinterhalt&quot; gegen Gouverneurin Lisa Cook, während die Los Angeles Times feststellte, dass das Weiße Haus kein aktives Strafverfahren gegen sie einräumte. Am 18. Dezember berichtete The Economist über eine Vorladung Powells selbst. Durchgehend wählte The Washington Post die kritischste, alarmierteste Tonlage gegenüber nüchterneren Faktenberichten andernorts.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8824">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8939">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9098">12.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9243">13.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9315">14.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9419">15.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9716">18.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Nvidias Chip-Schmuggel-Skandal und die Exportkontrollen gegenüber China</h2>
+      <p class="biweekly-topic-byline">11 von 14 Tagen · 12 Quellen: Daily Telegraph, Der Spiegel, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von einem Compliance-Skandal, verspäteten Meldungen, Anklagen, Vollzugslücken, zu einer persönlichen politischen Krise, die Trump und Nvidia-Chef Jensen Huang direkt belastete, und schließlich zu einem umfassenden Exportgesetz, das transatlantische Spannungen auslöste. Am 10. und 11. Dezember standen Nvidias Offenlegungen, die Megaspeed-Anklagen und Schmuggelrouten über Südostasien im Mittelpunkt (Neue Zürcher Zeitung, Die Welt). Bis zum 17. und 20. Dezember rückte die investigative Serie der Washington Post Bevorzugung im Handelsministerium und Huangs Beziehung zu einer mutmaßlichen chinesischen Spionin in den Vordergrund. Vom 21. bis 23. Dezember verschob die fast einstimmige Verabschiedung des &quot;Lex Nvidia&quot; genannten Exportgesetzes den Fokus auf europäische Empörung über dessen extraterritoriale Reichweite, dokumentiert von Frankfurter Allgemeine Zeitung und Neue Zürcher Zeitung, ein Aspekt, der in der früheren, engeren Unternehmensberichterstattung fehlte.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8828">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8908">11.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8941">11.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8948">11.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8989">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9085">12.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9214">13.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9258">14.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9599">17.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9669">17.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9867">19.12</a><a class="daily-link" href="report_2026-12-20_de.html#section-9976">20.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-10012">21.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10122">22.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10148">22.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10165">22.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10192">23.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10266">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Russland-Ukraine-Krieg: von Geländegewinnen zu brüchiger Diplomatie</h2>
+      <p class="biweekly-topic-byline">13 von 14 Tagen · 11 Quellen: Daily Telegraph, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung verschob sich von anfänglicher Skepsis gegenüber russischen Geländegewinnen und der Betonung enormer Verluste (10. Dezember, Los Angeles Times gegenüber Neue Zürcher Zeitung) hin zu einer zunehmend angespannten diplomatischen und innenpolitischen Erzählung. Bereits am 13. Dezember äußerte George F. Will in seiner Kolumne für The Washington Post scharfe Kritik an der Aufrichtigkeit des amerikanischen Engagements und griff Kushner und Witkoff an. Gegen Ende Dezember rückten konkrete ukrainische Erfolge in den Vordergrund, etwa die wiederholten Angriffe auf die Kertsch-Brücke (22. Dezember, fünf Zeitungen) und die FP-7-Raketenankündigung, begleitet vom Rivalitätsstreit zwischen Selenskyj und Saluschnyj. Damit verlagerte sich der Fokus von der militärischen Glaubwürdigkeit Russlands hin zu Ukraines politischer Zukunft und der Zerbrechlichkeit der Diplomatie. Auffällig bleibt der Unterschied: The Daily Telegraph feierte wiederholt ukrainischen technischen Erfindergeist, während deutschsprachige Blätter beständig vor schwindender öffentlicher Unterstützung und mangelnder Nato-Bereitschaft warnten.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8882">10.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9078">12.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9213">13.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9270">14.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9327">14.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9360">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9399">15.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9485">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9486">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9579">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9779">18.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9834">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9854">19.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9857">19.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9861">19.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9897">19.12</a><a class="daily-link" href="report_2026-12-20_de.html#section-9944">20.12</a><a class="daily-link" href="report_2026-12-20_de.html#section-9980">20.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-9990">21.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-9997">21.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10062">22.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10064">22.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10087">22.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10184">23.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10190">23.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10191">23.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10206">23.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10212">23.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10244">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Burnhams Zehnjahresplan und der Streit um seine Reichweite</h2>
+      <p class="biweekly-topic-byline">7 von 14 Tagen · 11 Quellen: Daily Telegraph, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Kernaussage: Die Berichterstattung verschob sich von enger wirtschaftlicher Skepsis hin zu einem breiteren Verfassungskonflikt. Am 11. Dezember kritisierten The Guardian (Elliott) und The Daily Telegraph den Plan als ambitionslos. Mit der vollständigen Vorstellung des Plans und der Abschaffung des House of Lords am 18./19. Dezember weitete sich die Debatte deutlich aus: Frankfurter Allgemeine Zeitung und The Guardian berichteten über den Konflikt mit dem Königshaus, während Neue Zürcher Zeitung und The Daily Telegraph (20. Dezember) erneut die fehlende Finanzierung und Strategie bemängelten. Britische Quellen, vor allem The Daily Telegraph, rahmten den Plan ideologisch und riskant, deutschsprachige Quellen eher als konzeptlosen Aktionismus.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-11_de.html#section-8904">11.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8965">11.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-9017">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9118">12.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9224">13.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9262">14.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9682">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9898">19.12</a><a class="daily-link" href="report_2026-12-20_de.html#section-9950">20.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">G20-Gipfel in Miami: Trumps Selbstinszenierung, Putins Videoauftritt und die Ausgeschlossenen</h2>
+      <p class="biweekly-topic-byline">8 von 14 Tagen · 10 Quellen: Daily Telegraph, Die Welt, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung verschob sich von anfänglichen Fragen zu Teilnahme und Ausschluss (China gegenüber Südafrika, 12. Dezember) hin zu einer dominanten Erzählung über Trumps Selbstinszenierung und Interessenkonflikte als Gastgeber, begleitet von geschlossener europäischer Kritik an Putin. Vom 16. bis 17. Dezember beschrieben The Washington Post, The Guardian und die Neue Zürcher Zeitung den Gipfel übereinstimmend als Trumps &quot;Show&quot; mit prorussischer Schlagseite, während deutsche Zeitungen (Die Welt, Süddeutsche Zeitung, Frankfurter Allgemeine Zeitung) Kanzler Merz&#x27; Konfrontation mit Lawrow zur gefeierten Gegenerzählung erhoben. Am 19. Dezember spitzte Fareed Zakaria in The Washington Post dies weiter zu: Der Gipfel offenbare eine beschleunigte &quot;postamerikanische Welt&quot;, in der Staaten wie Kanada still alternative Partnerschaften schmiedeten.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-12_de.html#section-9134">12.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9212">13.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9259">14.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9349">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9356">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9361">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9415">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9474">15.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9482">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9503">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9504">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9530">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9568">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9575">17.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9662">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9763">18.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9797">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9941">19.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">KI-gestützte autonome Waffensysteme im Krieg</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 10 Quellen: Daily Telegraph, Die Welt, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung entwickelte sich von abstrakten ethischen Warnungen hin zu konkreten, zugespitzten Vorwürfen über den tatsächlichen Einsatz. Am 12. Dezember warnte die Süddeutsche Zeitung, die Welt sei &quot;gefährlich nah daran, eine moralische rote Linie zu überschreiten&quot;, und am 15. Dezember beschrieb Die Welt eine &quot;battlefield singularity&quot;, in der menschliche Kontrolle in Gaza, der Ukraine und bei US-Einsätzen zur bloßen Formsache verkommt. Bis zum 18. Dezember verdichtete sich dies bei The Guardian zu einem direkten Vorwurf: Ein Dokumentarfilm legt nahe, der israelische Geheimdienst habe die Zielerfassung in Gaza faktisch an KI ausgelagert, entgegen der offiziellen Darstellung menschlicher Kontrolle. Jeder Beitrag stammte von nur einer einzigen Quelle, ohne widersprechende Einordnung.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-12_de.html#section-9172">12.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9352">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9371">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9393">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9405">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9442">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9450">15.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9495">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9496">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9498">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9499">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9516">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9522">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9599">17.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9605">17.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9610">17.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9670">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9792">18.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Die Epstein-Akten: Vom Palastskandal zur politischen Krise Trumps</h2>
+      <p class="biweekly-topic-byline">9 von 14 Tagen · 10 Quellen: Daily Telegraph, Die Welt, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung verschob sich von einem royalen Einzelskandal hin zu einer Darstellung der Affäre als definierende politische Krise Trumps selbst. Frühe Beiträge (The Daily Telegraph, 13. Dezember; The Guardian, 14. Dezember) konzentrierten sich auf Prinz Andrew, die Polizeiermittlungen zu Virginia Giuffres Vorwürfen und die Nordkorea-Kontakte seines Bankiers. Nachdem der Kongress Trumps Veto am 18. Dezember überstimmt hatte, erklärten deutschsprachige Zeitungen am 19. Dezember, Frankfurter Allgemeine Zeitung, Neue Zürcher Zeitung, Süddeutsche Zeitung, dies zum Ende seiner &quot;quasi-autoritären&quot; Herrschaft über die Republikaner. Am 20. und 21. Dezember beschrieben The Washington Post und Frankfurter Allgemeine Zeitung eine strukturelle Schwächung der Präsidentenmacht und der Unabhängigkeit des Justizministeriums. Der klarste Unterschied: Die deutschsprachige Presse betonte den Zusammenbruch institutioneller Kontrolle, während amerikanische Medien, vor allem The Washington Post, den persönlichen Imageschaden für einen auf Siege fixierten Präsidenten hervorhoben.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-13_de.html#section-9204">13.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9298">14.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9514">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9671">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9833">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9848">19.12</a><a class="daily-link" href="report_2026-12-20_de.html#section-9977">20.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-10024">21.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10095">22.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Frankreichs Präsidentschaftswahl: von Philippe zum Aufstieg Lisnards</h2>
+      <p class="biweekly-topic-byline">8 von 14 Tagen · 9 Quellen: Daily Telegraph, Der Spiegel, Die Welt, Economist, Frankfurter Allgemeine Zeitung, Guardian, Neue Zürcher Zeitung, Süddeutsche Zeitung, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung verschob sich deutlich von der Konfrontation Philippe gegen Le Pen hin zu einer Geschichte, die vom überraschenden Aufstieg des Cannes-Bürgermeisters David Lisnard dominiert wird. Anfang der Periode (10. bis 11. Dezember) standen Le Pens Hebelwirkung über den Haushalt und, in Interviews des Der Spiegel, Édouard Philippe als proeuropäischer Hauptherausforderer im Zentrum, während The Economist vor den Gefahren einer Präsidentschaft Le Pens warnte. Bis zum 14. und 18. Dezember verfolgten The Daily Telegraph, The Guardian und The Washington Post stattdessen Lisnards Aufstieg und beschrieben ihn als thatcheristische Figur, die Le Pen Wähler abspenstig macht; am 22. Dezember meldete Die Welt, er liege im Rennen um den zweiten Stichwahlplatz fast gleichauf mit Mélenchon, während Le Pen weiter führt. Dabei blieb ein klarer Unterschied bestehen: Frankfurter Allgemeine Zeitung sah in Lisnard eine substanzielle ideologische Alternative, Süddeutsche Zeitung bezweifelte, ob sein Aufstieg mehr als eine virale Medienblase ist.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8886">10.12</a><a class="daily-link" href="report_2026-12-10_de.html#section-8896">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8920">11.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8924">11.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-9020">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9119">12.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9228">13.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9267">14.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9678">18.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9735">18.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10083">22.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10187">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Russische hybride Kriegsführung und Sabotage in Europa</h2>
+      <p class="biweekly-topic-byline">8 von 14 Tagen · 9 Quellen: Daily Telegraph, Die Welt, Frankfurter Allgemeine Zeitung, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von einer diffusen, eher theoretischen Beschreibung &quot;hybrider Kriegsführung&quot; (kulturelle Resilienz in Lettland am 12. Dezember, Cyberangriff auf ein britisches Kraftwerk am 15. Dezember) hin zu einer selbstbewussten, namentlichen Zuschreibung tödlicher Sabotageakte an den russischen Staat. Besonders deutlich zeigt sich dies an der serbischen Munitionsfabrik-Explosion: Am 17. Dezember widersprach Andreas Ernst in der Neue Zürcher Zeitung noch der Erzählung vom &quot;russischen Trojanischen Pferd&quot;, doch bis zum 21. und 23. Dezember berichteten Los Angeles Times und Frankfurter Allgemeine Zeitung über US-Geheimdiensthinweise auf den GRU, und Bundeskanzler Merz erklärte die russische Steuerung der Drohne für &quot;eindeutig&quot; erwiesen. Während Die Welt und Süddeutsche Zeitung düstere Vergleiche mit 1914 und &quot;Sarajevo-Situationen&quot; zogen, hielten The Guardian und The Daily Telegraph unterschiedlich strikt an Vorsicht gegenüber unbewiesenen Zuschreibungen fest.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-12_de.html#section-9155">12.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9358">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9372">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9378">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9411">15.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9477">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9483">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9502">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9583">17.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9592">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9681">18.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-9995">21.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-10002">21.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10071">22.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10074">22.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10091">22.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10129">22.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10134">22.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10195">23.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10218">23.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10235">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Vances „ökonomischer Patriotismus“ und die MAGA-Risse</h2>
+      <p class="biweekly-topic-byline">7 von 14 Tagen · 9 Quellen: Daily Telegraph, Die Welt, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von einer inhaltlichen Debatte über Vances Rede zu einem Protokoll persönlicher politischer Krise. Am 14. Dezember stritten Die Welt und The Daily Telegraph darüber, ob die Rede ein deutsch-diplomatischer Flashpoint oder eine US-Wirtschaftsgeschichte sei; bis zum 21./22. Dezember schilderten Frankfurter Allgemeine Zeitung, The Guardian, The Washington Post, Die Welt und Süddeutsche Zeitung Vance als ausgebuhte Figur bei Turning-Point-USA-Events, verknüpft mit Iran-Krieg, Benzinpreisen, Israel und Antisemitismus in MAGA, wobei The Washington Post dies als tiefen ideologischen Bruch deutete.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-14_de.html#section-9257">14.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9781">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9858">19.12</a><a class="daily-link" href="report_2026-12-20_de.html#section-9972">20.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-10007">21.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10068">22.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10273">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Nachfolgestreit an der UN-Spitze: Die Kandidatur der Emirate und ihr Scheitern</h2>
+      <p class="biweekly-topic-byline">8 von 14 Tagen · 8 Quellen: Daily Telegraph, Die Welt, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Neue Zürcher Zeitung, Süddeutsche Zeitung, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von einem engen politischen Streit über eine Kandidatin zu einer breiteren Erzählung institutioneller Krise. Am 11. Dezember stand britischer innenpolitischer Druck im Zentrum: The Guardian (vor allem durch Nesrine Malik) und The Daily Telegraph drängten Burnham, Lana Nusseibeh wegen der Verbindungen der Emirate zu den Rapid Support Forces im Sudan zu blockieren, gegen eine abweichende Stimme. Nach dem britischen Veto untersuchte The Daily Telegraph am 20. Dezember die diplomatischen Folgen für die Verbündeten, während The Guardian die Geschichte als britisch-emiratischen Bruch neu rahmte. Bis zum 18. bis 23. Dezember verlagerten Frankfurter Allgemeine Zeitung, Süddeutsche Zeitung und The Washington Post den Fokus ganz auf die Blockade des Sicherheitsrats und die Übergangsernennung von Catherine Pollard, wobei Süddeutsche Zeitung dies ausdrücklich als Symptom der Funktionsstörung der UN deutete.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-11_de.html#section-8909">11.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-9010">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9120">12.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9704">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9904">19.12</a><a class="daily-link" href="report_2026-12-20_de.html#section-9951">20.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-10056">21.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10120">22.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10202">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Japans rekordhoher Verteidigungsaufbau</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 8 Quellen: Die Welt, Economist, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Neue Zürcher Zeitung, Süddeutsche Zeitung, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung verschob sich von einer dringlichen Bedrohungsnarrative hin zu einer skeptischeren Sicht auf innenpolitische Motive. Am 12. Dezember stellte The Washington Post das 411-Milliarden-Dollar-Paket als reine Abschreckung gegenüber China, Russland und Nordkorea dar. Bis zum 18. Dezember deutete The Economist Takaichis Budget als enttäuschend klein um, da eine populistische Steuersenkung Vorrang gehabt habe, was ihre tatsächliche Regierungsmacht infrage stelle. Am 19. Dezember betonte allein The Washington Post amerikanischen Druck als treibenden Faktor, anders als die übrigen Quellen.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-12_de.html#section-9141">12.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9523">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9641">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9729">18.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9786">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9865">19.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9866">19.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Huthi-Angriffe auf Riad und die Eskalation zwischen Saudi-Arabien und Jemen</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 7 Quellen: Daily Telegraph, Economist, Frankfurter Allgemeine Zeitung, Guardian, Los Angeles Times, Observer, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung entwickelte sich von der Schilderung eines einzelnen Raketenangriffs auf Riad hin zu einer tieferen strukturellen Kritik an Saudi-Arabiens Verwundbarkeit. Am 10. und 11. Dezember standen bei The Daily Telegraph, The Guardian und Los Angeles Times der Angriff selbst und die iranisch-saudische Rivalität im Mittelpunkt; bis zum 18. Dezember argumentierte The Economist, die saudische Armee sei bewusst &quot;schwach konzipiert&quot;, und hinterfragte die Abwesenheit von Muhammad bin Salman, während Nesrine Malik in The Guardian den Imageschaden für Vision 2030 betonte. Bereits am 13. Dezember deutete The Observer diese Spaltung zwischen militärischer und wirtschaftlicher Rahmung an.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8813">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8937">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9101">12.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9233">13.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9736">18.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Venezuela nach Maduro: von Glez&#x27; Rückkehr zur Frage, wer wirklich profitiert</h2>
+      <p class="biweekly-topic-byline">6 von 14 Tagen · 7 Quellen: Daily Telegraph, Economist, Frankfurter Allgemeine Zeitung, Guardian, Los Angeles Times, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von der anfänglichen Deutung von Edmundo Glez&#x27; Rückkehr und Maduros Sturz als diplomatischem, symbolischem Befreiungsschlag (The Economist, The Guardian, 11. Dezember) hin zu wachsender Ernüchterung. Bis zum 16. und 21. Dezember beschreiben The Guardian und die Frankfurter Allgemeine Zeitung Washington als faktischen Machthaber Venezuelas, der mit Resten des alten Regimes einen Deal um Ölzugang schließt, während The Washington Post am 21. Dezember zeigt, wie bewaffnete Gruppen den Goldbergbau übernehmen. Aus dem gefeierten Regimewechsel wird so ein zynisches Machtarrangement mit Chaos an der Basis.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-11_de.html#section-8941">11.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9492">16.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9714">18.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9828">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9883">19.12</a><a class="daily-link" href="report_2026-12-20_de.html#section-9955">20.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-10008">21.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Irans Energie und Wirtschaftskrise unter US-Sanktionen und Seeblockade</h2>
+      <p class="biweekly-topic-byline">7 von 14 Tagen · 6 Quellen: Daily Telegraph, Economist, Frankfurter Allgemeine Zeitung, Guardian, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung verschob sich von unmittelbaren Energieengpässen hin zu einer Analyse, wie der anhaltende Sanktionsdruck Irans Politik und regionale Haltung destabilisiert. Am 10. Dezember rahmten The Guardian und The Washington Post die Treibstoffknappheit als Beweis wirksamen US-Drucks, doch am 15. Dezember verknüpfte The Daily Telegraph die Wirtschaftskrise mit einem Amtsenthebungsversuch gegen Präsident Pezeshkian, und USA Today warnte am 19. Dezember vor möglichen Unruhen durch Fabrikschließungen. Am 20. Dezember zeigte The Washington Post eskalierende iranische Angriffe im Golf trotz Blockade, was amerikanische Siegesrhetorik unterminierte.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8815">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8936">11.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8978">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9125">12.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9407">15.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9527">16.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9528">16.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9879">19.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9880">19.12</a><a class="daily-link" href="report_2026-12-20_de.html#section-9979">20.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Tödlicher U-Bahn-Angriff in New York und die Reaktion der asiatisch-amerikanischen Gemeinschaft</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 6 Quellen: Daily Telegraph, Frankfurter Allgemeine Zeitung, Los Angeles Times, Neue Zürcher Zeitung, Süddeutsche Zeitung, USA Today</p>
+      <p class="biweekly-topic-text">Die Berichterstattung verschob sich von einer diplomatisch-sicherheitspolitischen Einordnung hin zu einer tieferen Auseinandersetzung mit asiatisch-amerikanischer Identität und Stereotypen. Am 10. Dezember betonte The Daily Telegraph die U-Bahn-Sicherheit, während Neue Zürcher Zeitung die diplomatischen Folgen zwischen den USA und China hervorhob. Bis zum 18. Dezember rückten Neue Zürcher Zeitung und USA Today die politische Mobilisierung der chinesisch-amerikanischen Gemeinschaft sowie, in Andrew Lams Kolumne, eine grundsätzliche Reflexion über Stereotype der &quot;stillen Minderheit&quot; in den Vordergrund. Durchgehend betteten europäische Zeitungen das Ereignis in internationale Zusammenhänge ein, während amerikanische Stimmen zunehmend selbstkritisch über eigene Vorurteile schrieben.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8848">10.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9160">12.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9249">13.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9280">14.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9803">18.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Deutschlands Aufrüstung und Europas Sicherheitszukunft: Von internen Reibungen zur Frage der Eigenständigkeit</h2>
+      <p class="biweekly-topic-byline">6 von 14 Tagen · 6 Quellen: Daily Telegraph, Der Spiegel, Die Welt, Frankfurter Allgemeine Zeitung, Neue Zürcher Zeitung, Süddeutsche Zeitung</p>
+      <p class="biweekly-topic-text">Die Berichterstattung verlagerte sich von kleinteiligen deutschen Verteidigungsstreitigkeiten hin zu einer grundsätzlichen europäischen Abhängigkeitsdebatte. Am 10./11. Dezember dominierten in Die Welt und der Frankfurter Allgemeine Zeitung koalitionsinterne Konflikte um Rüstungsbeschaffung und Pistorius&#x27; Bundeswehrreform. Bis zum 15. Dezember weitete die Neue Zürcher Zeitung den Blick: Blom und Krastev beschrieben Europa als &quot;digitale Kolonie&quot; Amerikas und Russlands, die &quot;erwachsen werden&quot; müsse, während Cohen vor gefährlichen pro-russischen Sympathien in Washington warnte, ein Wandel von deutscher Detailpolitik zur Frage transatlantischer Verlässlichkeit.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8899">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8946">11.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8993">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9076">12.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9453">15.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9484">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9580">17.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9585">17.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Britische und europäische Abwehrbereitschaft gegen russische Cyber- und Sabotagebedrohungen</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 6 Quellen: Daily Telegraph, Die Welt, Frankfurter Allgemeine Zeitung, Guardian, Süddeutsche Zeitung, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung entwickelte sich von vereinzelten, teils augenzwinkernden Warnungen zu einem Bild anhaltender, europaweiter russischer Aggression. Am 11. Dezember standen The Daily Telegraphs Brieftauben-Anekdote und der Bericht der Frankfurter Allgemeinen Zeitung über Desinformation in Berlin noch isoliert da; bis zum 22. Dezember ordneten The Daily Telegraph, Frankfurter Allgemeine Zeitung und The Washington Post polnische Brandstiftungsfestnahmen in rund 120 russische Sabotagevorfälle seit 2022 ein, während The Guardian am 15. Dezember britische Kriegspläne gegen einen möglichen russischen Angriff bis 2030 meldete. Ein Kommentar der Frankfurter Allgemeinen Zeitung ging am weitesten und erklärte Russlands Krieg bereits für illegal über die Ukraine hinaus ausgeweitet.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-11_de.html#section-8910">11.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8920">11.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9217">13.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9422">15.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10070">22.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10096">22.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10196">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Gazas humanitäre Krise: von Überschwemmungen zu tödlicher Kälte</h2>
+      <p class="biweekly-topic-byline">6 von 14 Tagen · 6 Quellen: Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian, Los Angeles Times, Observer, USA Today</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von einer institutionell gemeldeten Materialkatastrophe zu scharf kritischen, menschenzentrierten Berichten über konkrete Todesfälle, mit wachsender Schuldzuweisung an Israel. Am 11. Dezember berichtete The Guardian nüchtern über rund 103.600 überflutete Zelte; bis zum 22. und 23. Dezember dokumentierte Graham-Harrison im Guardian den Kältetod eines Säuglings und später fünf weiterer Kinder, explizit verknüpft mit israelischen Restriktionen trotz Waffenstillstandsversprechen. USA Today hingegen rahmte Gaza durchweg über Regierungsfragen und Diplomatie statt über unmittelbares humanitäres Leid.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-11_de.html#section-8999">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9123">12.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9208">13.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9862">19.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10100">22.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10123">22.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10228">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Die Debatte über ein AfD-Verbot</h2>
+      <p class="biweekly-topic-byline">6 von 14 Tagen · 6 Quellen: Daily Telegraph, Der Spiegel, Die Welt, Frankfurter Allgemeine Zeitung, Neue Zürcher Zeitung, Süddeutsche Zeitung</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von einer abstrakten juristisch-intellektuellen Debatte zu einer offenen, erbitterten Koalitionskrise. Am 14. Dezember erörterten Die Welt und die Süddeutsche Zeitung die Verbotsfrage noch auf theoretischer Distanz, zwischen entschiedenem politischem Urteil und historischer Reflexion. Bis zum 23. Dezember berichten dieselben Blätter sowie die Frankfurter Allgemeine Zeitung von einem handfesten Bruch: Kanzler Merz verweigert eine Bund-Länder-Arbeitsgruppe, wird für &quot;Weihnachtszwist&quot; kritisiert und muss sich selbst bei Die Welt Kritik an seinem Vorwurf der &quot;ethnischen Säuberung&quot; gegen die AfD gefallen lassen. Während Die Welt den Bund-Länder-Streit betont, diskutieren Süddeutsche Zeitung und Frankfurter Allgemeine Zeitung, ob scharfe Rhetorik gegen die AfD berechtigte Wachsamkeit oder Übertreibung ist.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-14_de.html#section-9271">14.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9387">15.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9697">18.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-9999">21.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10081">22.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10203">23.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10227">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Kanadas neue Außenpolitik (&quot;North Star&quot;) und der neue Geheimdienst</h2>
+      <p class="biweekly-topic-byline">9 von 14 Tagen · 5 Quellen: Globe and Mail, Guardian, Los Angeles Times, Neue Zürcher Zeitung, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von einer pragmatischen, wirtschaftlich gerahmten Lesart der &quot;North Star&quot;-Strategie hin zu einer schärferen Debatte über deren moralische und demokratische Kosten. Am 10. Dezember stellte The Globe and Mail das Dokument vor allem als Streben nach &quot;strategischer Autonomie&quot; dar, vermerkte aber bereits Expertenkritik an der weicheren China-Sprache. Bis zum 14. und 16. Dezember eskalierten Kommentare und Leserbriefe in derselben Zeitung zu Vorwürfen eines &quot;moralischen Ausverkaufs&quot; und einer Warnung vor einem &quot;schlafwandelnden&quot; Abgleiten in einen Überwachungsstaat. Am 19. Dezember blieb die Spaltung bestehen: ein Leserbrief lobte Carneys &quot;wertebasierten Realismus&quot;, während eine Kolumne zu emotionaler Distanz gegenüber Trumps Provokationen riet. The Guardian berichtete über den neuen Geheimdienst durchgehend wohlwollender als die kanadische Presse selbst.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8843">10.12</a><a class="daily-link" href="report_2026-12-10_de.html#section-8846">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8988">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9112">12.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9164">12.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9289">14.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9403">15.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9510">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9603">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9780">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9940">19.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Von Invasionsängsten zum wirtschaftlichen Kollaps: die Konfrontation zwischen den USA und Kuba</h2>
+      <p class="biweekly-topic-byline">8 von 14 Tagen · 5 Quellen: Daily Telegraph, Los Angeles Times, Neue Zürcher Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung verschob sich von spekulativen Ängsten vor einem US-Militärschlag hin zu konkreter Dokumentation wirtschaftlichen Kollapses und menschlicher Not. Frühe Beiträge (10. und 13. Dezember) der Neue Zürcher Zeitung und The Daily Telegraph kreisten um Invasionsrhetorik, Vergleiche mit der Schweinebucht und Exildrohungen samt Havannas empörter Zurückweisung. Bis zum 17. und 19. Dezember schilderten eine mehrteilige Recherche von USA Today und Berichte der The Washington Post stattdessen eine greifbare Druckkampagne: Ölembargo, kollabierendes Stromnetz, Medikamenten und Dialysemangel, während kubanische Vertreter von &quot;Erpressung&quot; sprachen. Am 20. Dezember griff The Daily Telegraph die militärische Bedrohung erneut auf, nun gestützt auf gemeldete Truppenbewegungen nahe Guantanamo statt bloßer Spekulation. Amerikanische Quellen betonten durchweg das wirtschaftliche Leid, europäische eher die militärisch-historische Dimension.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8891">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-9043">11.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9209">13.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9547">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9649">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9824">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9909">19.12</a><a class="daily-link" href="report_2026-12-20_de.html#section-9958">20.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Die BBC-Finanzierungsreform und der Streit um ihre Legitimität</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 5 Quellen: Daily Telegraph, Frankfurter Allgemeine Zeitung, Guardian, Observer, Süddeutsche Zeitung</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von einer engen Kritik an einem einzelnen Finanzierungsmodell zu einer grundsätzlichen Debatte über die Legitimität, Souveränität und sogar den Standort der BBC. Am 11. Dezember verurteilte The Daily Telegraph den Vorschlag einer Finanzierung über die Council Tax als verschleierte Steuererhöhung, während dieselbe Zeitung am 15. Dezember das Argument des BBC-Vorsitzenden wiedergab, universelle Finanzierung sei gegen amerikanische und chinesische Medienkonzerne unverzichtbar. Bis zum 17. Dezember, mit der bestätigten Pauschalgebühr, zeigte sich ein Riss: Frankfurter Allgemeine Zeitung und Süddeutsche Zeitung berichteten nüchterner über die politisch-juristische Krise, während The Guardian zwischen kritischer Berichterstattung und David Blunketts leidenschaftlicher Verteidigung der Rundfunkgebühr als Frage nationaler Souveränität schwankte.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-11_de.html#section-8904">11.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9236">13.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9384">15.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9587">17.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10236">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Belgische Regierungskrise</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 5 Quellen: Die Welt, Frankfurter Allgemeine Zeitung, Los Angeles Times, Neue Zürcher Zeitung, Süddeutsche Zeitung</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von nüchterner Schilderung des Regierungssturzes hin zu tieferer Reflexion über eine anhaltende institutionelle Lähmung. Am 13. und 14. Dezember berichteten Die Welt, Süddeutsche Zeitung und Los Angeles Times über De Wevers Rücktritt wegen des Sparpakets, wobei die Los Angeles Times zusätzlich Straßenproteste thematisierte. Bis zum 17. und 22. Dezember wurde der Ton in Frankfurter Allgemeine Zeitung und Süddeutsche Zeitung deutlich deutender: Eine formal zurückgetretene, aber weiterregierende Regierung erscheint als &quot;surreal&quot;, verwurzelt im tiefen Graben zwischen Flandern und Wallonien, ohne Lösung in Sicht.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-13_de.html#section-9216">13.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9290">14.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9386">15.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9633">17.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10149">22.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Cybersicherheitspolitik angesichts KI-gestützter Bedrohungen</h2>
+      <p class="biweekly-topic-byline">6 von 14 Tagen · 5 Quellen: Globe and Mail, Neue Zürcher Zeitung, Süddeutsche Zeitung, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung entwickelte sich von abstrakten politischen Warnungen hin zu konkreten, länderspezifischen Krisen mit stetig wachsendem Bedrohungsrahmen. Am 14. Dezember thematisierten The Washington Post und Neue Zürcher Zeitung US-Gesetzeslücken sowie Angriffe auf australische Firmen, doch bis zum 23. Dezember dominierte The Globe and Mail mit fünf kanadischen Perspektiven, von Carneys Warnungen bis zu &quot;harvest now, decrypt later&quot;-Quantenrisiken, während The Washington Post separat vor KI-Gefahren für nukleare Kommandosysteme warnte. Aus einem technischen IT-Thema wurde so eine systemische, finanzielle und geopolitische Bedrohung.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-14_de.html#section-9320">14.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9768">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9919">19.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-10053">21.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10116">22.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10239">23.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10269">23.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10276">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Risse in Melonis Koalition und die Formierung rechter Bündnisse in Europa</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 4 Quellen: Daily Telegraph, Frankfurter Allgemeine Zeitung, Globe and Mail, Guardian</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von einem engen italienischen Koalitionsstreit zu einer breiteren, zunehmend kritischen Analyse eines sich formierenden europäischen Rechtsblocks. Am 10. Dezember beschrieb The Daily Telegraph nur einen Riss in Melonis Koalition wegen Tajanis Warnung vor Le Pen. Bis zum 12. Dezember schilderten Frankfurter Allgemeine Zeitung und The Globe and Mail gezielten Bündnisaufbau zwischen Meloni, Le Pen und Abascal, während The Guardian interne Brüche und historische Schatten betonte. Bis zum 22. Dezember drehte Frankfurter Allgemeine Zeitung &quot;Make Europe Great Again&quot; zu &quot;make Europe Weak again&quot; und zeichnete den Rechtsruck als Gefahr, die Europa gegenüber den USA, China und Russland schwächt.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8830">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8984">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9090">12.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9277">14.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10092">22.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Europas Streben nach unabhängiger bemannter Raumfahrt</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 4 Quellen: Frankfurter Allgemeine Zeitung, Guardian, Neue Zürcher Zeitung, Süddeutsche Zeitung</p>
+      <p class="biweekly-topic-text">Die Berichterstattung entwickelte sich von einem diskutierten Vorschlag zu einer beschlossenen Politik mit industriellen Folgen. Am 10. Dezember beschrieb die Frankfurter Allgemeine Zeitung noch eine rund zehn Milliarden Euro teure Initiative in der Debatte; bis zum 16./17. Dezember meldeten The Guardian und die Süddeutsche Zeitung, die europäischen Staaten hätten ein zehnjähriges bemanntes Raumfahrtprogramm tatsächlich finanziert, um die Abhängigkeit von der NASA zu verringern. Am 18. Dezember weitete sich das Thema auf die Industriepolitik aus, als die Neue Zürcher Zeitung Iceyes Übernahmeangebot für Avio als marktwirtschaftliche Antwort beschrieb, während die Frankfurter Allgemeine Zeitung weiterhin die strategische Grundsatzebene betonte.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8840">10.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9438">15.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9533">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9595">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9832">18.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Internationale Reaktion auf den Ebola-Ausbruch im Kongo</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 4 Quellen: Economist, Globe and Mail, Los Angeles Times, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung verschob sich von der Forderung, lokale Medien gegen Falschinformationen zu finanzieren, hin zu einer sicherheitszentrierten Deutung, in der der Konflikt, nicht fehlende Ressourcen, als Haupthindernis der Eindämmung gilt. Während The Globe and Mail am 10. Dezember Medienförderung forderte, konzentrieren sich The Washington Post und Los Angeles Times am 19. und 21. Dezember ganz auf WHO-Chef Tedros&#x27; Appelle für einen humanitären Waffenstillstand, mit seinem Zitat &quot;die beste Medizin ist Frieden&quot;. Da täglich nur je eine Quelle berichtete, lässt sich kein Deutungsunterschied zwischen Quellen feststellen.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8850">10.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9139">12.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9721">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9929">19.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-10031">21.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Die Demokraten und ihr Ausblick auf 2028</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 4 Quellen: Guardian, Los Angeles Times, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung entwickelte sich von einer engen Analyse der Sitzverteilung im Senat hin zu einer breiteren Erzählung über eine politische Neuordnung und das heraufziehende Präsidentschaftsrennen 2028. Am 10. Dezember untersuchte Henry Olsen in The Washington Post den Weg der Demokraten zu einer filibustersicheren Mehrheit, während Susan Page in USA Today am 15. Dezember die Ergebnisse von 2026 als historischen Bruch der republikanischen Vorherrschaft im Süden deutete. Bis zum 17. Dezember ging es bereits um die Frage, welcher Demokrat 2028 antreten sollte, sowie um eine Einschätzung republikanischer Bewerber, ein Zeichen für die Verschiebung von institutionellen Details zu Personen- und Identitätsfragen.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8894">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8996">11.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9445">15.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9630">17.12</a><a class="daily-link" href="report_2026-12-20_de.html#section-9985">20.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Grenzeskalation Pakistan-Afghanistan und der Angriff auf die Reko-Diq-Mine</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 4 Quellen: Economist, Frankfurter Allgemeine Zeitung, Globe and Mail, Los Angeles Times</p>
+      <p class="biweekly-topic-text">Die Berichterstattung verschob sich von einer militärischen Eskalation hin zu einer ressourcengeopolitischen Erzählung. Am 11. und 18. Dezember schilderte allein The Economist die Kette vom Anschlag auf die Mine in Belutschistan über pakistanische Luftangriffe bis zur afghanischen Vergeltung als schwerste Konfrontation beider Länder seit Jahren. Am 19. und 23. Dezember rückten The Globe and Mail und die Frankfurter Allgemeine Zeitung stattdessen die Reko-Diq-Mine selbst in den Mittelpunkt, einmal als neokoloniale kanadische Rohstoffpolitik, einmal als gefährdete US-pakistanische Ressourcenpartnerschaft samt indischer Verwicklungsvorwürfe. Jeder Tag stützte sich auf nur eine Quelle, ohne konkurrierende Deutung.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-11_de.html#section-8968">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9135">12.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9719">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9890">19.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10208">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Transparenz über die Kosten des Iran-Kriegs und der Streit um das US-Verteidigungsgesetz</h2>
+      <p class="biweekly-topic-byline">7 von 14 Tagen · 4 Quellen: Frankfurter Allgemeine Zeitung, Los Angeles Times, USA Today, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung verschob sich von Forderungen nach parlamentarischer Kontrolle hin zu einem konkreten institutionellen Scheitern und gegenseitigen Schuldzuweisungen. Am 12. Dezember deckte The Washington Post Lücken zwischen offizieller Darstellung und Realität auf, etwa verschwiegene Verlustzahlen. Als der Senat am 21. Dezember erstmals seit 65 Jahren das Verteidigungsgesetz nicht verabschiedete, warfen USA Today und Los Angeles Times den Demokraten vor, Soldaten Sold und Ausrüstung zu verweigern, während The Washington Post Senator Sanders zitierte, wonach Wähler bei den Zwischenwahlen ein Kriegsende gefordert hätten. Bis zum 23. Dezember forderte die Los Angeles Times Anhörungen und historische Verantwortung des Präsidenten.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-12_de.html#section-9140">12.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9309">14.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9657">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9820">18.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-10058">21.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10154">22.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10248">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Streit um Nordsee-Ölpolitik spaltet Großbritannien</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 3 Quellen: Daily Telegraph, Guardian, Neue Zürcher Zeitung</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von einer ausgewogenen Schilderung eines innerparteilichen Labour-Streits zu einer scharf politisierten Anklage gegen die Regierungspolitik. Am 11. Dezember stellte die Neue Zürcher Zeitung die Rosebank-Entscheidung als ungelösten Konflikt innerhalb Labours dar; bis zum 15. und 17. Dezember machte The Daily Telegraph nach BPs Nordsee-Rückzug wiederholt Übergewinnsteuern und das Bohrverbot für den &quot;selbstverschuldeten&quot; Niedergang verantwortlich, während Nils Pratley im Guardian dies als normalen globalen Trend weg von erschöpften Förderfeldern einordnete. Der klarste Unterschied verläuft parteipolitisch: The Daily Telegraph beschuldigt durchgehend Labour, The Guardian sieht gewöhnliches Marktverhalten.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-11_de.html#section-9018">11.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9219">13.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9367">15.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9374">15.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9542">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9591">17.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Der britisch-europäische Brexit-Reset und seine Folgen</h2>
+      <p class="biweekly-topic-byline">5 von 14 Tagen · 2 Quellen: Daily Telegraph, Guardian</p>
+      <p class="biweekly-topic-text">Die Berichterstattung, ausschließlich in The Daily Telegraph, entwickelt sich von konkreten Ärgernissen zu einer grundsätzlichen Kritik. Am 10. und 11. Dezember werden einzelne Reibungspunkte, die erneute EU-Kontrolle über genbearbeitete Nutzpflanzen und ein Kennzeichnungsverbot des Wortes &quot;Bacon&quot; auf vegetarischen Snacks, als politische Peinlichkeiten für Labour dargestellt. Bis zum 18. Dezember deutet James Crisp dasselbe Bacon-Beispiel um: Großbritannien übernehme nun EU-Standards, ohne über deren Ausgestaltung mitzubestimmen, womit der &quot;Reset&quot; als strukturell unausgewogen erscheint statt als Reihe einzelner Pannen.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8814">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8916">11.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9452">15.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9589">17.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9619">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9683">18.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Britische Spannungen mit Spanien und Argentinien um Gibraltar und die Falklandinseln</h2>
+      <p class="biweekly-topic-byline">6 von 14 Tagen · 2 Quellen: Daily Telegraph, Guardian</p>
+      <p class="biweekly-topic-text">Die fast ausschließlich von The Daily Telegraph getragene Berichterstattung wandelte sich von nüchterner diplomatischer Berichterstattung über Gibraltar hin zu zersplitterten Meinungsbeiträgen zu den Falklandinseln. Am 10. und 15. Dezember wurde Gibraltar als scharfer bilateraler Streit mit der neuen spanischen Regierung gerahmt. Bis zum 22. Dezember verengte sich der Fokus auf die Falklandinseln, mit einer Kolumne, die bürokratische Nachlässigkeit angesichts argentinischer Drohungen anprangerte, und einem Leserbrief, der persönliche Freundschaft über politische Rhetorik stellte. Am 23. Dezember ergänzte The Guardian handfeste institutionelle Konsequenzen, ein möglicher britischer CPTPP-Veto gegen Argentinien, während Telegraph-Leserbriefe weiterhin das Wohlwollen zwischen den Bürgern betonten.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8827">10.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9395">15.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9684">18.12</a><a class="daily-link" href="report_2026-12-21_de.html#section-9996">21.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10067">22.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10188">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Die kanadisch-amerikanischen Handelsverhandlungen unter Trump</h2>
+      <p class="biweekly-topic-byline">7 von 14 Tagen · 2 Quellen: Globe and Mail, Washington Post</p>
+      <p class="biweekly-topic-text">Die Berichterstattung wandelte sich von einer kühl abgewogenen strategischen Frage zu einem Bild eines festgefahrenen, feindseligen Konflikts. Am 10. Dezember erwog Sulzenko in The Globe and Mail, ob Carney früh einen Deal fixieren oder auf einen freundlicheren Kongress warten solle; bis zum 16. und 18. Dezember berichtete dieselbe Zeitung über gescheiterte G20-Gespräche, Autozoll-Drohungen und Annexionsrhetorik, während Kolumnist Andrew Coyne forderte, Kanada solle jeden Deal verweigern und Trump schlicht aussitzen. Am 23. Dezember deutete The Washington Post den Streit als Beleg eines generellen Systemversagens in Trumps Handelspolitik, nicht als rein kanadisches Problem.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8854">10.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9102">12.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9111">12.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9144">12.12</a><a class="daily-link" href="report_2026-12-13_de.html#section-9252">13.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9530">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9605">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9770">18.12</a><a class="daily-link" href="report_2026-12-23_de.html#section-10240">23.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Modis Kanada-Besuch und die indisch-kanadische Annäherung</h2>
+      <p class="biweekly-topic-byline">6 von 14 Tagen · 2 Quellen: Daily Telegraph, Globe and Mail</p>
+      <p class="biweekly-topic-text">Die fast ausschließlich von The Globe and Mail stammende Berichterstattung wandelte sich von vielschichtiger Analyse zu enger, skeptischerer Kommentierung. Am 10. und 12. Dezember wurden wirtschaftlicher Nutzen, Modis innenpolitisches Kalkül und der Zorn der Sikh-Gemeinde über die Tötung Hardeep Singh Nijjars noch gegeneinander abgewogen. Bis zum 15. und 17. Dezember blieben nur kritische Einzelstimmen übrig: ein Leserbrief, der Premierminister Carney vorwarf, die Skepsis der Kanadier gegenüber Indien zu ignorieren, und eine Kolumne, die vor zu laxen Migrationsregeln im neuen Abkommen warnte.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-10_de.html#section-8858">10.12</a><a class="daily-link" href="report_2026-12-11_de.html#section-8990">11.12</a><a class="daily-link" href="report_2026-12-12_de.html#section-9103">12.12</a><a class="daily-link" href="report_2026-12-14_de.html#section-9338">14.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9396">15.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9611">17.12</a>
+      </div>
+    </article>
+    <article class="biweekly-topic">
+      <h2 class="biweekly-topic-title">Schweiz-EU-Beziehungen und das Ringen um Bilaterale III</h2>
+      <p class="biweekly-topic-byline">7 von 14 Tagen · 1 Quellen: Neue Zürcher Zeitung</p>
+      <p class="biweekly-topic-text">Die durchgehend von der Neue Zürcher Zeitung stammende Berichterstattung verschob sich von einer grundsätzlichen institutionellen Fragestellung hin zu einem schärferen politischen Streit um Einzelpunkte. Am 12. Dezember ging es noch darum, mit welcher EU die Schweiz bis 2028 überhaupt verhandle; bis zum 17. bis 19. Dezember standen konkrete Streitpunkte im Vordergrund, die Ablehnung des Stromabkommens durch den Ständerat, das Ständemehr beim Referendum und Tito Tettamantis Interviews, die eine institutionelle Bindung an Brüssel als Schande bezeichnen. Am 22. Dezember verteidigte Aussenminister Cassis Bilaterale III öffentlich als besser als das gescheiterte Rahmenabkommen. Dabei stehen neutrale Berichte und pointierte Meinungskolumnen auffällig nebeneinander.</p>
+      <div class="biweekly-daily-links">
+        <span class="biweekly-daily-links-label">In den Tagesberichten ansehen:</span>
+        <a class="daily-link" href="report_2026-12-12_de.html#section-9150">12.12</a><a class="daily-link" href="report_2026-12-15_de.html#section-9426">15.12</a><a class="daily-link" href="report_2026-12-16_de.html#section-9556">16.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9632">17.12</a><a class="daily-link" href="report_2026-12-17_de.html#section-9673">17.12</a><a class="daily-link" href="report_2026-12-18_de.html#section-9808">18.12</a><a class="daily-link" href="report_2026-12-19_de.html#section-9911">19.12</a><a class="daily-link" href="report_2026-12-22_de.html#section-10138">22.12</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-link" href="accessibility.html">Barrierefreiheitserklärung</a>
+    <a class="footer-link" href="terms.html">Nutzungsbedingungen</a>
+    <a class="footer-link" href="privacy.html">Datenschutzerklärung</a>
+  </footer>
+</body>
+</html>
