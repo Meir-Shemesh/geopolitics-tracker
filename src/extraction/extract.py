@@ -22,6 +22,7 @@ from src.common.db import (
     get_pending_extraction_files,
     init_db,
     insert_extracted_page,
+    is_lock_error,
     set_extraction_result,
 )
 
@@ -39,6 +40,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 # A file over the ceiling is skipped, stays 'pending', and is retried by the next run's extract.
 FILE_TIMEOUT_SECONDS = 2400
 RESULT_PREFIX = "RESULT "
+# How long the child's connection waits for another process to release the DB before an error is raised (sqlite3's default is 5 s).
+# The child holds one transaction for a whole file and only needs the lock for the final commit (2026-11-21: 'database is locked').
+EXTRACT_DB_BUSY_TIMEOUT_SECONDS = 60
 SKIP_LINE_PREFIX = "  SKIPPED (file timeout): "
 
 
@@ -81,7 +85,7 @@ def process_file(conn, file_row) -> tuple[int, int]:
     now = datetime.now(timezone.utc).isoformat()
     pages_failed = 0
     for page_number, (text, failed) in enumerate(pages, start=1):
-        insert_extracted_page(conn, file_row["id"], page_number, text, now)
+        insert_extracted_page(conn, file_row["id"], page_number, text, now, commit=False)   # one transaction per file, see db.py
         if failed:
             pages_failed += 1
 
@@ -113,6 +117,7 @@ def run_file_in_subprocess(file_id: int, timeout: float) -> dict:
 def run_single_file(file_id: int) -> int:
     """Child entry point (--file-id): extract one file, print a RESULT line, never raise."""
     conn = get_connection()
+    conn.execute(f"PRAGMA busy_timeout = {EXTRACT_DB_BUSY_TIMEOUT_SECONDS * 1000}")
     init_db(conn)
     row = conn.execute(
         "SELECT id, file_name, local_path FROM downloaded_files WHERE id = ?", (file_id,)
@@ -125,8 +130,21 @@ def run_single_file(file_id: int) -> int:
         result = {"status": "completed", "pages": pages, "pages_failed": failed,
                   "cpu_seconds": round(time.process_time(), 2)}
     except Exception as exc:
-        set_extraction_result(conn, file_id, "failed", str(exc))
-        result = {"status": "failed", "error": str(exc)}
+        # Whatever was inserted but not committed belongs to a file that did not finish: never commit it together with a status.
+        try:
+            conn.rollback()
+        except Exception:  # noqa: BLE001
+            pass
+        if is_lock_error(exc):
+            # A busy database says nothing about the file: leave it 'pending' (the next run tries it again) instead of marking it
+            # 'failed', which nothing retries, and report it to the parent as a clean RESULT line instead of crashing the child.
+            result = {"status": "failed", "error": f"database stayed locked, file left pending: {exc}"}
+        else:
+            try:
+                set_extraction_result(conn, file_id, "failed", str(exc))
+            except Exception as record_exc:  # noqa: BLE001 - the parent still gets the RESULT line below
+                print(f"could not record the failure in the DB: {record_exc!r}", file=sys.stderr, flush=True)
+            result = {"status": "failed", "error": str(exc)}
     conn.close()
     print(RESULT_PREFIX + json.dumps(result), flush=True)
     return 0

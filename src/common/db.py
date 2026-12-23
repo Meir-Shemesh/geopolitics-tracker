@@ -11,6 +11,7 @@ import os
 import re
 import sqlite3
 import sys
+import time
 from datetime import date as date_cls
 from datetime import datetime, timedelta, timezone, tzinfo
 from pathlib import Path
@@ -559,6 +560,32 @@ def get_pending_extraction_files(conn: sqlite3.Connection):
     return cursor.fetchall()
 
 
+def is_lock_error(exc: BaseException) -> bool:
+    """True for sqlite3's 'database is locked' / 'database table is locked' / 'database is busy' errors."""
+    if not isinstance(exc, sqlite3.OperationalError):
+        return False
+    text = str(exc).lower()
+    return "locked" in text or "busy" in text
+
+
+def commit_with_retry(conn: sqlite3.Connection, waits=(5, 15, 30), log=None, sleep=time.sleep) -> None:
+    """conn.commit(), tried again after each wait in `waits` (seconds) when the DB is locked by another process.
+
+    A failed COMMIT leaves the transaction open, so asking again is safe. Any other error, and a lock that is still there after
+    the last wait, is raised unchanged. `log(message)` is called before each wait (default: a line on stderr).
+    Added 2026-11-23 after the extract of The Daily Telegraph on 2026-11-21 failed with 'database is locked'."""
+    log = log or (lambda m: print(m, file=sys.stderr, flush=True))
+    for attempt, wait in enumerate((*waits, None), start=1):
+        try:
+            conn.commit()
+            return
+        except sqlite3.OperationalError as exc:
+            if not is_lock_error(exc) or wait is None:
+                raise
+            log(f"commit blocked ({exc}); attempt {attempt} of {len(waits) + 1}, waiting {wait} s")
+            sleep(wait)
+
+
 def set_extraction_result(
     conn: sqlite3.Connection,
     file_id: int,
@@ -569,7 +596,7 @@ def set_extraction_result(
         "UPDATE downloaded_files SET extraction_status = ?, extraction_error = ? WHERE id = ?",
         (status, error, file_id),
     )
-    conn.commit()
+    commit_with_retry(conn)
 
 
 def insert_extracted_page(
@@ -578,7 +605,10 @@ def insert_extracted_page(
     page_number: int,
     raw_text: str,
     extracted_at: str,
+    commit: bool = True,
 ) -> None:
+    """commit=False leaves the row in the caller's transaction (extract.py inserts every page of a file and commits once, with the
+    file's status, so a file that fails or is killed halfway leaves no partial rows - a rerun would hit UNIQUE(file_id, page_number))."""
     conn.execute(
         """
         INSERT INTO extracted_pages (file_id, page_number, raw_text, extracted_at)
@@ -586,7 +616,8 @@ def insert_extracted_page(
         """,
         (file_id, page_number, raw_text, extracted_at),
     )
-    conn.commit()
+    if commit:
+        conn.commit()
 
 
 def insert_api_batch(conn: sqlite3.Connection, batch_id: str, stage: str, model: str, request_ids: list[str]) -> None:
