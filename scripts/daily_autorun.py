@@ -741,7 +741,7 @@ def _run_day(today, log, fh, log_path) -> int:
                         f"screen.py will run its normal blanket pass.")
 
         if day_ok:
-            r = run_step(log, "extract", ["src.extraction.extract"])
+            r = run_step(log, "extract", ["src.extraction.extract"], kill_tree=True)   # a timeout must not leave a per-file child running and writing to the DB (2026-12-23)
             results["extract"] = r
             day_ok = r.ok
             for note in extract_skip_notes(r.stdout):
