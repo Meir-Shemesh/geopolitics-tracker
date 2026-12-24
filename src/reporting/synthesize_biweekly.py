@@ -226,6 +226,12 @@ def clear_checkpoints(start: str, end: str) -> int:
 # See PROJECT_LOG 4.80/4.82.
 BIWEEKLY_GROUPING_RATIO_THRESHOLD = 0.08
 
+# The second reduce attempt is skipped when the first one is only mildly over the threshold (threshold < ratio <= this value).
+# Calibration (biweekly_reduce_runs, 6 runs): every run that retried (12.11, 19.11, 26.11, 17.12) still ended at 8.7-10.7%, so a
+# retry never brought a mildly-over answer under 8%, and a retry costs ~$0.57 (150K input tokens). A genuinely bad first answer
+# (19.11: 97.5%, fixed by the retry) is far above this value and is still retried. 0 restores "retry whenever over 8%".
+BIWEEKLY_REDUCE_RETRY_MIN_RATIO = 0.12
+
 # Failure gate AFTER the one retry (added 2026-11-19; before it, only an empty or truncated answer stopped the run, so a final
 # grouping that dropped most sections would have been written and published). Above this (strictly) the reduce raises
 # ReduceFailedError, nothing is written, and the overnight wrapper counts the night as `failed`. Calibration: the two final
@@ -662,6 +668,22 @@ def save_reduce_rejected(end_date, rejected_attempt: int, used_attempt: int, rat
         print(f"    [reduce] could not save the rejected attempt: {exc!r}")
 
 
+def save_reduce_attempt(end_date, attempt: int, ratio: float, missing, duplicated) -> None:
+    """Keeps the raw answer of EVERY reduce attempt, with the exact missing/duplicated section ids, in
+    data/processed/review_flags/<end>.biweekly_reduce_attempt<N>.json (git-ignored). Diagnostic only: never raises."""
+    try:
+        record = next((r for r in REDUCE_ATTEMPTS if r["attempt"] == attempt), None)
+        if record is None or not end_date:
+            return
+        payload = {"period_end": end_date, "problem_ratio": ratio, "threshold": BIWEEKLY_GROUPING_RATIO_THRESHOLD,
+                   "missing_section_ids": sorted(missing), "duplicated_section_ids": sorted(duplicated), **record}
+        REVIEW_FLAGS_DIR.mkdir(parents=True, exist_ok=True)
+        (REVIEW_FLAGS_DIR / f"{end_date}.biweekly_reduce_attempt{attempt}.json").write_text(
+            json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    except Exception as exc:  # noqa: BLE001 - diagnostics must never fail the reduce
+        print(f"    [reduce] could not save attempt {attempt}: {exc!r}")
+
+
 def run_reduce(client, map_results, sections_by_id, period=None):
     n_lines, user_content = reduce_user_content(map_results, sections_by_id)
 
@@ -692,8 +714,13 @@ def run_reduce(client, map_results, sections_by_id, period=None):
     retry_used = False
     final_stop = stop_reason
     first_attempt_ratio = ratio
+    save_reduce_attempt(end_date, 1, ratio, missing, duplicated)
 
-    if ratio > BIWEEKLY_GROUPING_RATIO_THRESHOLD:
+    if BIWEEKLY_GROUPING_RATIO_THRESHOLD < ratio <= BIWEEKLY_REDUCE_RETRY_MIN_RATIO:
+        print(f"  [reduce] {len(missing)} missing + {len(duplicated)} duplicated ({ratio:.1%}) is over "
+              f"{BIWEEKLY_GROUPING_RATIO_THRESHOLD:.0%} but not above {BIWEEKLY_REDUCE_RETRY_MIN_RATIO:.0%} - "
+              f"a retry has not helped at this level, skipping it.")
+    elif ratio > BIWEEKLY_GROUPING_RATIO_THRESHOLD:
         retries += 1
         print(f"  [reduce] {len(missing)} missing + {len(duplicated)} duplicated ({ratio:.1%}) exceeds "
               f"{BIWEEKLY_GROUPING_RATIO_THRESHOLD:.0%} - retrying once.")
@@ -701,6 +728,7 @@ def run_reduce(client, map_results, sections_by_id, period=None):
         retry_topics, retry_usage, retry_stop = call_reduce_once(client, user_content, attempt=2)
         usages.append(retry_usage)
         retry_missing, retry_duplicated, retry_ratio = compute_stage1_problem_ratio(retry_topics, valid_ids, key="section_ids")
+        save_reduce_attempt(end_date, 2, retry_ratio, retry_missing, retry_duplicated)
         if retry_stop != "max_tokens" and retry_ratio < ratio:
             topics, missing, duplicated, ratio = retry_topics, retry_missing, retry_duplicated, retry_ratio
             retry_used, final_stop = True, retry_stop

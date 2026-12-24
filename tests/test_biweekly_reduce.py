@@ -2,6 +2,7 @@
 
 No API, no tracker.db, no git: the model call, the database and the subprocess steps are replaced by fakes.
 """
+import json
 import sqlite3
 import sys
 import tempfile
@@ -110,6 +111,50 @@ class ReduceTruncationTest(unittest.TestCase):
         n, content = sb.reduce_user_content([("W1", groups)], secs)
         self.assertEqual(n, 878)
         self.assertIn("(878 total)", content)
+
+
+class ReduceRetryPolicyTest(ReduceTruncationTest):
+    """Skip the second attempt for a mildly-over first answer; keep it for a clearly bad one; save every attempt."""
+
+    def setUp(self):
+        super().setUp()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        p = mock.patch.object(sb, "REVIEW_FLAGS_DIR", Path(self.tmp.name))
+        p.start()
+        self.addCleanup(p.stop)
+
+    def run_period(self, client, n_sections):
+        secs = sections(n_sections)
+        map_results = [("W1", [{"topic_label_en": "a", "section_ids": list(secs)}])]
+        return sb.run_reduce(client, map_results, secs, period=("2026-12-03", "2026-12-16"))
+
+    def test_mildly_over_threshold_skips_the_retry_and_saves_attempt_one(self):
+        # 100 sections, 9 missing -> 9% (over 8%, not over 12%)
+        first = [{"topic_label_en": "a", "section_ids": list(range(1, 92))}]
+        client = FakeClient([fake_response(first)])
+        topics, usage, retries = self.run_period(client, 100)
+        self.assertEqual((len(client.calls), retries, topics), (1, 0, first))
+        saved = json.loads((Path(self.tmp.name) / "2026-12-16.biweekly_reduce_attempt1.json").read_text(encoding="utf-8"))
+        self.assertEqual(saved["missing_section_ids"], list(range(92, 101)))
+        self.assertFalse((Path(self.tmp.name) / "2026-12-16.biweekly_reduce_attempt2.json").exists())
+
+    def test_clearly_bad_first_answer_is_still_retried_and_both_attempts_are_saved(self):
+        bad = [{"topic_label_en": "a", "section_ids": list(range(1, 51))}]        # 50% missing
+        good = [{"topic_label_en": "a", "section_ids": list(range(1, 101))}]
+        client = FakeClient([fake_response(bad), fake_response(good)])
+        topics, _, retries = self.run_period(client, 100)
+        self.assertEqual((len(client.calls), retries, topics), (2, 1, good))
+        for n in (1, 2):
+            self.assertTrue((Path(self.tmp.name) / f"2026-12-16.biweekly_reduce_attempt{n}.json").exists())
+
+    def test_zero_restores_retry_whenever_over_the_threshold(self):
+        first = [{"topic_label_en": "a", "section_ids": list(range(1, 92))}]
+        second = [{"topic_label_en": "a", "section_ids": list(range(1, 100))}]
+        client = FakeClient([fake_response(first), fake_response(second)])
+        with mock.patch.object(sb, "BIWEEKLY_REDUCE_RETRY_MIN_RATIO", 0):
+            _, _, retries = self.run_period(client, 100)
+        self.assertEqual((len(client.calls), retries), (2, 1))
 
 
 class CheckpointGuardTest(unittest.TestCase):
