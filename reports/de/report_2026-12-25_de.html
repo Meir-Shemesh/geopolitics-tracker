@@ -1,0 +1,1440 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") {
+        document.documentElement.setAttribute("data-theme", stored);
+      }
+    } catch (e) {}
+  })();
+  function __themeIsDark() {
+    var stored = document.documentElement.getAttribute("data-theme");
+    if (stored === "dark") return true;
+    if (stored === "light") return false;
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  function __syncThemeToggles() {
+    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(__themeIsDark()));
+    });
+  }
+  function __toggleTheme() {
+    try {
+      var next = __themeIsDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    } catch (e) {}
+    __syncThemeToggles();
+  }
+  document.addEventListener("DOMContentLoaded", __syncThemeToggles);
+</script>
+<script>
+  (function () {
+    try {
+      if (navigator.sendBeacon) {
+        var payload = JSON.stringify({ referrer: document.referrer });
+        navigator.sendBeacon("https://geopolitics-analytics.meirshemesh.workers.dev/collect", new Blob([payload], { type: "text/plain" }));
+      }
+    } catch (e) {}
+  })();
+</script>
+<title>Tagesbericht - Freitag, 25. Dezember 2026</title>
+<link rel="icon" href="../assets/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+<style>
+  @font-face {
+    font-family: "Assistant";
+    src: url("../assets/fonts/Assistant-Variable.ttf") format("truetype-variations");
+    font-weight: 200 800;
+  }
+
+  :root {
+  --tok-security_conflict-color: #8a3324;
+  --tok-security_conflict-bg: #f7e6e2;
+  --tok-diplomacy_international-color: #2a5b8a;
+  --tok-diplomacy_international-bg: #e3edf5;
+  --tok-trade_economics-color: #8a6114;
+  --tok-trade_economics-bg: #faf1dd;
+  --tok-domestic_politics-color: #5c3d82;
+  --tok-domestic_politics-bg: #f0e9f6;
+  --tok-migration_society-color: #1f6f76;
+  --tok-migration_society-bg: #e6f3f2;
+  --tok-society_culture-color: #a5457a;
+  --tok-society_culture-bg: #f8e8f0;
+  --tok-technology_media-color: #3d6b3d;
+  --tok-technology_media-bg: #e9f2e6;
+  --tok-energy_environment-color: #7a6a1a;
+  --tok-energy_environment-bg: #f5f0dd;
+  --tok-additional_coverage-color: #6b6560;
+  --tok-additional_coverage-bg: #efece6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+      --tok-security_conflict-color: #e0a08f;
+  --tok-security_conflict-bg: #3a2019;
+      --tok-diplomacy_international-color: #8fb8dd;
+  --tok-diplomacy_international-bg: #182a38;
+      --tok-trade_economics-color: #e0b859;
+  --tok-trade_economics-bg: #332a13;
+      --tok-domestic_politics-color: #c6a6ea;
+  --tok-domestic_politics-bg: #2c2138;
+      --tok-migration_society-color: #6fc9d0;
+  --tok-migration_society-bg: #12302f;
+      --tok-society_culture-color: #e2a0c6;
+  --tok-society_culture-bg: #381e2c;
+      --tok-technology_media-color: #8fc98f;
+  --tok-technology_media-bg: #1c2e1c;
+      --tok-energy_environment-color: #cdbb5c;
+  --tok-energy_environment-bg: #2e2913;
+      --tok-additional_coverage-color: #a89f91;
+  --tok-additional_coverage-bg: #2a2620;
+  }
+}
+:root[data-theme="dark"] {
+    --tok-security_conflict-color: #e0a08f;
+  --tok-security_conflict-bg: #3a2019;
+    --tok-diplomacy_international-color: #8fb8dd;
+  --tok-diplomacy_international-bg: #182a38;
+    --tok-trade_economics-color: #e0b859;
+  --tok-trade_economics-bg: #332a13;
+    --tok-domestic_politics-color: #c6a6ea;
+  --tok-domestic_politics-bg: #2c2138;
+    --tok-migration_society-color: #6fc9d0;
+  --tok-migration_society-bg: #12302f;
+    --tok-society_culture-color: #e2a0c6;
+  --tok-society_culture-bg: #381e2c;
+    --tok-technology_media-color: #8fc98f;
+  --tok-technology_media-bg: #1c2e1c;
+    --tok-energy_environment-color: #cdbb5c;
+  --tok-energy_environment-bg: #2e2913;
+    --tok-additional_coverage-color: #a89f91;
+  --tok-additional_coverage-bg: #2a2620;
+}
+[data-category="security_conflict"] { --cat-color: var(--tok-security_conflict-color); --cat-bg: var(--tok-security_conflict-bg); }
+[data-category="diplomacy_international"] { --cat-color: var(--tok-diplomacy_international-color); --cat-bg: var(--tok-diplomacy_international-bg); }
+[data-category="trade_economics"] { --cat-color: var(--tok-trade_economics-color); --cat-bg: var(--tok-trade_economics-bg); }
+[data-category="domestic_politics"] { --cat-color: var(--tok-domestic_politics-color); --cat-bg: var(--tok-domestic_politics-bg); }
+[data-category="migration_society"] { --cat-color: var(--tok-migration_society-color); --cat-bg: var(--tok-migration_society-bg); }
+[data-category="society_culture"] { --cat-color: var(--tok-society_culture-color); --cat-bg: var(--tok-society_culture-bg); }
+[data-category="technology_media"] { --cat-color: var(--tok-technology_media-color); --cat-bg: var(--tok-technology_media-bg); }
+[data-category="energy_environment"] { --cat-color: var(--tok-energy_environment-color); --cat-bg: var(--tok-energy_environment-bg); }
+[data-category="additional_coverage"] { --cat-color: var(--tok-additional_coverage-color); --cat-bg: var(--tok-additional_coverage-bg); }
+
+  :root {
+    --bg: #e8dfc9;
+    --bg-elevated: #fffbf2;
+    --text: #1c1712;
+    --text-muted: #5f5240;
+    --border: #cdb98d;
+    --masthead-accent: #8f2c22;
+    --accent2: #a8702f;
+    --pill-bg: #fffbf2;
+    --pill-text: #1c1712;
+    --pill-border: #cdb98d;
+    --chip-selected-text: #ffffff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b1815;
+      --bg-elevated: #242019;
+      --text: #f1ebe0;
+      --text-muted: #b6ac98;
+      --border: #3c3527;
+      --masthead-accent: #df6f5f;
+      --accent2: #dba75c;
+      --pill-bg: #242019;
+      --pill-text: #f1ebe0;
+      --pill-border: #3c3527;
+      --chip-selected-text: #2a1210;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1b1815;
+    --bg-elevated: #242019;
+    --text: #f1ebe0;
+    --text-muted: #b6ac98;
+    --border: #3c3527;
+    --masthead-accent: #df6f5f;
+    --accent2: #dba75c;
+    --pill-bg: #242019;
+    --pill-text: #f1ebe0;
+    --pill-border: #3c3527;
+    --chip-selected-text: #2a1210;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Assistant", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  
+  .top-nav {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 0.65rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .top-nav-logo-link { display: flex; align-items: center; }
+  .top-nav-logo { height: 56px; width: auto; display: block; }
+  .top-nav-links { display: flex; align-items: center; gap: 1.1rem; }
+  .top-nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .top-nav-link:hover {
+    color: var(--masthead-accent);
+    text-decoration: underline;
+  }
+
+  .category-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: .55rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+  }
+  /* Only the category pills scroll horizontally (flex:1 + min-width:0 lets
+     this shrink below its content width inside the flex row, which is what
+     actually makes overflow-x kick in) - .toggle-all-btn sits outside this
+     scrollable area as a fixed sibling, so it's always visible without
+     having to scroll the pill list first, even on a many-category day. */
+  .category-nav-links {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  .category-nav-link {
+    flex-shrink: 0;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    border: 1px solid var(--pill-border);
+  }
+  .category-nav-link:hover { color: var(--masthead-accent); border-color: var(--masthead-accent); }
+  .toggle-all-btn {
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid var(--pill-border);
+    border-radius: 999px;
+    padding: .3rem .7rem;
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .toggle-all-btn:hover { color: var(--masthead-accent); border-color: var(--masthead-accent); }
+
+  .masthead {
+    background: var(--bg-elevated);
+    border-bottom: 3px solid var(--masthead-accent);
+    padding: 2.75rem 1.5rem 2.25rem;
+  }
+  .masthead-inner { max-width: 44rem; margin: 0 auto; }
+  .eyebrow {
+    margin: 0 0 .5rem;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--masthead-accent);
+    text-transform: uppercase;
+  }
+  .report-title { margin: 0 0 1.5rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.01em; }
+  .thin-day-note { margin: -.5rem 0 1.25rem; padding: .5rem .9rem; border-inline-start: 3px solid var(--masthead-accent); background: var(--bg); color: var(--text); font-size: .9rem; line-height: 1.5; }
+  .revision-note { margin: -1rem 0 1.5rem; font-size: .85rem; color: var(--text-muted); font-style: italic; }
+  .sources-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+  .sources-label { font-size: .85rem; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+  .sources-pills { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; }
+  .sources-pills li {
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    color: var(--pill-text);
+    padding: .35rem .85rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 500;
+  }
+
+  .report-body {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.25rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .topic-section {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .9rem;
+    padding: 1.5rem 1.6rem 1.65rem;
+    border-inline-start: 5px solid var(--cat-color);
+  }
+  /* Subtle featured-item bleed for wide-reach topics (source_count>=3 or
+     language_count>=2) - the negative inline margin is symmetric (both
+     sides), so a prominent card stays centered under narrower neighbors
+     above/below it rather than shifting to one side; padding-inline is
+     bumped by the same amount pulled out by the margin, so the actual
+     text column still lines up with regular cards, not just the card box. */
+  .topic-section--prominent {
+    margin-inline: -.75rem;
+    padding-inline: 2.35rem;
+  }
+  .topic-section--prominent .section-title { font-size: 1.45rem; }
+
+  .section-header { cursor: pointer; }
+  .section-header:hover .section-title { color: var(--masthead-accent); }
+  .topic-meta { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+  .category-dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--cat-color); flex-shrink: 0; }
+  .category-label {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--cat-color);
+    background: var(--cat-bg);
+    padding: .2rem .6rem;
+    border-radius: 999px;
+  }
+  .coverage-badge { font-size: .72rem; color: var(--text-muted); }
+  .section-title-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .section-title { margin: 0; font-size: 1.3rem; font-weight: 700; line-height: 1.4; transition: color .15s ease; }
+  .expand-chevron {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border);
+    color: var(--text-muted);
+    /* Rotation is purely vertical (180deg <-> 0deg) - never left/right - so
+       it reads identically in RTL and LTR, unlike a sideways-pointing chevron. */
+    transform: rotate(180deg);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .section-header:hover .expand-chevron { background: var(--pill-bg); }
+  .section-header[aria-expanded="false"] .expand-chevron { transform: rotate(0deg); }
+  .section-body { margin-top: .75rem; }
+  .comparison-text { margin: 0 0 1rem; font-size: 1rem; color: var(--text); line-height: 1.85; }
+  .section-sources {
+    margin: 0;
+    font-size: .82rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: .75rem;
+  }
+  .section-sources b { color: var(--text); font-weight: 600; }
+
+  .section-actions { position: relative; margin-top: .6rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .share-link-btn {
+    background: none;
+    border: none;
+    padding: .2rem .3rem;
+    margin: 0;
+    font: inherit;
+    font-size: .78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: .4rem;
+    transition: background .15s ease, color .15s ease;
+  }
+  .share-link-btn:hover { background: var(--pill-bg); color: var(--masthead-accent); }
+  .citations-toggle {
+    background: none;
+    border: none;
+    padding: .2rem .3rem;
+    margin: 0;
+    font: inherit;
+    font-size: .78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    border-radius: .4rem;
+    transition: background .15s ease, color .15s ease;
+  }
+  .citations-toggle:hover { background: var(--pill-bg); color: var(--masthead-accent); }
+  .chevron-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border);
+    font-size: .65rem;
+    line-height: 1;
+    transition: transform .15s ease;
+  }
+  .citations-toggle[aria-expanded="true"] .chevron-circle { transform: rotate(180deg); }
+  .citations-popup {
+    position: absolute;
+    top: 100%;
+    inset-inline-start: 0;
+    z-index: 10;
+    margin-top: .4rem;
+    width: max-content;
+    min-width: 14rem;
+    max-width: min(26rem, 100%);
+    max-height: 14rem;
+    overflow-y: auto;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    padding: .6rem .8rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  }
+  .citations-popup ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    /* Citation lines are almost entirely Latin/numeric (newspaper name, date,
+       page, headline) - only the page-label word is in the page's own script.
+       Forcing ltr here keeps each line in one predictable reading order
+       instead of letting the surrounding RTL page bidi-reorder the mixed
+       script segments (this is applied to the list, not .citations-popup
+       itself, so the popup's own inset-inline-start positioning still
+       follows the real page direction). */
+    direction: ltr;
+    text-align: left;
+  }
+  .citations-popup li { font-size: .8rem; color: var(--text); line-height: 1.5; }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 2cm 1.8cm;
+      @bottom-center { content: counter(page) " / " counter(pages); font-size: 9px; color: #888; }
+    }
+  :root {
+    --bg: #e8dfc9 !important;
+    --bg-elevated: #fffbf2 !important;
+    --text: #1c1712 !important;
+    --text-muted: #5f5240 !important;
+    --border: #cdb98d !important;
+    --masthead-accent: #8f2c22 !important;
+    --accent2: #a8702f !important;
+    --pill-bg: #fffbf2 !important;
+    --pill-text: #1c1712 !important;
+    --pill-border: #cdb98d !important;
+    --chip-selected-text: #ffffff !important;
+    --tok-security_conflict-color: #8a3324 !important;
+    --tok-security_conflict-bg: #f7e6e2 !important;
+    --tok-diplomacy_international-color: #2a5b8a !important;
+    --tok-diplomacy_international-bg: #e3edf5 !important;
+    --tok-trade_economics-color: #8a6114 !important;
+    --tok-trade_economics-bg: #faf1dd !important;
+    --tok-domestic_politics-color: #5c3d82 !important;
+    --tok-domestic_politics-bg: #f0e9f6 !important;
+    --tok-migration_society-color: #1f6f76 !important;
+    --tok-migration_society-bg: #e6f3f2 !important;
+    --tok-society_culture-color: #a5457a !important;
+    --tok-society_culture-bg: #f8e8f0 !important;
+    --tok-technology_media-color: #3d6b3d !important;
+    --tok-technology_media-bg: #e9f2e6 !important;
+    --tok-energy_environment-color: #7a6a1a !important;
+    --tok-energy_environment-bg: #f5f0dd !important;
+    --tok-additional_coverage-color: #6b6560 !important;
+    --tok-additional_coverage-bg: #efece6 !important;
+  }
+    body { background: #fff; }
+    .top-nav { display: none; }
+    .category-nav { display: none; }
+    /* The on-screen column of sections is a flex container (gap between cards). WeasyPrint lays a flex container
+       out again for every page it spans, so PDF time grew with the square of the number of sections (measured
+       2026-11-16: 50 sections took 209 s per language, 5 s with this rule). In print the sections are ordinary
+       blocks and the gap becomes a bottom margin. The screen layout is untouched. */
+    .report-body { display: block; }
+    .report-body > .topic-section { margin-bottom: 1.5rem; }
+    .report-body > .topic-section:last-child { margin-bottom: 0; }
+    /* .section-actions used to be display:none outright (it only ever held the
+       share-link button, meaningless on paper) - but it's also the citations
+       toggle+popup's containing element, so hiding it wholesale silently hid
+       the citations fix below too (caught via an actual PDF-text check, not
+       just reading the CSS - the popup's [hidden] override alone did nothing
+       while its ancestor stayed display:none). Now only the share button is
+       hidden; the container itself switches to a plain block flow so the
+       citations toggle-label and popup stack vertically under it. */
+    .section-actions { display: block; }
+    .share-link-btn { display: none; }
+    /* PDF is generated once from the default (all-expanded) HTML string, so
+       this only guards against someone printing the live page in a browser
+       after collapsing sections there - the body must never be hidden in print. */
+    .section-body[hidden] { display: block !important; }
+    .expand-chevron { display: none; }
+    .section-header { cursor: default; }
+    /* Same reasoning as .section-body above: the citations popup is only ever
+       un-hidden by the click-handler JS below, and WeasyPrint (which renders
+       the PDF from this same HTML string) never runs JS - so without this,
+       per-article citations would never appear in the PDF, only the plain
+       "Sources: X, Y, Z" line rendered elsewhere in the section. Forcing it
+       visible here does not touch the on-screen [hidden] toggle behavior,
+       since this rule only applies inside @media print. */
+    .citations-toggle { cursor: default; pointer-events: none; }
+    .citations-toggle .chevron-circle { display: none; }
+    .citations-popup[hidden] {
+      display: block !important;
+      position: static;
+      width: auto;
+      max-width: none;
+      max-height: none;
+      overflow: visible;
+      box-shadow: none;
+      border: none;
+      background: none;
+      margin: .3rem 0 0;
+      padding: 0;
+    }
+  }
+
+  
+  .site-footer {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    font-size: .8rem;
+  }
+  .footer-link { color: var(--text-muted); text-decoration: none; }
+  .footer-link:hover { color: var(--masthead-accent); text-decoration: underline; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--masthead-accent);
+    outline-offset: 2px;
+  }
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border, var(--border));
+    background: var(--pill-bg, var(--bg-elevated));
+    color: var(--pill-text, var(--text));
+    cursor: pointer;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  /* border-color only, not the icon's `color` - measured contrast: --accent2
+     against the light pill background is 4.05:1, clearing the 3:1 minimum
+     for a non-text UI element (this border) but short of the 4.5:1 normal-
+     text minimum, so it's not used for the icon glyph itself (which stays
+     --masthead-accent, already verified safe everywhere, on hover too). */
+  .theme-toggle:hover { color: var(--masthead-accent); border-color: var(--accent2); }
+  .theme-toggle-icon { display: none; }
+  .theme-toggle .icon-moon { display: inline; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: inline; }
+  }
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+  :root[data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
+  /* "Contact" dropdown (added 2026-10-08) - built on native <details>/
+     <summary> (see contact_menu_html()), styled here so every page type
+     that injects shared_chrome_css() gets it without a separate per-page
+     CSS edit (the exact kind of page this project has historically missed -
+     see CLAUDE.md on Contact/Advanced filter once forgotten on the
+     homepage/archive, which build their own nav/CSS separately). */
+  .contact-menu { position: relative; }
+  .contact-menu summary { list-style: none; cursor: pointer; }
+  .contact-menu summary::-webkit-details-marker { display: none; }
+  .contact-menu-popup {
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    margin-top: .4rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 9rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    padding: .4rem;
+    z-index: 50;
+  }
+  .contact-menu-popup a {
+    padding: .4rem .6rem;
+    border-radius: .35rem;
+    font-size: .82rem;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .contact-menu-popup a:hover { background: var(--bg); color: var(--masthead-accent); }
+  @media print {
+    .site-footer { display: none; }
+    .theme-toggle { display: none; }
+    .contact-menu { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a class="top-nav-logo-link" href="../index.html" aria-label="Tägliche Geopolitik - Startseite"><img class="top-nav-logo" src="../assets/images/MS_Logo.png" alt=""></a>
+    <div class="top-nav-links">
+      
+      <a class="top-nav-link" href="archive.html">← Alle Berichte</a>
+      <a class="top-nav-link" href="filter.html">Erweiterte Filterung</a>
+      <a class="top-nav-link" href="trends.html">Trends</a>
+      <a class="top-nav-link top-nav-lang-link" href="../he/report_2026-12-25_he.html">עברית</a>
+      <a class="top-nav-link top-nav-lang-link" href="../en/report_2026-12-25_en.html">English</a>
+      <a class="top-nav-link" href="report_2026-12-25_de.pdf">⬇ PDF herunterladen</a>
+      <details class="contact-menu">
+      <summary class="top-nav-link">Kontakt</summary>
+      <div class="contact-menu-popup" role="menu">
+        <a role="menuitem" href="mailto:meir@meirshemesh.com">E-Mail</a>
+        <a role="menuitem" href="https://meirshemesh.com" target="_blank" rel="noopener">Webseite</a>
+        <a role="menuitem" href="https://www.linkedin.com/in/meir-shemesh-a18633aa/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </details>
+    <script>
+      document.addEventListener("click", function (e) {
+        document.querySelectorAll("details.contact-menu[open]").forEach(function (d) {
+          if (!d.contains(e.target)) d.removeAttribute("open");
+        });
+      });
+    </script>
+      <button type="button" class="theme-toggle" onclick="__toggleTheme()" aria-label="Dunkelmodus" aria-pressed="false"><span class="theme-toggle-icon icon-sun" aria-hidden="true">☀</span><span class="theme-toggle-icon icon-moon" aria-hidden="true">☾</span></button>
+    </div>
+  </nav>
+
+  <nav class="category-nav">
+    <div class="category-nav-links"><a class="category-nav-link" href="#section-10398">Sicherheit &amp; Konflikte</a><a class="category-nav-link" href="#section-10392">Diplomatie &amp; internationale Beziehungen</a><a class="category-nav-link" href="#section-10389">Handel &amp; Wirtschaft</a><a class="category-nav-link" href="#section-10394">Innenpolitik</a><a class="category-nav-link" href="#section-10390">Migration &amp; Gesellschaft</a><a class="category-nav-link" href="#section-10397">Gesellschaft &amp; Kultur</a><a class="category-nav-link" href="#section-10396">Technologie &amp; Medien</a><a class="category-nav-link" href="#section-10410">Zusätzliche Berichterstattung</a></div>
+    <button class="toggle-all-btn" type="button">Alle aufklappen / einklappen</button>
+  </nav>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="eyebrow">Tägliche Geopolitik</p>
+      <h1 class="report-title">Tagesbericht - Freitag, 25. Dezember 2026</h1>
+      <p class="thin-day-note" role="note">Der Bericht für den 25.12.2026 basiert nur auf 3 Zeitungen, gegenüber üblicherweise etwa 12.</p>
+      <div class="sources-row">
+        <span class="sources-label">Heutige Quellen:</span>
+        <ul class="sources-pills"><li>Los Angeles Times</li><li>USA Today</li><li>The Washington Post</li></ul>
+      </div>
+    </div>
+  </header>
+  <main class="report-body">
+
+      <section class="topic-section topic-section--prominent" id="section-10398" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10398">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Sicherheit &amp; Konflikte</span>
+            <span class="coverage-badge">3 Quellen · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Weihnachtswaffenruhe zwischen Russland und der Ukraine und ihre Verletzungen</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10398">
+          <p class="comparison-text">Alle vier Beiträge, von der Los Angeles Times, von USA Today (in zwei separaten Artikeln) sowie von The Washington Post, berichten über die Weihnachtswaffenruhe zwischen Russland und der Ukraine auf weitgehend ähnliche, sachliche Weise, ohne scharfen Gegensatz in der Haltung, setzen aber unterschiedliche Schwerpunkte. In der Los Angeles Times rückt Yana Bzot die Brüchigkeit der Waffenruhe in den Vordergrund und zitiert Stimmen vor Ort, die hoffen, dass die Kämpfe nach Ablauf der Pause nicht wieder aufflammen. USA Today betont im Beitrag von Dan Peleschuk und Yurii Kovalenko die Diskrepanz zwischen den Darstellungen der beiden Anführer: Selenskyj hebt zivile Opfer russischer Angriffe an der Frontlinie hervor, während Putin erklärt, die Waffenruhe werde &quot;im Großen und Ganzen&quot; eingehalten, eine Formulierung, die das Gewicht möglicher Verstöße relativiert. Der zweite, unsignierte Bericht von USA Today geht weiter auf das Ausmaß der gegenseitigen Vorwürfe ein, nennt Hunderte angebliche Verstöße auf beiden Seiten und ergänzt das konkrete Detail, dass russische Angriffe die Stadt Kramatorsk ohne Gasversorgung zurückließen, neben Selenskyjs Vorschlag, die Waffenruhe mit westlicher Unterstützung zu verlängern, während Putin weitere russische Geländegewinne für sich beansprucht. The Washington Post liefert in der Berichterstattung von Francesca Ebel und Anastacia Galouchka die detailreichste, bodennahe Schilderung der trotz der Waffenruhe eingesetzten Waffen, darunter FPV-Drohnenangriffe, Artilleriebeschuss und Drohnenabwürfe, und stützt ihre Darstellung stärker auf Belege vom Schlachtfeld als auf politische Rhetorik.</p>
+          <p class="section-sources">Quellen: <b>Los Angeles Times, USA Today, The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10398" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10398">
+            Quellenangaben (4)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10398" hidden>
+            <ul>
+            <li>Los Angeles Times, 25.12.2026, S. 3</li>
+            <li>USA Today, 25.12.2026, S. 1 — „War in Ukraine: Christmas truce begins“</li>
+            <li>USA Today, 25.12.2026, S. 4 — „Ukraine ceasefire holds with mutual violation…“</li>
+            <li>The Washington Post, 25.12.2026, S. 10</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10389" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10389">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Handel &amp; Wirtschaft</span>
+            <span class="coverage-badge">2 Quellen · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Streit um US-Chip-Exportbeschränkungen gegen China</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10389">
+          <p class="comparison-text">Die Berichterstattung zu diesem Thema stammt fast ausschließlich von USA Today, ergänzt durch einen einzelnen Beitrag der Los Angeles Times, wobei beide Zeitungen dasselbe zentrale Ereignis aufgreifen: Trumps Ankündigung, ein Gesetz zu unterzeichnen, das Chinas Zugang zu fortschrittlichen KI-Chips einschränkt, obwohl beide Länder ihren Handelswaffenstillstand gerade erst verlängert hatten. In ihrem Beitrag für die Los Angeles Times betont Hadriana Lowenkron Trumps eigene Ambivalenz und zitiert seine Aussage, das Gesetz könne &quot;viele Probleme verursachen&quot;, werde aber trotzdem unterzeichnet, womit sie die Entscheidung als schwierige politische Abwägung des Präsidenten darstellt. Der parallele Artikel von USA Today, verfasst von Courtney Rozen und Anhata Rooprai, rückt denselben Schritt stärker in den Fokus des diplomatischen Risikos und zitiert Pekings Drohung mit &quot;entschlossenen Gegenmaßnahmen&quot; sowie mögliche Spannungen mit Verbündeten wie Japan und den Niederlanden. USA Today deckt darüber hinaus mehrere Facetten ab, die bei keiner anderen Quelle auftauchen: einen sachlichen Bericht über die strafrechtliche Anklage gegen die Cloud-Firma Megaspeed in Singapur wegen des mutmaßlichen Schmuggels fortschrittlicher Nvidia-Chips nach China, einen Marktbericht, wonach Großkonzernaktien die Wall Street trotz anhaltender Angst vor chinesischen Vergeltungsmaßnahmen nach oben trieben, sowie einen Beitrag über die verlängerte US-chinesische Chip-Vereinbarung vor dem Hintergrund wachsender Prüfungen der Nvidia-Geschäfte mit China, einschließlich Vorwürfen gegen CEO Jensen Huang. Letzterer Artikel schlägt einen deutlich kritischeren Ton gegenüber der amerikanischen Industrie selbst an und stellt fest, amerikanische Chipfirmen seien &quot;sehr geschickt darin geworden, Schlupflöcher in diesen Gesetzen auszuhandeln und für deren Verwässerung zu lobbyieren&quot;, eine skeptische Perspektive, die sonst nirgends zu finden ist. Insgesamt behandelt die Los Angeles Times Trumps Entscheidung vor allem als politische Geschichte, während USA Today ein deutlich breiteres Spektrum abdeckt, das Chinas Reaktion, juristische Folgen, die Finanzmärkte und die Frage der tatsächlichen Durchsetzung umfasst.</p>
+          <p class="section-sources">Quellen: <b>Los Angeles Times, USA Today</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10389" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10389">
+            Quellenangaben (5)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10389" hidden>
+            <ul>
+            <li>Los Angeles Times, 25.12.2026, S. 5</li>
+            <li>USA Today, 25.12.2026, S. 1 — „Trump says he will sign chip…“</li>
+            <li>USA Today, 25.12.2026, S. 3 — „Singapore to charge Megaspeed, cloud firm…“</li>
+            <li>USA Today, 25.12.2026, S. 3 — „Indexes lifted by megacaps, trade truce“</li>
+            <li>USA Today, 25.12.2026, S. 4 — „US-China chip export deal extended amid…“</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10391" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10391">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Sicherheit &amp; Konflikte</span>
+            <span class="coverage-badge">2 Quellen · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Drohende US-Militäraktion gegen Kuba</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10391">
+          <p class="comparison-text">Bei der Berichterstattung über die mögliche US-Militäraktion gegen Kuba zeigen sich deutlich unterschiedliche Schwerpunkte. USA Today konzentriert sich, sowohl in einem Bericht von Anett Rios und Mario Fuentes als auch in einem weiteren, nicht namentlich gezeichneten Artikel, auf die menschliche Dimension vor Ort: die Angst der Bewohner Havannas angesichts unbestätigter Medienberichte sowie eine sich zuspitzende humanitäre Krise infolge der amerikanischen Ölblockade, begleitet von Militärübungen nahe Guantanamo und verbreiteter Kriegsangst. Die Los Angeles Times liefert dagegen zwei stärker analytische, eigenständige Blickwinkel. In einer Analyse untersucht Jim Wyss die militärisch-technische Frage und argumentiert, dass Kubas zwar schwache und veraltete Streitkräfte durch asymmetrische Guerillataktiken und die Schwierigkeit, in einem kollabierenden Staat Ordnung aufrechtzuerhalten, eine Invasion dennoch erheblich erschweren könnten. In seinem Meinungsbeitrag in der Los Angeles Times nimmt LZ Granderson hingegen eine klar moralisch-politische Position ein: Er verurteilt die berichteten Pläne der Regierung Trump, Kuba zur Weihnachtszeit anzugreifen, zieht einen Vergleich zum Weihnachtsfrieden im Ersten Weltkrieg, um zu zeigen, dass die Menschheit zum Frieden fähig wäre, sich aber oft für Krieg entscheidet, und macht die amerikanischen Sanktionen für Medikamenten- und Wasserknappheit in Kuba verantwortlich. Während USA Today also die gelebte Angst und das Leid der Bevölkerung betont, verbindet die Los Angeles Times eine strategisch-militärische Einschätzung mit einer persönlich-ideologischen Verurteilung der Politik.</p>
+          <p class="section-sources">Quellen: <b>Los Angeles Times, USA Today</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10391" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10391">
+            Quellenangaben (4)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10391" hidden>
+            <ul>
+            <li>Los Angeles Times, 25.12.2026, S. 3 — „Should the U.S. invade, Cuba&#x27;s limited…“</li>
+            <li>Los Angeles Times, 25.12.2026, S. 13 — „We don&#x27;t have to do this…“</li>
+            <li>USA Today, 25.12.2026, S. 1 — „Cubans on edge amid escalating U.S.…“</li>
+            <li>USA Today, 25.12.2026, S. 4 — „Cubans fear U.S. military action amid…“</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10392" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10392">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomatie &amp; internationale Beziehungen</span>
+            <span class="coverage-badge">2 Quellen · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Wiederannäherung zwischen den USA und Brasilien</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10392">
+          <p class="comparison-text">Beide Zeitungen berichten über dasselbe Ereignis, die gegenseitige Anerkennung der Botschafter zwischen den USA und Brasilien, setzen aber unterschiedliche Schwerpunkte bei der Darstellung des vorausgegangenen Streits. In der Los Angeles Times betont Matthew Lee die Breite der diplomatischen Krise, mit Verweisen auf Visa-Entzüge, Spannungen rund um Bolsonaro sowie Differenzen in der Politik gegenüber Venezuela und Kuba, und erwähnt zudem, dass die Einigung auch Zusagen zu engeren Handelsbeziehungen und zur Zusammenarbeit gegen grenzüberschreitende Kriminalität umfasst. The Washington Post hingegen rahmt den Streit in Marina Dias&#x27; Artikel vor allem über die Vorwürfe einer möglichen amerikanischen Einmischung in Brasiliens Präsidentschaftswahl und stellt diesen Punkt als zentrale Belastung für die Beziehungen zwischen den beiden größten Ländern der westlichen Hemisphäre dar. Während also beide Quellen übereinstimmen, dass der diplomatische Bruch beigelegt wurde, unterscheiden sie sich in der Frage, was ihn ausgelöst hat: ein breiteres Geflecht politischer und ideologischer Konflikte laut Los Angeles Times, gegenüber einem konkreten Verdacht der Wahleinmischung laut The Washington Post.</p>
+          <p class="section-sources">Quellen: <b>Los Angeles Times, The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10392" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10392">
+            Quellenangaben (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10392" hidden>
+            <ul>
+            <li>Los Angeles Times, 25.12.2026, S. 4</li>
+            <li>The Washington Post, 25.12.2026, S. 10</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10390" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10390">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Migration &amp; Gesellschaft</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Einwanderungspolitik der USA und Bevölkerungsrückgang in Kalifornien</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10390">
+          <p class="comparison-text">Alle drei Beiträge stammen von der Los Angeles Times, lassen sich aber in zwei unterschiedliche Blickwinkel auf dasselbe Thema aufteilen. Zwei Nachrichtenartikel, einer von Terry Castleman verfasst, der andere unsigniert, dokumentieren die demografischen und wirtschaftlichen Folgen: Beide schildern, wie die verschärfte Einwanderungspolitik des Bundes aus Angst getriebene Selbstausreisen sowie einen historischen Einbruch der internationalen Zuwanderung nach Kalifornien auslöst, und zitieren Ökonomen und Beamte, die sich jedoch über das Ausmaß des wirtschaftlichen Schadens uneinig sind. Leserbriefe, die in derselben Zeitung erschienen sind, schlagen einen deutlich schärferen, wertenden Ton an: Die Verfasser berufen sich auf Daten des Cato Institute und des Congressional Budget Office und argumentieren, dass Einwanderer, auch solche ohne Papiere, mehr Steuern zahlen als sie an Leistungen beziehen, und werfen der Regierung Trump vor, ihre Einwanderungspolitik sei von rassistischen Motiven statt von wirtschaftlichen Fakten getrieben. Während die Nachrichtenberichterstattung den Bevölkerungsrückgang als sich entfaltende faktische und wirtschaftliche Entwicklung darstellt, gehen die Leserbriefe weiter und stellen die moralische und politische Frage nach den eigentlichen Beweggründen hinter der Politik.</p>
+          <p class="section-sources">Quellen: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10390" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10390">
+            Quellenangaben (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10390" hidden>
+            <ul>
+            <li>Los Angeles Times, 25.12.2026, S. 1 — „U.S. immigration crackdown sinks state population“</li>
+            <li>Los Angeles Times, 25.12.2026, S. 6 — „California loses residents as foreign migration…“</li>
+            <li>Los Angeles Times, 25.12.2026, S. 13 — „Policy guided by racism, not facts…“</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10393" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10393">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Migration &amp; Gesellschaft</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">US-Einwanderungskontrolle und Militäreinsatz</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10393">
+          <p class="comparison-text">Beide Artikel stammen aus der Los Angeles Times, beleuchten die wachsende Einwanderungskontrolle in den USA jedoch aus unterschiedlichen Blickwinkeln. Konstantin Toropin und Ben Finley berichten über die bislang nicht offengelegte, zunehmende Zusammenarbeit des Pentagons mit dem Heimatschutzministerium, einschließlich Abschiebeflügen nach Honduras und der Nutzung von Guantanamo Bay, und stellen dabei die Kritik von Abgeordneten in den Vordergrund, wonach die Abzweigung militärischer Ressourcen für Einwanderungsaufgaben die Einsatzbereitschaft des Militärs beeinträchtige und die Katastrophenschutzfähigkeit der Nationalgarde schwäche. Jaimie Ding hingegen konzentriert sich nicht auf politische Entscheidungen, sondern auf einen konkreten Gerichtsfall: Ein Bundesrichter urteilte, dass die Einwanderungsbehörde ICE die Verfahrensrechte eines mexikanischen Staatsbürgers verletzt habe, der zusammen mit seiner Tochter auf einer Fluggastbrücke am Flughafen von Seattle festgenommen und ohne vorherige Benachrichtigung oder Anhörung in Gewahrsam genommen wurde. Während der erste Beitrag das Thema als Frage strategischer und militärischer Prioritäten auf nationaler Ebene rahmt, deutet der zweite es als verfassungsrechtliche Frage individueller Rechte angesichts der wachsenden Machtbefugnisse der Einwanderungsbehörden. Zusammen zeichnen beide Artikel das Bild eines Durchsetzungsapparats, der sowohl in seinen Ressourcen als auch in seinen Befugnissen expandiert und dabei von verschiedenen Seiten Kritik auf sich zieht.</p>
+          <p class="section-sources">Quellen: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10393" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10393">
+            Quellenangaben (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10393" hidden>
+            <ul>
+            <li>Los Angeles Times, 25.12.2026, S. 5 — „Military to support immigration enforcement“</li>
+            <li>Los Angeles Times, 25.12.2026, S. 6 — „Arrest by ICE at Seattle airport…“</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10394" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10394">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Innenpolitik</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Streit um Konföderierten-Denkmäler in den USA</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10394">
+          <p class="comparison-text">Zu diesem Thema liegt nur eine einzige Quelle vor, die Washington Post, die berichtet, dass die Regierung von Gouverneur Youngkin in letzter Minute Konföderierten-Statuen an eine private Stiftung übergeben hat, verbunden mit der Auflage, sie auszustellen, während die Regierung Trump plant, das Konföderierten-Denkmal auf dem Arlington National Cemetery wieder aufzustellen. Der Artikel schildert die Maßnahme als politisch umstritten, wobei Demokraten und Beamte gespalten seien, und zitiert eine Stimme, die die frühere Entfernung der Statuen als Werk &quot;woker Lemminge&quot; bezeichnet und betont, man wolle die amerikanische Geschichte ehren statt sie, wie der Linken unterstellt wird, auszulöschen.</p>
+          <p class="section-sources">Quellen: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10394" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10394">
+            Quellenangaben (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10394" hidden>
+            <ul>
+            <li>The Washington Post, 25.12.2026, S. 7</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10395" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10395">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Sicherheit &amp; Konflikte</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Drohende Hungersnot im Südsudan</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10395">
+          <p class="comparison-text">Zu diesem Thema liegt nur eine Quelle vor. In seinem Artikel für die Los Angeles Times berichtet Joseph Falzetta, dass ein von den Vereinten Nationen unterstütztes Gremium zu dem Schluss gekommen sei, in Teilen des Südsudan werde bis März eine Hungersnot eintreten, ausgelöst durch die Wiederaufflammung des Bürgerkriegs, die Taktik der verbrannten Erde seitens des Militärs und Kürzungen bei der humanitären Finanzierung. Der Beitrag stellt das menschliche Ausmaß der Krise in den Vordergrund, mit Hunderttausenden Vertriebenen und über 1.000 Toten, und deutet die drohende Hungersnot nicht als überraschende Entwicklung, sondern als nahezu zwangsläufige Folge gezielter Blockaden humanitärer und kommerzieller Transporte in Verbindung mit wiederholten militärischen Offensiven.</p>
+          <p class="section-sources">Quellen: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10395" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10395">
+            Quellenangaben (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10395" hidden>
+            <ul>
+            <li>Los Angeles Times, 25.12.2026, S. 4</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10396" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10396">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Technologie &amp; Medien</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">EU-Datenschutzregulierung gegen US-Technologiekonzerne</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10396">
+          <p class="comparison-text">Zu diesem Thema liegt lediglich eine einzige Quelle vor. Los Angeles Times berichtet, in einem Artikel mit Autorenzeile von Mike Corder, über das Urteil eines niederländischen Gerichts, das den Verkauf von Metas Smart-Glasses in den Niederlanden untersagte, weil die eingebauten Kameras &quot;großflächige und strukturelle&quot; Verstöße gegen den Datenschutz ermöglichen könnten. Der Beitrag stellt die Entscheidung als Erfolg dar, den Datenschutzorganisationen begrüßten, und erwähnt zugleich, dass Meta Berufung einlegen will. Da keine weitere Zeitung über dieses Ereignis berichtet, lässt sich hier kein Vergleich zwischen unterschiedlichen Perspektiven ziehen.</p>
+          <p class="section-sources">Quellen: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10396" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10396">
+            Quellenangaben (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10396" hidden>
+            <ul>
+            <li>Los Angeles Times, 25.12.2026, S. 12</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10397" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10397">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Gesellschaft &amp; Kultur</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Dystopischer Film als Kommentar zur globalen Krise</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10397">
+          <p class="comparison-text">Zu diesem Thema liegt nur eine einzige Quelle vor. In der Los Angeles Times bietet der Autor eine persönliche Reflexion über den Film &quot;Children of Men&quot; und argumentiert, dieser habe nie wirklich von einer imaginierten Zukunft gehandelt, sondern von Entscheidungen, die bereits in der Gegenwart getroffen würden; die Warnungen des Films vor Zynismus, Autoritarismus und gesellschaftlicher Gleichgültigkeit gegenüber Gräueltaten hätten sich als zutreffend erwiesen. Der Beitrag verknüpft die Botschaft des Films ausdrücklich mit aktuellen Krisen wie Gaza, der Ukraine und dem Klimawandel und ruft dazu auf, passive Verzweiflung hinter sich zu lassen und stattdessen aktive Hoffnung und konkretes Handeln zu entwickeln. Da keine weitere Quelle dieses Thema aufgreift, lässt sich kein Vergleich zwischen unterschiedlichen Blickwinkeln ziehen.</p>
+          <p class="section-sources">Quellen: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10397" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10397">
+            Quellenangaben (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10397" hidden>
+            <ul>
+            <li>Los Angeles Times, 25.12.2026, S. 30</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10399" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10399">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Sicherheit &amp; Konflikte</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Weihnachten in Bethlehem und Gaza nach dem Krieg</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10399">
+          <p class="comparison-text">Dieses Thema wird nur von der Los Angeles Times behandelt. In ihrem Beitrag beschreibt Melanie Lidman eine vorsichtige Erholung in Bethlehem, wo die Weihnachtsfeiern in diesem Jahr größer und festlicher ausfielen als im Vorjahr, da mit dem Abklingen der Kämpfe in Gaza auch die Touristen zurückkehren. Der Artikel bleibt jedoch nicht bei dieser festlichen Note stehen: Er hält fest, dass die Bewohner Bethlehems weiterhin mit Siedlergewalt, Kontrollpunkten und den Nachwirkungen des Krieges konfrontiert sind, und stellt dem die winzige christliche Gemeinde in Gaza gegenüber, die die Messe inmitten andauernder Angriffe und einer dramatischen humanitären Lage feierte. So entsteht aus einer einzigen Quelle ein Bild, das ein Gefühl der Erneuerung in Bethlehem mit der härteren, fortdauernden Realität in Gaza verknüpft, ohne dass eine andere Zeitung eine ergänzende oder gegensätzliche Perspektive beisteuert.</p>
+          <p class="section-sources">Quellen: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10399" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10399">
+            Quellenangaben (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10399" hidden>
+            <ul>
+            <li>Los Angeles Times, 25.12.2026, S. 4</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10400" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10400">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomatie &amp; internationale Beziehungen</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Führungskrise der UN und globaler Multilateralismus</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10400">
+          <p class="comparison-text">Dieses Thema wird ausschließlich von der Los Angeles Times behandelt, in zwei Beiträgen von Edith M. Lederer, die inhaltlich als eine einzige journalistische Stimme zusammengehören. Der eine Artikel schildert den nüchternen Tatbestand: Die UN-Generalversammlung bestätigte die guyanische Diplomatin Catherine Pollard als geschäftsführende Generalsekretärin für zwei Monate, nachdem sich die ständigen Mitglieder des Sicherheitsrats erstmals seit 1961 nicht auf einen Nachfolger für Antonio Guterres einigen konnten, womit Pollard zur ersten Frau in diesem Amt in der Geschichte der Organisation wird. Der andere Artikel liefert den breiteren Kontext und zitiert Guterres selbst, der argumentiert, die sich vertiefende Spaltung zwischen den vetoberechtigten Mächten, insbesondere Russlands Invasion in der Ukraine und die amerikanischen Angriffe auf den Iran, habe den Sicherheitsrat gelähmt und die Lösung von Konflikten erschwert, weshalb er eine Reform des Sicherheitsrats sowie Leitplanken für künstliche Intelligenz fordert. Zusammen rahmen die beiden Beiträge die Führungskrise nicht als isoliertes bürokratisches Problem, sondern als unmittelbares Symptom der Lähmung durch die Großmächte, wobei die sachliche Schilderung von Pollards Ernennung als konkreter Beleg für Guterres&#x27; grundsätzliche institutionelle Kritik dient.</p>
+          <p class="section-sources">Quellen: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10400" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10400">
+            Quellenangaben (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10400" hidden>
+            <ul>
+            <li>Los Angeles Times, 25.12.2026, S. 2 — „Departing U.N. chief laments major powers&#x27;…“</li>
+            <li>Los Angeles Times, 25.12.2026, S. 2 — „Caretaker secretary-general named; permanent candidates rejected“</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10401" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10401">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Sicherheit &amp; Konflikte</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Selbstmordanschlag auf Trauerfeier in Pakistan</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10401">
+          <p class="comparison-text">Zu diesem Thema liegt nur eine einzige Quelle vor: die Los Angeles Times, in einem Artikel mit Byline von Riaz Khan und Munir Ahmed. Der Bericht schildert einen Selbstmordanschlag auf eine Trauerfeier im Nordwesten Pakistans, bei dem rund 27 Menschen getötet und etwa 20 verletzt wurden, und gibt die Einschätzung der Behörden wieder, wonach mit der pakistanischen Taliban verbundene Militante verantwortlich seien, die angeblich von Afghanistan aus operierten. Der Artikel rahmt den Anschlag als Angriff auf einen heiligen religiösen Anlass und zitiert eine scharfe Verurteilung der Täter als &quot;Feinde der Menschheit&quot;, wobei das Ereignis zugleich in den Kontext der wachsenden Spannungen zwischen Pakistan und Afghanistan gestellt wird. Da keine weitere Zeitung über das Ereignis berichtet, lässt sich kein Vergleich konkurrierender Perspektiven ziehen, doch die Los Angeles Times selbst verbindet nüchterne Tatsachenberichterstattung mit einer moralischen Einordnung, die sich aus offiziellen Verurteilungen des Anschlags speist.</p>
+          <p class="section-sources">Quellen: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10401" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10401">
+            Quellenangaben (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10401" hidden>
+            <ul>
+            <li>Los Angeles Times, 25.12.2026, S. 2</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10402" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10402">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomatie &amp; internationale Beziehungen</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Türkeis S-400-Transfer an Indonesien und Rückkehr zum F-35-Programm</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10402">
+          <p class="comparison-text">Zu diesem Thema liegt nur eine einzige Quelle vor. USA Today berichtet sachlich über den bevorstehenden Transfer von Russland stammenden S-400-Raketensystemen der Türkei an Indonesien und stellt den Schritt als Entwicklung dar, die Ankara den Weg zurück in das amerikanische F-35-Programm ebnen könnte, nachdem das Land wegen des ursprünglichen Kaufs der russischen Systeme jahrelang mit Sanktionen belegt war. Da keine weitere Zeitung über dieses Ereignis berichtet, lässt sich kein Vergleich unterschiedlicher Sichtweisen oder Gewichtungen ziehen.</p>
+          <p class="section-sources">Quellen: <b>USA Today</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10402" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10402">
+            Quellenangaben (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10402" hidden>
+            <ul>
+            <li>USA Today, 25.12.2026, S. 4</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10403" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10403">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Sicherheit &amp; Konflikte</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Rückzug der UNIFIL und die Notlage der christlichen Gemeinde im Südlibanon</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10403">
+          <p class="comparison-text">Zu diesem Thema liegt nur eine Quelle vor. In ihrem Artikel für die Washington Post richten Mohamad El Chamaa und Suzan Haidamous den Blick auf die menschliche und lokale Dimension: christliche Bewohner in der Pufferzone im Südlibanon, die angesichts des bevorstehenden Abzugs der UNIFIL-Friedenstruppe mit wirtschaftlichem Kollaps, Entvölkerung ihrer Dörfer und Zukunftsangst konfrontiert sind. Der Beitrag zitiert Einwohner, die die internationale Truppe als ihren letzten wirtschaftlichen und humanitären Rettungsanker beschreiben, zugespitzt in dem Satz &quot;Ohne die UNIFIL sind wir nichts.&quot; Da keine andere Zeitung dieses Thema aufgreift, lässt sich hier kein Vergleich mit einer konkurrierenden Einordnung ziehen.</p>
+          <p class="section-sources">Quellen: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10403" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10403">
+            Quellenangaben (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10403" hidden>
+            <ul>
+            <li>The Washington Post, 25.12.2026, S. 10</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10404" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10404">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Innenpolitik</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Wahlniederlage der Labor Party im australischen Bundesstaat Victoria</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10404">
+          <p class="comparison-text">Zu diesem Thema liegt nur eine einzige Quelle vor. In einem Meinungsbeitrag deutet The Washington Post die herbe Wahlniederlage der Labor Party im australischen Bundesstaat Victoria als eine ideologieübergreifende Mahnung: Die Zeitung argumentiert, die Labor-Regierung habe hohe Steuern erhoben und sich zu stark in Wirtschaft und Infrastrukturprojekte eingemischt, zugleich aber selbst grundlegende Leistungen wie Polizeiarbeit und Straßeninstandhaltung nicht erbracht, eine Pointe, die sich in der Schlagzeile über Schlaglöcher verdichtet, die eine Regierung verschlungen hätten. The Washington Post zieht daraus eine allgemeine Lehre, die nach eigener Darstellung über ideologische Lager hinausreicht: Regierungen, die zu viel wollten, täten am Ende nichts richtig.</p>
+          <p class="section-sources">Quellen: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10404" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10404">
+            Quellenangaben (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10404" hidden>
+            <ul>
+            <li>The Washington Post, 25.12.2026, S. 14</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10405" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10405">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Innenpolitik</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Reformvorschläge zur US-Sozialversicherung</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10405">
+          <p class="comparison-text">Zu diesem Thema liegt nur eine einzige Quelle vor. In einem Leitartikel vertritt The Washington Post die Ansicht, dass die verschiedenen Vorschläge von Senatoren, etwa die Abschaffung der Beitragsbemessungsgrenze durch Warren und Moreno, Johnsons Änderungen am Treuhandfonds oder der schuldenfinanzierte Investmentfonds von Kaine und Cassidy, allesamt unseriöse Scheinlösungen seien, die die Sozialversicherung langfristig nicht tragfähig machten. Die Zeitung argumentiert, die Politik müsse die Illusion aufgeben, das Programm in seiner jetzigen Form &quot;retten&quot; zu können, und sich stattdessen an den Gedanken gewöhnen, es durch ein schlankeres, bedürftigkeitsgeprüftes Modell zu ersetzen, wie es in anderen reichen Ländern üblich ist.</p>
+          <p class="section-sources">Quellen: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10405" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10405">
+            Quellenangaben (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10405" hidden>
+            <ul>
+            <li>The Washington Post, 25.12.2026, S. 14</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10406" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10406">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Sicherheit &amp; Konflikte</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Großbritannien weitet Drohnenverbotszonen aus</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10406">
+          <p class="comparison-text">Zu diesem Thema liegt nur eine einzige Quelle vor. In der Washington Post berichtet Greg Miller, dass Großbritannien seine Liste geschützter Militärstandorte, an denen Drohnenflüge untersagt sind, auf fast 200 Orte ausgeweitet hat. Anlass war eine Welle von Drohneneinflügen, darunter ein mutmaßlich dem Iran zugeschriebener Plan in der Nähe eines US-Luftwaffenstützpunkts. Der Beitrag konzentriert sich auf die operativen und rechtlichen Aspekte der Maßnahme und hebt die neuen Befugnisse der Behörden hervor, Drohnen abzuschießen und deren Betreiber festzunehmen, und stellt die Ausweitung als direkte Reaktion auf Bedrohungen dar, die bereits zu Evakuierungen und Abriegelungen an sensiblen Standorten geführt haben.</p>
+          <p class="section-sources">Quellen: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10406" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10406">
+            Quellenangaben (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10406" hidden>
+            <ul>
+            <li>The Washington Post, 25.12.2026, S. 10</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10407" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10407">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Technologie &amp; Medien</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">KI-Beschränkungen und der Wettbewerb zwischen den USA und China</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10407">
+          <p class="comparison-text">Da dieses Thema nur von einer einzigen Quelle behandelt wird, stellt der Artikel von Nitasha Tiku in The Washington Post keinen Vergleich zwischen Zeitungen dar, sondern dokumentiert eine Kontroverse innerhalb der KI-Forschungsgemeinschaft selbst. Der Beitrag beschreibt, wie das Unternehmen Anthropic neue Zugangsbeschränkungen für sein KI-Modell Claude eingeführt hat, mit der Begründung, autoritäre Regierungen wie China dürften diese Werkzeuge nicht nutzen, um den technologischen Rückstand gegenüber den Vereinigten Staaten aufzuholen. Zugleich räumt der Artikel der Kritik führender Forscher, die von der Einschränkung betroffen sind, breiten Raum ein: Sie argumentieren, der Schritt konzentriere in Wirklichkeit Macht bei wenigen großen KI-Unternehmen und untergrabe möglicherweise sogar die Sicherheit, indem er offene wissenschaftliche Zusammenarbeit einschränke. The Washington Post zeichnet den Vorfall damit als Beispiel für die Spannung zwischen der geopolitischen Rhetorik des Wettlaufs mit China und den praktischen Folgen für Forschungsfreiheit und Sicherheit.</p>
+          <p class="section-sources">Quellen: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10407" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10407">
+            Quellenangaben (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10407" hidden>
+            <ul>
+            <li>The Washington Post, 25.12.2026, S. 12</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10408" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10408">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Sicherheit &amp; Konflikte</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Russische Angriffe auf die ukrainische Energieinfrastruktur</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10408">
+          <p class="comparison-text">Dieses Thema wird ausschließlich von The Washington Post behandelt, und zwar in zwei Beiträgen, einem mit Autorenzeile von David L. Stern und Serhiy Morgunov, dem anderen unsigniert, die beide dieselbe Geschichte schildern und daher als eine einzige Stimme zu lesen sind. The Washington Post stellt die Kleinstadt Ukrainka in den Mittelpunkt, die um ein kritisches Wärmekraftwerk herum errichtet wurde, und schildert, wie wiederholte russische Angriffe seit 2024 den Bewohnern im fünften Winter seit der umfassenden Invasion Heizung, Strom und Wasser genommen haben, sodass manche inzwischen erwägen, den Ort ganz zu verlassen. Über die menschliche Dimension hinaus fügt die Berichterstattung eine gewichtige völkerrechtliche Ebene hinzu, indem sie festhält, dass eine Untersuchungskommission der Vereinten Nationen die systematischen Angriffe auf zivile Energieinfrastruktur als &quot;mit Vorsatz und im Rahmen einer staatlichen Politik, die Zivilbevölkerung von Strom und anderen essenziellen, energieabhängigen Dienstleistungen abzuschneiden und Leid zu verursachen&quot; eingestuft hat, was als Verbrechen gegen die Menschlichkeit gilt. Damit rahmt The Washington Post das Schicksal von Ukrainka nicht nur als lokale Notlage, sondern als Beispiel einer umfassenderen, gezielten russischen Politik gegenüber der ukrainischen Zivilbevölkerung.</p>
+          <p class="section-sources">Quellen: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10408" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10408">
+            Quellenangaben (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10408" hidden>
+            <ul>
+            <li>The Washington Post, 25.12.2026, S. 1 — „Ukrainian town built around energy plant…“</li>
+            <li>The Washington Post, 25.12.2026, S. 11 — „Town’s fortunes changed by escalation in…“</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10409" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10409">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomatie &amp; internationale Beziehungen</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Trumps Kampagne gegen den Internationalen Strafgerichtshof</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10409">
+          <p class="comparison-text">Beide Beiträge zu diesem Thema stammen von The Washington Post und zeichnen gemeinsam die Eskalation der Kampagne der Trump-Regierung gegen den Internationalen Strafgerichtshof nach, setzen dabei aber unterschiedliche Schwerpunkte. Der Artikel von Joshua Keating und Ellen Francis stellt die Auseinandersetzung in einen größeren geopolitischen Rahmen: Er hebt hervor, wie Außenminister Rubio droht, das Gericht &quot;Stein für Stein&quot; zu zerschlagen, sollte es den amerikanischen Forderungen nicht nachkommen, und weist zugleich darauf hin, dass Russland und China Bemühungen unterstützen, die Zuständigkeit des Gerichts einzuschränken, was die amerikanischen Sanktionen als Teil einer breiteren Front großer Mächte gegen das Tribunal erscheinen lässt. Der zweite Beitrag konzentriert sich stärker auf die institutionelle Konfrontation selbst: Er schildert die Sanktionen gegen Richter und Beamte im Detail und gibt den Verteidigern des Gerichts Raum, die argumentieren, dessen Unabhängigkeit und Glaubwürdigkeit stünden auf dem Spiel, während er zugleich Spaltungen zwischen europäischen und verbündeten Regierungen darüber aufzeigt, wie entschlossen auf den amerikanischen Druck reagiert werden soll. Das darin zitierte Statement, der Gerichtshof gehöre &quot;nicht Xi, Putin und Trump&quot;, sondern werde von Staaten, der Zivilgesellschaft und Millionen Menschen getragen, spiegelt die Sichtweise der Verteidiger des Gerichtshofs wider und nicht eine eigene redaktionelle Position von The Washington Post.</p>
+          <p class="section-sources">Quellen: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10409" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10409">
+            Quellenangaben (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10409" hidden>
+            <ul>
+            <li>The Washington Post, 25.12.2026, S. 1 — „Trump&#x27;s long war with ICC is…“</li>
+            <li>The Washington Post, 25.12.2026, S. 6 — „Rubio’s ire for ICC shows in…“</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10410" data-category="additional_coverage">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10410">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Zusätzliche Berichterstattung</span>
+            <span class="coverage-badge">1 Quelle · 1 Sprache</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">US domestic politics</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10410">
+          <p class="comparison-text">Zusätzliche Berichterstattung (nicht in einen quellenübergreifenden Vergleich einbezogen): Not included - domestic political negotiation with no international dimension. Wichtiges Zitat: &quot;&quot;</p>
+          <p class="section-sources">Quellen: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10410" data-copied-label="Kopiert!">🔗 Link kopieren</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10410">
+            Quellenangaben (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10410" hidden>
+            <ul>
+            <li>The Washington Post, 25.12.2026, S. 1</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-link" href="accessibility.html">Barrierefreiheitserklärung</a>
+    <a class="footer-link" href="terms.html">Nutzungsbedingungen</a>
+    <a class="footer-link" href="privacy.html">Datenschutzerklärung</a>
+  </footer>
+  <script>
+    function toggleSection(header) {
+      var body = document.getElementById(header.getAttribute('aria-controls'));
+      var wasExpanded = header.getAttribute('aria-expanded') === 'true';
+      header.setAttribute('aria-expanded', String(!wasExpanded));
+      body.hidden = wasExpanded;
+    }
+
+    document.addEventListener('click', function (e) {
+      var shareBtn = e.target.closest('.share-link-btn');
+      if (shareBtn) {
+        var url = location.origin + location.pathname + '#' + shareBtn.getAttribute('data-anchor');
+        navigator.clipboard.writeText(url).then(function () {
+          if (!shareBtn.dataset.original) { shareBtn.dataset.original = shareBtn.textContent; }
+          shareBtn.textContent = shareBtn.getAttribute('data-copied-label');
+          clearTimeout(shareBtn._copyTimeout);
+          shareBtn._copyTimeout = setTimeout(function () {
+            shareBtn.textContent = shareBtn.dataset.original;
+          }, 1600);
+        });
+        return;
+      }
+
+      var header = e.target.closest('.section-header');
+      if (header) {
+        toggleSection(header);
+        return;
+      }
+
+      var toggleAll = e.target.closest('.toggle-all-btn');
+      if (toggleAll) {
+        var headers = document.querySelectorAll('.section-header');
+        var anyCollapsed = Array.prototype.some.call(headers, function (h) {
+          return h.getAttribute('aria-expanded') === 'false';
+        });
+        headers.forEach(function (h) {
+          var body = document.getElementById(h.getAttribute('aria-controls'));
+          h.setAttribute('aria-expanded', String(anyCollapsed));
+          body.hidden = !anyCollapsed;
+        });
+        return;
+      }
+
+      var toggle = e.target.closest('.citations-toggle');
+      document.querySelectorAll('.citations-popup:not([hidden])').forEach(function (popup) {
+        if (!toggle || popup.id !== toggle.getAttribute('aria-controls')) {
+          popup.hidden = true;
+          var btn = document.querySelector('[aria-controls="' + popup.id + '"]');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      if (toggle) {
+        var popup = document.getElementById(toggle.getAttribute('aria-controls'));
+        var wasHidden = popup.hidden;
+        popup.hidden = !wasHidden;
+        toggle.setAttribute('aria-expanded', String(wasHidden));
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.citations-popup:not([hidden])').forEach(function (popup) {
+          popup.hidden = true;
+        });
+        return;
+      }
+      var header = e.target.closest('.section-header');
+      if (header && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        toggleSection(header);
+      }
+    });
+  </script>
+</body>
+</html>
