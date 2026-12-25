@@ -13,7 +13,7 @@ Rules:
     language is installed) and held out of screening.
   - Real-edition test before the full run: three pages spread over the document are OCR'd first; the file is real if at least
     one of them returns 800+ characters (lines mentioning tradingref.com are not counted). Otherwise it is held as suspect.
-  - Caps: 450 pages a day, 90 pages for a single file (OCR_MAX_FILE_PAGES; larger files are held with a reason, config.json
+  - Caps: 600 pages a day, 250 pages for a single file (OCR_MAX_FILE_PAGES; larger files are held with a reason, config.json
     "ocr_max_file_pages" can only lower it), 15 minutes a file, 45 minutes for the stage. A file that times out keeps the pages it
     finished, and the helper task is ended (schtasks /End) and awaited before the next file starts.
   - A file that is byte-identical to an earlier file of the same newspaper that has usable text is not OCR'd (screening treats it as a
@@ -39,7 +39,7 @@ CONFIG_FILE = PROJECT_ROOT / "automation_state" / "config.json"
 FLAG_KEY = "ocr_stage"
 MODE_KEY = "ocr_mode"                      # "task" (default) or "direct"; only a developer in a session uses "direct"
 
-MAX_PAGES_PER_DAY = 450
+MAX_PAGES_PER_DAY = 600   # raised 450 -> 600 on 2026-12-20; at the measured ~2.5 s/page that is ~25 min, inside the 45-minute stage budget
 FILE_BUDGET_SECONDS = 15 * 60
 STAGE_BUDGET_SECONDS = 45 * 60
 LOW_TEXT_CHARS_PER_PAGE = 100              # a file averaging less than this is image-only
@@ -55,7 +55,9 @@ def load_config(path: Path = CONFIG_FILE) -> dict:
 
 MAX_PAGES_KEY = "ocr_max_pages"
 MAX_FILE_PAGES_KEY = "ocr_max_file_pages"
-OCR_MAX_FILE_PAGES = 90                    # a single file above this is not OCR'd (weekend editions, e.g. the NYT Sunday paper, 141 MB)
+OCR_MAX_FILE_PAGES = 250                   # a single file above this is not OCR'd; 90 -> 250 after the 164-page (12.12) and 198-page (19.12)
+                                           # Telegraph weekend editions were held. 250 pages is ~10.5 min at ~2.5 s/page, inside the 15-minute file
+                                           # budget. The daily cap (600) still applies to the total.
 OVER_FILE_CAP_REASON = "מעל תקרת עמודים לקובץ, כנראה מהדורת סוף שבוע"
 
 

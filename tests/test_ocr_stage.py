@@ -358,6 +358,32 @@ class StageTest(unittest.TestCase):
         self.assertTrue(s["recovered"][0]["partial"])
         self.assertEqual(self.texts(fid)[:3], ["p1", "p2", ""])
 
+    def test_a_file_over_its_15_minute_budget_keeps_its_pages_and_goes_to_screening_as_partial(self):
+        # the largest file the 250-page cap now admits: the helper runs out of time after 100 pages
+        fid = self.add_file("Daily Telegraph", 250)
+        seen = {}
+
+        def runner(pngs, timeout_seconds, mode, job_name):
+            if job_name == "sample":
+                return {k: REAL for k in pngs}
+            seen["timeout"] = timeout_seconds
+            err = TimeoutError("slow")
+            err.partial = {str(i): f"page {i}" for i in range(100)}
+            raise err
+
+        s = self.run_stage(runner=runner)
+        self.assertEqual(seen["timeout"], ocr.FILE_BUDGET_SECONDS)
+        self.assertEqual(ocr.FILE_BUDGET_SECONDS, 15 * 60)
+        self.assertEqual([(r["id"], r["partial"]) for r in s["recovered"]], [(fid, True)])
+        self.assertEqual(s["failed"], [])
+        texts = self.texts(fid)
+        self.assertEqual(texts[:100], [f"page {i}" for i in range(100)])  # what was read is kept
+        self.assertEqual(texts[100:], [""] * 150)
+        needs = [{"id": fid, "file_name": f"Daily Telegraph {fid}.pdf"}]
+        to_screen, excluded, holds = da.ocr_screening_plan([], [], needs, s)
+        self.assertEqual([n["id"] for n in to_screen], [fid])  # screening reads the partial file
+        self.assertEqual((excluded, holds), ([], []))
+
     def test_an_unexpected_error_never_escapes(self):
         a = self.add_file("USA Today", 4)
         with mock.patch.object(ocr.eng, "render_pages", side_effect=RuntimeError("boom")):
@@ -376,36 +402,54 @@ class StageTest(unittest.TestCase):
         self.assertNotIn(other, ids)
 
     def test_the_daily_page_cap_can_be_lowered_in_config_but_never_raised(self):
-        self.assertEqual(ocr.resolve_max_pages({}), 450)
+        self.assertEqual(ocr.resolve_max_pages({}), 600)
         self.assertEqual(ocr.resolve_max_pages({"ocr_max_pages": 300}), 300)
-        self.assertEqual(ocr.resolve_max_pages({"ocr_max_pages": 9000}), 450)
+        self.assertEqual(ocr.resolve_max_pages({"ocr_max_pages": 9000}), 600)
         for bad in (0, -5, "300", None, True, 1.5):
-            self.assertEqual(ocr.resolve_max_pages({"ocr_max_pages": bad}), 450, bad)
+            self.assertEqual(ocr.resolve_max_pages({"ocr_max_pages": bad}), 600, bad)
 
     def test_a_file_over_the_per_file_page_cap_is_held_with_a_reason_and_never_sent(self):
-        big, small = self.add_file("USA Today", 120), self.add_file("Globe and Mail", 10)
+        big, small = self.add_file("USA Today", 251), self.add_file("Globe and Mail", 10)
         runner = self.runner_returning()
         s = self.run_stage(runner=runner)
         self.assertEqual([r["id"] for r in s["recovered"]], [small])
         self.assertEqual([r["id"] for r in s["failed"]], [big])
-        self.assertEqual(s["over_file_cap"], [{"id": big, "file_name": f"USA Today {1}.pdf", "pages": 120, "cap": 90}])
+        self.assertEqual(s["over_file_cap"], [{"id": big, "file_name": f"USA Today {1}.pdf", "pages": 251, "cap": 250}])
         self.assertIn("מעל תקרת עמודים לקובץ, כנראה מהדורת סוף שבוע", self.hold(big))
-        self.assertEqual(self.texts(big), [""] * 120)
+        self.assertEqual(self.texts(big), [""] * 251)
         self.assertNotIn(f"file_{big}", runner.calls)
 
+    def test_two_image_files_on_a_weekend_fit_the_daily_cap(self):
+        big, other = self.add_file("Daily Telegraph", 198), self.add_file("Guardian", 250)
+        s = self.run_stage()
+        self.assertEqual(sorted(r["id"] for r in s["recovered"]), [big, other])
+        self.assertEqual(s["failed"], [])
+
     def test_exactly_the_cap_is_allowed_and_the_cap_can_be_lowered(self):
-        fid = self.add_file("USA Today", 90)
+        fid = self.add_file("USA Today", 250)
         self.assertEqual([r["id"] for r in self.run_stage()["recovered"]], [fid])
         other = self.add_file("Globe and Mail", 40)
         s = self.run_stage(max_file_pages=30)
         self.assertEqual([r["id"] for r in s["failed"]], [other])
 
     def test_the_per_file_cap_can_be_lowered_in_config_but_never_raised(self):
-        self.assertEqual(ocr.resolve_max_file_pages({}), 90)
+        self.assertEqual(ocr.resolve_max_file_pages({}), 250)
         self.assertEqual(ocr.resolve_max_file_pages({"ocr_max_file_pages": 60}), 60)
-        self.assertEqual(ocr.resolve_max_file_pages({"ocr_max_file_pages": 500}), 90)
+        self.assertEqual(ocr.resolve_max_file_pages({"ocr_max_file_pages": 500}), 250)
         for bad in (0, -5, "60", None, True, 1.5):
-            self.assertEqual(ocr.resolve_max_file_pages({"ocr_max_file_pages": bad}), 90, bad)
+            self.assertEqual(ocr.resolve_max_file_pages({"ocr_max_file_pages": bad}), 250, bad)
+
+    def test_the_caps_fit_the_time_budgets_at_the_measured_speed(self):
+        # measured 2.4-2.5 s/page on 3.12 and 4.12 (168 pages in 426 s, 295 in 745 s); 3 s/page leaves headroom
+        self.assertEqual((ocr.OCR_MAX_FILE_PAGES, ocr.MAX_PAGES_PER_DAY), (250, 600))
+        self.assertLess(ocr.OCR_MAX_FILE_PAGES * 3, ocr.FILE_BUDGET_SECONDS)
+        self.assertLess(ocr.MAX_PAGES_PER_DAY * 3, ocr.STAGE_BUDGET_SECONDS)
+
+    def test_a_198_page_weekend_edition_is_now_read(self):
+        tele = self.add_file("Daily Telegraph", 198)
+        s = self.run_stage()
+        self.assertEqual([r["id"] for r in s["recovered"]], [tele])
+        self.assertEqual(s["over_file_cap"], [])
 
     def test_flag_default_is_off(self):
         self.assertFalse(ocr.ocr_enabled({}))
