@@ -15,6 +15,7 @@ same convention as render.py.
 import json
 import re
 import shutil
+import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -4043,10 +4044,38 @@ def backup_database() -> None:
         print(f"  *** WARNING: DB backup failed ({exc}) - pipeline result above is unaffected ***")
 
 
+_TIMINGS: list[tuple[str, float]] = []
+_TICK = [0.0]
+
+
+def _tick(label: str) -> None:
+    """Timing only (2026-12-15): records the seconds since the previous tick; nothing is printed here (one summary line is
+    printed at the end by _print_timing_summary). Never raises, never changes what publish does."""
+    try:
+        now = time.monotonic()
+        if not _TICK[0]:
+            _TICK[0] = now
+        _TIMINGS.append((label, now - _TICK[0]))
+        _TICK[0] = now
+    except Exception:
+        pass
+
+
+def _print_timing_summary() -> None:
+    """The one line added to the log. Never raises."""
+    try:
+        print("PUBLISH TIMING: " + " | ".join(f"{l}={s:.0f}s" for l, s in _TIMINGS if l != "start")
+              + f" | total={sum(s for _, s in _TIMINGS):.0f}s", flush=True)
+    except Exception:
+        pass
+
+
 def run() -> None:
+    _tick("start")
     conn = get_connection()
     init_db(conn)
     entries = [(r["report_date"], json.loads(r["sources_included"])) for r in get_all_reports(conn)]
+    _tick("load reports")
 
     if not entries:
         conn.close()
@@ -4058,14 +4087,19 @@ def run() -> None:
     _copy_favicons()
     _copy_map()
     _copy_reports_to_docs()
+    _tick("copy fonts/logo/map/reports to docs")
 
     # Computed here (rather than at the very end, as before) because
     # build_homepage_html() now needs manifest["countries"] to statically
     # tag the map's accessibility markup - see _load_map_svg_inline().
     manifest = build_manifest(conn, entries)
+    _tick("build_manifest")
     trends_data = build_trends_json(conn)
+    _tick("build_trends_json")
     trends_map_data = build_trends_map_json(conn)
+    _tick("build_trends_map_json")
     _write_section_content_files(conn, entries)
+    _tick("write section content files")
 
     # Biweekly narrative-trends reports (src/reporting/synthesize_biweekly.py) -
     # pre-fetched here, same reason as manifest/trends_data above: conn closes
@@ -4080,6 +4114,7 @@ def run() -> None:
         biweekly_periods_data.append({**dict(p), "topics": topics, "topic_count": len(topics)})
 
     conn.close()
+    _tick("prefetch biweekly")
 
     # All three languages build every page type below - German joined
     # archive/about/topic/accessibility/terms/homepage together on 2026-09-22
@@ -4146,6 +4181,7 @@ def run() -> None:
                 (out_dir / out_name).write_text(biweekly_html, encoding="utf-8")
         if biweekly_periods_data:
             print(f"  wrote {len(biweekly_periods_data)} biweekly report page(s) for '{lang}'")
+            _tick(f"biweekly pages for '{lang}'")
 
         # German joined the trilingual set on 2026-09-22 (previously accessibility.html/
         # terms.html/the homepage stayed he/en-only) - all three now build for every
@@ -4171,6 +4207,7 @@ def run() -> None:
         homepage_html = build_homepage_html(lang, is_root=False, countries=manifest["countries"])
         (DOCS_DIR / lang / "index.html").write_text(homepage_html, encoding="utf-8")
         print(f"  wrote index.html (homepage) for '{lang}'")
+        _tick(f"static pages for '{lang}'")
 
     root_archive_html = build_index_html(
         entries,
@@ -4191,8 +4228,10 @@ def run() -> None:
     root_homepage_html = build_homepage_html("he", is_root=True, countries=manifest["countries"])
     (DOCS_DIR / "index.html").write_text(root_homepage_html, encoding="utf-8")
     print(f"  wrote {DOCS_DIR / 'index.html'} (root homepage, Hebrew default)")
+    _tick("root archive + homepage")
 
     _write_manifest(manifest)
+    _tick("write manifest")
     print(f"  wrote manifest.json ({len(manifest['sections'])} section(s), {len(manifest['countries'])} countrie(s))")
     print(f"  wrote {len(entries) * len(ALL_LANGS)} section-content file(s) under assets/data/content/")
 
@@ -4206,9 +4245,13 @@ def run() -> None:
     print(f"  wrote trends_map.json ({len(trends_map_data.get('tiles', []))} tile(s))")
     print(f"  wrote trends.json ({len(trends_data['countries'])} eligible countrie(s), {len(trends_data['weeks'])} week(s))")
 
+    _tick("write trends files")
+
     print(f"\nPublish complete: {len(entries)} report date(s) -> {DOCS_DIR}")
 
     backup_database()
+    _tick("backup_database")
+    _print_timing_summary()
 
 
 if __name__ == "__main__":
