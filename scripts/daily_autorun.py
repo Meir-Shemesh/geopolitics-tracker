@@ -591,6 +591,21 @@ def synthesis_volume_note(today: str) -> tuple[str, bool]:
     return f"{n} articles (threshold {SYNTHESIS_VOLUME_WARN_THRESHOLD})", False
 
 
+NAME_LEAK_FLAG_PREFIX = "NEWSPAPER NAME IN HEBREW LETTERS"
+
+
+def name_leak_attention_notes(today: str) -> list[str]:
+    """Lines of review_flags/<today>.txt that report a newspaper name written in Hebrew letters in published text.
+    Read-only; empty when there are none or the file does not exist. Never raises."""
+    try:
+        path = PROJECT_ROOT / "data" / "processed" / "review_flags" / f"{today}.txt"
+        if not path.exists():
+            return []
+        return [ln.strip() for ln in path.read_text(encoding="utf-8").splitlines() if ln.startswith(NAME_LEAK_FLAG_PREFIX)]
+    except Exception as e:  # noqa: BLE001
+        return [f"check failed ({e!r})"]
+
+
 def load_env() -> None:
     """Same convention as every pipeline script - python-dotenv from .env at
     the project root, no new dependency (already in requirements.txt)."""
@@ -825,6 +840,10 @@ def _run_day(today, log, fh, log_path) -> int:
             if not day_ok:
                 log("synthesize failed twice - aborting today's run entirely (no render/publish/git).")
 
+        leak_notes = name_leak_attention_notes(today) if day_ok else []
+        for note in leak_notes:
+            log(f"ATTENTION: {note}")
+
         if day_ok:
             r = run_step(log, "orphan_review", ["scripts.orphan_review"])
             results["orphan_review"] = r  # informational only - never fails the day (see CLAUDE.md: report, don't fix silently)
@@ -890,6 +909,10 @@ def _run_day(today, log, fh, log_path) -> int:
                             + ", ".join(f"{o['file_name']}: {o['pages']} pages" for o in ocr_summary['over_file_cap']) + ")"
                             if ocr_summary.get("over_file_cap") else "")
                          + (f" - {ocr_summary['note']}" if ocr_summary.get("note") else ""))
+        if leak_notes:
+            lines.append(f"  *** ATTENTION: {len(leak_notes)} newspaper name(s) in Hebrew letters remain in today's published "
+                         f"Hebrew text after the rewrite and the targeted repair (published as is, flagged in review_flags): ***")
+            lines += [f"    - {note}" for note in leak_notes]
         lines.append(f"  biweekly check: {biweekly_note}")
         lines.append(f"  synthesize input volume: {volume_note}")
         if shift_notes:

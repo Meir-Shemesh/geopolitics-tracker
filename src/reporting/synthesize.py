@@ -1238,7 +1238,157 @@ def hebrew_name_retry_feedback(tells: dict[str, str]) -> str:
     )
 
 
+# --- Targeted repair of a Hebrew-letter newspaper name that survives the rewrite (same idea as repair_mixed_script) ----
+# 19.12 section 9941: "בפרנקפורטר אלגמיינה צייטונג" survived the one rewrite and was published as is (flag only). A small
+# call now fixes just those words; the cost goes against the same per-run cap as the mixed-script rescue. Any failure
+# means the previous behaviour: publish as is, flag in review_flags, ATTENTION in the daily email. Never blocks, no fallback.
+HEBREW_NAME_REPAIR_MAX_ITEMS = 4
+_HEBREW_NAME_FIELDS = ("topic_label_he", "comparison_text_he")
+_NAME_REPAIR_PREFIX = r"(?:[א-ת]{1,3}-)?"
+
+NAME_REPAIR_TOOL = {
+    "name": "record_name_repairs",
+    "description": "Record the exact replacement for each newspaper name written in Hebrew letters.",
+    "strict": True,
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "repairs": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {"broken": {"type": "string"}, "fixed": {"type": "string"}},
+                    "required": ["broken", "fixed"],
+                    "additionalProperties": False,
+                },
+            }
+        },
+        "required": ["repairs"],
+        "additionalProperties": False,
+    },
+}
+
+
+def _allowed_repair_names(topic_articles) -> set[str]:
+    """Display names of the newspapers that wrote this topic's articles - the only names a repair may insert."""
+    return {NEWSPAPER_DISPLAY_NAMES[a["newspaper"]] for a in topic_articles if a.get("newspaper") in NEWSPAPER_DISPLAY_NAMES}
+
+
+def repair_hebrew_newspaper_names(client, topic, topic_articles, comparison: dict) -> tuple[dict, dict] | None:
+    """(usage, repaired comparison) or None when the repair cannot be trusted. Only the broken phrases change, in the
+    two Hebrew fields; every replacement must be [Hebrew prefix + hyphen +] the exact display name of one of the topic's
+    own newspapers, and the repaired text must pass the name, mixed-script, foreign-script and suspicious checks."""
+    allowed = _allowed_repair_names(topic_articles)
+    contexts: dict[str, str] = {}
+    for field in _HEBREW_NAME_FIELDS:
+        text = comparison.get(field) or ""
+        for tell in hebrew_newspaper_name_tells(text):
+            at = text.replace("׳", "'").replace("’", "'").find(tell)
+            if at >= 0:
+                contexts.setdefault(tell, text[max(0, at - _REPAIR_CONTEXT): at + len(tell) + _REPAIR_CONTEXT])
+    if not contexts or not allowed:
+        return None
+    listing = "\n".join(f'- Hebrew-letter newspaper name near: "{tell}" | context: "{c}"' for tell, c in contexts.items())
+    names = ", ".join(f'"{n}"' for n in sorted(allowed))
+    try:
+        response = client.messages.create(
+            model=MODEL,
+            max_tokens=600,
+            tools=[NAME_REPAIR_TOOL],
+            tool_choice={"type": "tool", "name": "record_name_repairs"},
+            messages=[{"role": "user", "content": (
+                "Each context below, from a Hebrew text, writes a newspaper name in Hebrew letters. A newspaper name must "
+                "stay in its exact Latin spelling. For each context give `broken`: the complete run of consecutive "
+                "Hebrew words that spells the name, copied exactly from the context, including an attached prefix letter "
+                "such as ב; and `fixed`: its replacement, which is the exact Latin name, with a hyphen after a Hebrew "
+                "prefix letter when `broken` began with one (for example ב-Frankfurter Allgemeine Zeitung). Use only these "
+                f"names: {names}. If one run covers several tells, give one repair for the whole run.\n\n" + listing)}],
+        )
+        record_api_usage("synthesize_stage2_name_repair", MODEL, response.usage, ref=topic["topic_label_en"][:60])
+        _rescue_add_cost(response.usage)
+        repairs = next(b for b in response.content if b.type == "tool_use").input["repairs"]
+        # the model may list one phrase several times (one entry per tell); keep one entry per `broken`, and refuse
+        # an answer that gives two different replacements for the same phrase
+        by_broken: dict[str, dict] = {}
+        for r in repairs or []:
+            if by_broken.setdefault(r["broken"], r)["fixed"] != r["fixed"]:
+                return None
+        repairs = list(by_broken.values())
+        if not repairs or len(repairs) > HEBREW_NAME_REPAIR_MAX_ITEMS:
+            return None
+        name_alt = "|".join(re.escape(n) for n in sorted(allowed, key=len, reverse=True))
+        fixed_re = re.compile(rf"{_NAME_REPAIR_PREFIX}(?:{name_alt})")
+        repaired = dict(comparison)
+        for r in repairs:
+            broken, fixed = r["broken"], r["fixed"]
+            if (not broken or "\n" in broken or "\n" in fixed or not fixed_re.fullmatch(fixed)
+                    or not hebrew_newspaper_name_tells(broken)
+                    or abs(len(fixed) - len(broken)) > 40
+                    or not any(broken in (comparison.get(f) or "") for f in _HEBREW_NAME_FIELDS)):
+                return None
+            # the Hebrew prefix of `broken`, if any, must survive as the prefix of `fixed`
+            first = broken.split(" ", 1)[0]
+            if "-" in fixed and not first.startswith(fixed.split("-", 1)[0]):
+                return None
+            for field in _HEBREW_NAME_FIELDS:
+                repaired[field] = (repaired.get(field) or "").replace(broken, fixed)
+        if (_hebrew_name_tells_in(repaired) or _suspicious_langs(repaired)
+                or any(mixed_script_words(repaired.get(f) or "") or foreign_script_chars(repaired.get(f) or "")
+                       for f in _HEBREW_NAME_FIELDS)):
+            return None
+        usage = {
+            "input_tokens": response.usage.input_tokens,
+            "output_tokens": response.usage.output_tokens,
+            "cache_creation_input_tokens": getattr(response.usage, "cache_creation_input_tokens", 0) or 0,
+            "cache_read_input_tokens": getattr(response.usage, "cache_read_input_tokens", 0) or 0,
+        }
+    except Exception as exc:  # noqa: BLE001 - a failed repair just means the text stays flagged
+        print(f"  name repair for '{topic['topic_label_en']}' failed ({exc}).")
+        return None
+    print(f"  topic '{topic['topic_label_en']}': repaired Hebrew-letter newspaper name(s): "
+          + ", ".join(f"{r['broken']} -> {r['fixed']}" for r in repairs))
+    return usage, repaired
+
+
+def _set_stage2_outcome(topic, kind: str, outcome: str) -> None:
+    """Overwrite the outcome of this topic's events of one kind (the rewrite already closed them). Never raises."""
+    try:
+        ids = list(topic.get("article_ids") or [])
+        with _STAGE2_LOCK:
+            for e in STAGE2_EVENT_LOG:
+                if e["kind"] == kind and e["topic"] == topic.get("topic_label_en", "?") and e["article_ids"] == ids:
+                    e["outcome"] = outcome
+    except Exception:
+        pass
+
+
+def _repair_leftover_hebrew_names(client, topic, topic_articles, usage, comparison):
+    """After the one rewrite: if a Hebrew-letter newspaper name is still there, try the small targeted repair (two tries,
+    a fraction of a cent each). None of it can fail the run; the leftover then stays published and flagged as before."""
+    try:
+        if not _hebrew_name_tells_in(comparison):
+            return usage, comparison
+        if not _rescue_budget_left():
+            print(f"  name repair skipped for '{topic['topic_label_en']}': cost cap ${MIXED_SCRIPT_RESCUE_MAX_COST_USD} reached.")
+            return usage, comparison
+        repaired = (repair_hebrew_newspaper_names(client, topic, topic_articles, comparison)
+                    or repair_hebrew_newspaper_names(client, topic, topic_articles, comparison))
+        if not repaired:
+            print(f"  name repair for '{topic['topic_label_en']}' did not produce a trustworthy fix - published as is, flagged.")
+            return usage, comparison
+        _set_stage2_outcome(topic, "hebrew_names", "resolved_by_repair")
+        return usage, repaired[1]
+    except Exception as exc:  # noqa: BLE001
+        print(f"  name repair for '{topic['topic_label_en']}' crashed ({type(exc).__name__}: {exc}); published as is, flagged.")
+        return usage, comparison
+
+
 def _retry_for_hebrew_newspaper_names(client, topic, topic_articles, usage, comparison):
+    usage, comparison = _rewrite_once_for_hebrew_newspaper_names(client, topic, topic_articles, usage, comparison)
+    return _repair_leftover_hebrew_names(client, topic, topic_articles, usage, comparison)
+
+
+def _rewrite_once_for_hebrew_newspaper_names(client, topic, topic_articles, usage, comparison):
     """A newspaper name rendered in Hebrew letters ("טלגרף" for The Daily Telegraph) is the most frequent defect left in
     the Hebrew text: 49 of 2,338 October sections, flagged on each of the last 11 days (PROJECT_LOG 4.113). Same shape as
     the framing gate: one rewrite with explicit feedback, only when the deterministic check fires. A failed, suspicious or
