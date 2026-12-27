@@ -1,0 +1,2427 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") {
+        document.documentElement.setAttribute("data-theme", stored);
+      }
+    } catch (e) {}
+  })();
+  function __themeIsDark() {
+    var stored = document.documentElement.getAttribute("data-theme");
+    if (stored === "dark") return true;
+    if (stored === "light") return false;
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  function __syncThemeToggles() {
+    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(__themeIsDark()));
+    });
+  }
+  function __toggleTheme() {
+    try {
+      var next = __themeIsDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    } catch (e) {}
+    __syncThemeToggles();
+  }
+  document.addEventListener("DOMContentLoaded", __syncThemeToggles);
+</script>
+<script>
+  (function () {
+    try {
+      if (navigator.sendBeacon) {
+        var payload = JSON.stringify({ referrer: document.referrer });
+        navigator.sendBeacon("https://geopolitics-analytics.meirshemesh.workers.dev/collect", new Blob([payload], { type: "text/plain" }));
+      }
+    } catch (e) {}
+  })();
+</script>
+<title>Daily Geopolitics Report - Sunday, December 27, 2026</title>
+<link rel="icon" href="../assets/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+<style>
+  @font-face {
+    font-family: "Assistant";
+    src: url("../assets/fonts/Assistant-Variable.ttf") format("truetype-variations");
+    font-weight: 200 800;
+  }
+
+  :root {
+  --tok-security_conflict-color: #8a3324;
+  --tok-security_conflict-bg: #f7e6e2;
+  --tok-diplomacy_international-color: #2a5b8a;
+  --tok-diplomacy_international-bg: #e3edf5;
+  --tok-trade_economics-color: #8a6114;
+  --tok-trade_economics-bg: #faf1dd;
+  --tok-domestic_politics-color: #5c3d82;
+  --tok-domestic_politics-bg: #f0e9f6;
+  --tok-migration_society-color: #1f6f76;
+  --tok-migration_society-bg: #e6f3f2;
+  --tok-society_culture-color: #a5457a;
+  --tok-society_culture-bg: #f8e8f0;
+  --tok-technology_media-color: #3d6b3d;
+  --tok-technology_media-bg: #e9f2e6;
+  --tok-energy_environment-color: #7a6a1a;
+  --tok-energy_environment-bg: #f5f0dd;
+  --tok-additional_coverage-color: #6b6560;
+  --tok-additional_coverage-bg: #efece6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+      --tok-security_conflict-color: #e0a08f;
+  --tok-security_conflict-bg: #3a2019;
+      --tok-diplomacy_international-color: #8fb8dd;
+  --tok-diplomacy_international-bg: #182a38;
+      --tok-trade_economics-color: #e0b859;
+  --tok-trade_economics-bg: #332a13;
+      --tok-domestic_politics-color: #c6a6ea;
+  --tok-domestic_politics-bg: #2c2138;
+      --tok-migration_society-color: #6fc9d0;
+  --tok-migration_society-bg: #12302f;
+      --tok-society_culture-color: #e2a0c6;
+  --tok-society_culture-bg: #381e2c;
+      --tok-technology_media-color: #8fc98f;
+  --tok-technology_media-bg: #1c2e1c;
+      --tok-energy_environment-color: #cdbb5c;
+  --tok-energy_environment-bg: #2e2913;
+      --tok-additional_coverage-color: #a89f91;
+  --tok-additional_coverage-bg: #2a2620;
+  }
+}
+:root[data-theme="dark"] {
+    --tok-security_conflict-color: #e0a08f;
+  --tok-security_conflict-bg: #3a2019;
+    --tok-diplomacy_international-color: #8fb8dd;
+  --tok-diplomacy_international-bg: #182a38;
+    --tok-trade_economics-color: #e0b859;
+  --tok-trade_economics-bg: #332a13;
+    --tok-domestic_politics-color: #c6a6ea;
+  --tok-domestic_politics-bg: #2c2138;
+    --tok-migration_society-color: #6fc9d0;
+  --tok-migration_society-bg: #12302f;
+    --tok-society_culture-color: #e2a0c6;
+  --tok-society_culture-bg: #381e2c;
+    --tok-technology_media-color: #8fc98f;
+  --tok-technology_media-bg: #1c2e1c;
+    --tok-energy_environment-color: #cdbb5c;
+  --tok-energy_environment-bg: #2e2913;
+    --tok-additional_coverage-color: #a89f91;
+  --tok-additional_coverage-bg: #2a2620;
+}
+[data-category="security_conflict"] { --cat-color: var(--tok-security_conflict-color); --cat-bg: var(--tok-security_conflict-bg); }
+[data-category="diplomacy_international"] { --cat-color: var(--tok-diplomacy_international-color); --cat-bg: var(--tok-diplomacy_international-bg); }
+[data-category="trade_economics"] { --cat-color: var(--tok-trade_economics-color); --cat-bg: var(--tok-trade_economics-bg); }
+[data-category="domestic_politics"] { --cat-color: var(--tok-domestic_politics-color); --cat-bg: var(--tok-domestic_politics-bg); }
+[data-category="migration_society"] { --cat-color: var(--tok-migration_society-color); --cat-bg: var(--tok-migration_society-bg); }
+[data-category="society_culture"] { --cat-color: var(--tok-society_culture-color); --cat-bg: var(--tok-society_culture-bg); }
+[data-category="technology_media"] { --cat-color: var(--tok-technology_media-color); --cat-bg: var(--tok-technology_media-bg); }
+[data-category="energy_environment"] { --cat-color: var(--tok-energy_environment-color); --cat-bg: var(--tok-energy_environment-bg); }
+[data-category="additional_coverage"] { --cat-color: var(--tok-additional_coverage-color); --cat-bg: var(--tok-additional_coverage-bg); }
+
+  :root {
+    --bg: #e8dfc9;
+    --bg-elevated: #fffbf2;
+    --text: #1c1712;
+    --text-muted: #5f5240;
+    --border: #cdb98d;
+    --masthead-accent: #8f2c22;
+    --accent2: #a8702f;
+    --pill-bg: #fffbf2;
+    --pill-text: #1c1712;
+    --pill-border: #cdb98d;
+    --chip-selected-text: #ffffff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b1815;
+      --bg-elevated: #242019;
+      --text: #f1ebe0;
+      --text-muted: #b6ac98;
+      --border: #3c3527;
+      --masthead-accent: #df6f5f;
+      --accent2: #dba75c;
+      --pill-bg: #242019;
+      --pill-text: #f1ebe0;
+      --pill-border: #3c3527;
+      --chip-selected-text: #2a1210;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1b1815;
+    --bg-elevated: #242019;
+    --text: #f1ebe0;
+    --text-muted: #b6ac98;
+    --border: #3c3527;
+    --masthead-accent: #df6f5f;
+    --accent2: #dba75c;
+    --pill-bg: #242019;
+    --pill-text: #f1ebe0;
+    --pill-border: #3c3527;
+    --chip-selected-text: #2a1210;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Assistant", system-ui, sans-serif;
+    line-height: 1.7;
+  }
+
+  
+  .top-nav {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 0.65rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .top-nav-logo-link { display: flex; align-items: center; }
+  .top-nav-logo { height: 56px; width: auto; display: block; }
+  .top-nav-links { display: flex; align-items: center; gap: 1.1rem; }
+  .top-nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .top-nav-link:hover {
+    color: var(--masthead-accent);
+    text-decoration: underline;
+  }
+
+  .category-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: .55rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+  }
+  /* Only the category pills scroll horizontally (flex:1 + min-width:0 lets
+     this shrink below its content width inside the flex row, which is what
+     actually makes overflow-x kick in) - .toggle-all-btn sits outside this
+     scrollable area as a fixed sibling, so it's always visible without
+     having to scroll the pill list first, even on a many-category day. */
+  .category-nav-links {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  .category-nav-link {
+    flex-shrink: 0;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    border: 1px solid var(--pill-border);
+  }
+  .category-nav-link:hover { color: var(--masthead-accent); border-color: var(--masthead-accent); }
+  .toggle-all-btn {
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid var(--pill-border);
+    border-radius: 999px;
+    padding: .3rem .7rem;
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .toggle-all-btn:hover { color: var(--masthead-accent); border-color: var(--masthead-accent); }
+
+  .masthead {
+    background: var(--bg-elevated);
+    border-bottom: 3px solid var(--masthead-accent);
+    padding: 2.75rem 1.5rem 2.25rem;
+  }
+  .masthead-inner { max-width: 44rem; margin: 0 auto; }
+  .eyebrow {
+    margin: 0 0 .5rem;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--masthead-accent);
+    text-transform: uppercase;
+  }
+  .report-title { margin: 0 0 1.5rem; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.01em; }
+  .thin-day-note { margin: -.5rem 0 1.25rem; padding: .5rem .9rem; border-inline-start: 3px solid var(--masthead-accent); background: var(--bg); color: var(--text); font-size: .9rem; line-height: 1.5; }
+  .revision-note { margin: -1rem 0 1.5rem; font-size: .85rem; color: var(--text-muted); font-style: italic; }
+  .sources-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+  .sources-label { font-size: .85rem; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+  .sources-pills { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; }
+  .sources-pills li {
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    color: var(--pill-text);
+    padding: .35rem .85rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 500;
+  }
+
+  .report-body {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.25rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .topic-section {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .9rem;
+    padding: 1.5rem 1.6rem 1.65rem;
+    border-inline-start: 5px solid var(--cat-color);
+  }
+  /* Subtle featured-item bleed for wide-reach topics (source_count>=3 or
+     language_count>=2) - the negative inline margin is symmetric (both
+     sides), so a prominent card stays centered under narrower neighbors
+     above/below it rather than shifting to one side; padding-inline is
+     bumped by the same amount pulled out by the margin, so the actual
+     text column still lines up with regular cards, not just the card box. */
+  .topic-section--prominent {
+    margin-inline: -.75rem;
+    padding-inline: 2.35rem;
+  }
+  .topic-section--prominent .section-title { font-size: 1.45rem; }
+
+  .section-header { cursor: pointer; }
+  .section-header:hover .section-title { color: var(--masthead-accent); }
+  .topic-meta { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+  .category-dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--cat-color); flex-shrink: 0; }
+  .category-label {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--cat-color);
+    background: var(--cat-bg);
+    padding: .2rem .6rem;
+    border-radius: 999px;
+  }
+  .coverage-badge { font-size: .72rem; color: var(--text-muted); }
+  .section-title-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .section-title { margin: 0; font-size: 1.3rem; font-weight: 700; line-height: 1.4; transition: color .15s ease; }
+  .expand-chevron {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border);
+    color: var(--text-muted);
+    /* Rotation is purely vertical (180deg <-> 0deg) - never left/right - so
+       it reads identically in RTL and LTR, unlike a sideways-pointing chevron. */
+    transform: rotate(180deg);
+    transition: transform .15s ease, background .15s ease;
+  }
+  .section-header:hover .expand-chevron { background: var(--pill-bg); }
+  .section-header[aria-expanded="false"] .expand-chevron { transform: rotate(0deg); }
+  .section-body { margin-top: .75rem; }
+  .comparison-text { margin: 0 0 1rem; font-size: 1rem; color: var(--text); line-height: 1.85; }
+  .section-sources {
+    margin: 0;
+    font-size: .82rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: .75rem;
+  }
+  .section-sources b { color: var(--text); font-weight: 600; }
+
+  .section-actions { position: relative; margin-top: .6rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .share-link-btn {
+    background: none;
+    border: none;
+    padding: .2rem .3rem;
+    margin: 0;
+    font: inherit;
+    font-size: .78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: .4rem;
+    transition: background .15s ease, color .15s ease;
+  }
+  .share-link-btn:hover { background: var(--pill-bg); color: var(--masthead-accent); }
+  .citations-toggle {
+    background: none;
+    border: none;
+    padding: .2rem .3rem;
+    margin: 0;
+    font: inherit;
+    font-size: .78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    border-radius: .4rem;
+    transition: background .15s ease, color .15s ease;
+  }
+  .citations-toggle:hover { background: var(--pill-bg); color: var(--masthead-accent); }
+  .chevron-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border);
+    font-size: .65rem;
+    line-height: 1;
+    transition: transform .15s ease;
+  }
+  .citations-toggle[aria-expanded="true"] .chevron-circle { transform: rotate(180deg); }
+  .citations-popup {
+    position: absolute;
+    top: 100%;
+    inset-inline-start: 0;
+    z-index: 10;
+    margin-top: .4rem;
+    width: max-content;
+    min-width: 14rem;
+    max-width: min(26rem, 100%);
+    max-height: 14rem;
+    overflow-y: auto;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    padding: .6rem .8rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+  }
+  .citations-popup ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    /* Citation lines are almost entirely Latin/numeric (newspaper name, date,
+       page, headline) - only the page-label word is in the page's own script.
+       Forcing ltr here keeps each line in one predictable reading order
+       instead of letting the surrounding RTL page bidi-reorder the mixed
+       script segments (this is applied to the list, not .citations-popup
+       itself, so the popup's own inset-inline-start positioning still
+       follows the real page direction). */
+    direction: ltr;
+    text-align: left;
+  }
+  .citations-popup li { font-size: .8rem; color: var(--text); line-height: 1.5; }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 2cm 1.8cm;
+      @bottom-center { content: counter(page) " / " counter(pages); font-size: 9px; color: #888; }
+    }
+  :root {
+    --bg: #e8dfc9 !important;
+    --bg-elevated: #fffbf2 !important;
+    --text: #1c1712 !important;
+    --text-muted: #5f5240 !important;
+    --border: #cdb98d !important;
+    --masthead-accent: #8f2c22 !important;
+    --accent2: #a8702f !important;
+    --pill-bg: #fffbf2 !important;
+    --pill-text: #1c1712 !important;
+    --pill-border: #cdb98d !important;
+    --chip-selected-text: #ffffff !important;
+    --tok-security_conflict-color: #8a3324 !important;
+    --tok-security_conflict-bg: #f7e6e2 !important;
+    --tok-diplomacy_international-color: #2a5b8a !important;
+    --tok-diplomacy_international-bg: #e3edf5 !important;
+    --tok-trade_economics-color: #8a6114 !important;
+    --tok-trade_economics-bg: #faf1dd !important;
+    --tok-domestic_politics-color: #5c3d82 !important;
+    --tok-domestic_politics-bg: #f0e9f6 !important;
+    --tok-migration_society-color: #1f6f76 !important;
+    --tok-migration_society-bg: #e6f3f2 !important;
+    --tok-society_culture-color: #a5457a !important;
+    --tok-society_culture-bg: #f8e8f0 !important;
+    --tok-technology_media-color: #3d6b3d !important;
+    --tok-technology_media-bg: #e9f2e6 !important;
+    --tok-energy_environment-color: #7a6a1a !important;
+    --tok-energy_environment-bg: #f5f0dd !important;
+    --tok-additional_coverage-color: #6b6560 !important;
+    --tok-additional_coverage-bg: #efece6 !important;
+  }
+    body { background: #fff; }
+    .top-nav { display: none; }
+    .category-nav { display: none; }
+    /* The on-screen column of sections is a flex container (gap between cards). WeasyPrint lays a flex container
+       out again for every page it spans, so PDF time grew with the square of the number of sections (measured
+       2026-11-16: 50 sections took 209 s per language, 5 s with this rule). In print the sections are ordinary
+       blocks and the gap becomes a bottom margin. The screen layout is untouched. */
+    .report-body { display: block; }
+    .report-body > .topic-section { margin-bottom: 1.5rem; }
+    .report-body > .topic-section:last-child { margin-bottom: 0; }
+    /* .section-actions used to be display:none outright (it only ever held the
+       share-link button, meaningless on paper) - but it's also the citations
+       toggle+popup's containing element, so hiding it wholesale silently hid
+       the citations fix below too (caught via an actual PDF-text check, not
+       just reading the CSS - the popup's [hidden] override alone did nothing
+       while its ancestor stayed display:none). Now only the share button is
+       hidden; the container itself switches to a plain block flow so the
+       citations toggle-label and popup stack vertically under it. */
+    .section-actions { display: block; }
+    .share-link-btn { display: none; }
+    /* PDF is generated once from the default (all-expanded) HTML string, so
+       this only guards against someone printing the live page in a browser
+       after collapsing sections there - the body must never be hidden in print. */
+    .section-body[hidden] { display: block !important; }
+    .expand-chevron { display: none; }
+    .section-header { cursor: default; }
+    /* Same reasoning as .section-body above: the citations popup is only ever
+       un-hidden by the click-handler JS below, and WeasyPrint (which renders
+       the PDF from this same HTML string) never runs JS - so without this,
+       per-article citations would never appear in the PDF, only the plain
+       "Sources: X, Y, Z" line rendered elsewhere in the section. Forcing it
+       visible here does not touch the on-screen [hidden] toggle behavior,
+       since this rule only applies inside @media print. */
+    .citations-toggle { cursor: default; pointer-events: none; }
+    .citations-toggle .chevron-circle { display: none; }
+    .citations-popup[hidden] {
+      display: block !important;
+      position: static;
+      width: auto;
+      max-width: none;
+      max-height: none;
+      overflow: visible;
+      box-shadow: none;
+      border: none;
+      background: none;
+      margin: .3rem 0 0;
+      padding: 0;
+    }
+  }
+
+  
+  .site-footer {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    font-size: .8rem;
+  }
+  .footer-link { color: var(--text-muted); text-decoration: none; }
+  .footer-link:hover { color: var(--masthead-accent); text-decoration: underline; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--masthead-accent);
+    outline-offset: 2px;
+  }
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    border: 1px solid var(--pill-border, var(--border));
+    background: var(--pill-bg, var(--bg-elevated));
+    color: var(--pill-text, var(--text));
+    cursor: pointer;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  /* border-color only, not the icon's `color` - measured contrast: --accent2
+     against the light pill background is 4.05:1, clearing the 3:1 minimum
+     for a non-text UI element (this border) but short of the 4.5:1 normal-
+     text minimum, so it's not used for the icon glyph itself (which stays
+     --masthead-accent, already verified safe everywhere, on hover too). */
+  .theme-toggle:hover { color: var(--masthead-accent); border-color: var(--accent2); }
+  .theme-toggle-icon { display: none; }
+  .theme-toggle .icon-moon { display: inline; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+    :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: inline; }
+  }
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+  :root[data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
+  /* "Contact" dropdown (added 2026-10-08) - built on native <details>/
+     <summary> (see contact_menu_html()), styled here so every page type
+     that injects shared_chrome_css() gets it without a separate per-page
+     CSS edit (the exact kind of page this project has historically missed -
+     see CLAUDE.md on Contact/Advanced filter once forgotten on the
+     homepage/archive, which build their own nav/CSS separately). */
+  .contact-menu { position: relative; }
+  .contact-menu summary { list-style: none; cursor: pointer; }
+  .contact-menu summary::-webkit-details-marker { display: none; }
+  .contact-menu-popup {
+    position: absolute;
+    top: 100%;
+    inset-inline-end: 0;
+    margin-top: .4rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 9rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+    padding: .4rem;
+    z-index: 50;
+  }
+  .contact-menu-popup a {
+    padding: .4rem .6rem;
+    border-radius: .35rem;
+    font-size: .82rem;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .contact-menu-popup a:hover { background: var(--bg); color: var(--masthead-accent); }
+  @media print {
+    .site-footer { display: none; }
+    .theme-toggle { display: none; }
+    .contact-menu { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a class="top-nav-logo-link" href="../index.html" aria-label="Daily Geopolitics - home"><img class="top-nav-logo" src="../assets/images/MS_Logo.png" alt=""></a>
+    <div class="top-nav-links">
+      
+      <a class="top-nav-link" href="archive.html">← All reports</a>
+      <a class="top-nav-link" href="filter.html">Advanced filter</a>
+      <a class="top-nav-link" href="trends.html">Trends</a>
+      <a class="top-nav-link top-nav-lang-link" href="../he/report_2026-12-27_he.html">עברית</a>
+      <a class="top-nav-link top-nav-lang-link" href="../de/report_2026-12-27_de.html">Deutsch</a>
+      <a class="top-nav-link" href="report_2026-12-27_en.pdf">⬇ Download PDF</a>
+      <details class="contact-menu">
+      <summary class="top-nav-link">Contact</summary>
+      <div class="contact-menu-popup" role="menu">
+        <a role="menuitem" href="mailto:meir@meirshemesh.com">Email</a>
+        <a role="menuitem" href="https://meirshemesh.com" target="_blank" rel="noopener">Website</a>
+        <a role="menuitem" href="https://www.linkedin.com/in/meir-shemesh-a18633aa/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </details>
+    <script>
+      document.addEventListener("click", function (e) {
+        document.querySelectorAll("details.contact-menu[open]").forEach(function (d) {
+          if (!d.contains(e.target)) d.removeAttribute("open");
+        });
+      });
+    </script>
+      <button type="button" class="theme-toggle" onclick="__toggleTheme()" aria-label="Dark mode" aria-pressed="false"><span class="theme-toggle-icon icon-sun" aria-hidden="true">☀</span><span class="theme-toggle-icon icon-moon" aria-hidden="true">☾</span></button>
+    </div>
+  </nav>
+
+  <nav class="category-nav">
+    <div class="category-nav-links"><a class="category-nav-link" href="#section-10468">Security &amp; Conflict</a><a class="category-nav-link" href="#section-10499">Diplomacy &amp; International Relations</a><a class="category-nav-link" href="#section-10480">Trade &amp; Economics</a><a class="category-nav-link" href="#section-10516">Domestic Politics</a><a class="category-nav-link" href="#section-10517">Migration &amp; Society</a><a class="category-nav-link" href="#section-10471">Society &amp; Culture</a><a class="category-nav-link" href="#section-10490">Technology &amp; Media</a><a class="category-nav-link" href="#section-10519">Energy &amp; Environment</a></div>
+    <button class="toggle-all-btn" type="button">Expand all / Collapse all</button>
+  </nav>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="eyebrow">Daily Geopolitics</p>
+      <h1 class="report-title">Daily Geopolitics Report - Sunday, December 27, 2026</h1>
+      <div class="sources-row">
+        <span class="sources-label">Sources covering today:</span>
+        <ul class="sources-pills"><li>The Daily Telegraph</li><li>Die Welt</li><li>Los Angeles Times</li><li>The Observer</li><li>USA Today</li><li>The Washington Post</li></ul>
+      </div>
+    </div>
+  </header>
+  <main class="report-body">
+
+      <section class="topic-section topic-section--prominent" id="section-10468" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10468">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">5 sources · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Russia strikes Kyiv as Christmas ceasefire ends</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10468">
+          <p class="comparison-text">Most outlets covering this story provide largely convergent factual reporting: The Daily Telegraph, Los Angeles Times, The Observer, USA Today, and The Washington Post all report that Russia resumed missile and drone strikes on Kyiv within minutes or an hour of the US-brokered Christmas ceasefire expiring, emphasizing casualty counts, damage to water and power infrastructure, and the parallel violation of Finnish airspace. The Daily Telegraph and The Observer both highlight NATO&#x27;s condemnation and frame the strike as another in a &quot;growing series of reckless provocations&quot; by Moscow, while Los Angeles Times gives more space to Zelensky&#x27;s warning of an incoming &quot;massive&quot; attack and Ukraine&#x27;s reported stockpiling of missiles ahead of year&#x27;s end. USA Today adds a more balanced angle in a separate piece detailing mutual ceasefire-violation accusations from both sides, citing thousands of alleged Russian breaches reported by Ukraine&#x27;s military, alongside its main report in which Zelenskyy accuses Putin of deliberately undermining diplomatic efforts. The Washington Post&#x27;s news report, bylined by Anastacia Galouchka, follows this same factual line, asserting that Moscow used the truce period to plan new attacks. In sharp contrast to this straight reporting, in a column in The Washington Post George Weigel offers a far more ideological interpretation, arguing that Putin&#x27;s war is not a territorial dispute but an attempt to dismantle the post-Cold War security order and restore Russian imperial greatness, condemning the Russian Orthodox Church&#x27;s endorsement of the war as heresy while praising Ukrainian Christian leaders for framing the conflict as a just war.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph, Los Angeles Times, The Observer, USA Today, The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10468" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10468">
+            Citations (8)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10468" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 15</li>
+            <li>Los Angeles Times, Dec 27, 2026, p. 1 — "Scores of drone strikes as Zelensky…"</li>
+            <li>Los Angeles Times, Dec 27, 2026, p. 4 — "Truce over, Russian attacks resume"</li>
+            <li>The Observer, Dec 27, 2026, p. 4</li>
+            <li>USA Today, Dec 27, 2026, p. 1 — "Russia pounds Kyiv shortly after first…"</li>
+            <li>USA Today, Dec 27, 2026, p. 4 — "Kyiv ceasefire violations reported by both…"</li>
+            <li>The Washington Post, Dec 27, 2026, p. 14 — "Ukraine’s Christmas ceasefire ends with Russian…"</li>
+            <li>The Washington Post, Dec 27, 2026, p. 16 — "A message of Christmas hope from…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section topic-section--prominent" id="section-10484" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10484">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">3 sources · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">US-Cuba tensions and potential military action</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10484">
+          <p class="comparison-text">Coverage of the US-Cuba tensions is dominated by The Washington Post, which runs three pieces (two by Pranshu Verma, one with Maegan Vazquez) focused on the domestic political fight in Washington: a troop buildup around Guantanamo Bay and a US warship off Cuba&#x27;s coast, Trump&#x27;s escalating rhetoric calling Cuba a &quot;failed nation,&quot; and growing pushback from lawmakers, including Republicans, who insist any preemptive strike requires congressional approval absent an imminent threat. The Washington Post also notes the administration&#x27;s counter-claim that the deployments are merely &quot;routine,&quot; framing the story as an institutional clash between the White House and Congress over war powers. The Daily Telegraph, in a piece by Lily Shanagher, takes a sharper critical angle on US policy itself, quoting Representative Ro Khanna&#x27;s description of the energy blockade as a &quot;moral abomination&quot; causing blackouts and hunger, and citing Cuba&#x27;s president comparing the blockade to Gaza, framing the pressure campaign as a humanitarian issue rather than purely a security one. The Los Angeles Times contributes two distinct angles: Tracey Eaton&#x27;s piece offers a human-interest account of a Cuban woman deported from the United States and separated from her family amid fears of a looming US strike, highlighting the rollback of longstanding Cuban migration protections under Trump-era policy, while Joel Leon&#x27;s report quotes the US ambassador to the UN describing Cuba&#x27;s government as &quot;shaky&quot; and diplomatically isolated, alongside Republican warnings against unauthorized military action. Together, the sources split between Washington-centric reporting on power struggles between Congress and the administration, a critical humanitarian framing of US pressure on Cuba, and ground-level stories of the policy&#x27;s human toll.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph, Los Angeles Times, The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10484" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10484">
+            Citations (6)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10484" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 13</li>
+            <li>Los Angeles Times, Dec 27, 2026, p. 3 — "Deported to Cuba, a mom fears…"</li>
+            <li>Los Angeles Times, Dec 27, 2026, p. 3 — "U.S. ambassador to U.N. says Cuban…"</li>
+            <li>The Washington Post, Dec 27, 2026, p. 1 — "U.S. moves in Cuba raise flags…"</li>
+            <li>The Washington Post, Dec 27, 2026, p. 13 — "Trump aides raise Cuba rhetoric as…"</li>
+            <li>The Washington Post, Dec 27, 2026, p. 14 — "Troop buildup at Guantánamo has raised…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section topic-section--prominent" id="section-10490" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10490">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Technology &amp; Media</span>
+            <span class="coverage-badge">3 sources · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">AI safety regulation and governance</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10490">
+          <p class="comparison-text">Coverage of AI safety regulation spans a wide spectrum, from straightforward policy reporting to sharply argued opinion pieces with competing philosophies of control. Los Angeles Times runs a news piece describing California members of Congress pushing federal AI safety legislation, framing the effort as balancing fears of catastrophic loss of control against US-China tech competition. In a column in the same paper, Chabria takes a far more urgent stance, arguing that development should be paused outright because tech oligarchs are prioritizing profit over humanity&#x27;s safety, and dismissing the China rivalry argument as a pretext used to dodge regulation, a sharper position than the balanced framing of her paper&#x27;s own news coverage. In a column in The Washington Post, Joe Weber shifts the frame toward hard security, arguing that treaties and regulation alone cannot contain rogue AI and proposing an international &quot;AI protection force&quot; of technologists and military strategists to prepare both defensive and offensive plans, a markedly more militarized response than the legislative debate described by Los Angeles Times. The Observer contributes three distinct angles: in a column, Kenan Malik argues the real fix is democratic control, since AI is currently steered by a handful of profit-driven companies, and warns that without such control society risks dystopia; in a separate column, Kenneth Pugh proposes a reciprocal international governance compact modeled on nuclear-era &quot;Atoms for Peace&quot; arrangements, in which mid-sized states would gain computing access in exchange for accepting oversight, rather than facing verification demands with nothing offered in return; and an unsigned editorial situates AI within a broader global contest between democracy and autocracy, urging citizens to harness the technology rather than surrender to technological and political &quot;sociopaths.&quot; Together, the sources diverge between institutional reporting on legislative mechanics, a moral call to pause, a militarized containment strategy, a democratic-control argument, and a diplomatic bargain-based governance model.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times, The Observer, The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10490" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10490">
+            Citations (6)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10490" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 27, 2026, p. 10 — "Californians in Congress tackle AI safety…"</li>
+            <li>Los Angeles Times, Dec 27, 2026, p. 19 — "Humanity at risk, we must pause…"</li>
+            <li>The Observer, Dec 27, 2026, p. 3 — "The starting line"</li>
+            <li>The Observer, Dec 27, 2026, p. 28 — "AI is a modern problem, but…"</li>
+            <li>The Observer, Dec 27, 2026, p. 33 — "Two-way deal"</li>
+            <li>The Washington Post, Dec 27, 2026, p. 17</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section topic-section--prominent" id="section-10516" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10516">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">3 sources · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Violent protests against Israel&#x27;s new government</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10516">
+          <p class="comparison-text">All three outlets cover the same Netanyahu-led wave of mass protests against Israel&#x27;s new government, but frame it differently. Los Angeles Times, in a joint report by Sam Mednick, Josef Federman and Cara Anna, situates the unrest within a broader picture of Israeli domestic turmoil, explicitly linking the protests to anti-Arab incitement and to simultaneous Israeli military action against Hezbollah in Lebanon and ongoing violence in Gaza, quoting police who described &quot;severe violence.&quot; USA Today, in a report by Emily Rose, focuses more narrowly on the protesters&#x27; identity as Netanyahu supporters, foregrounding sharp rhetoric against the new government (&quot;They are the greatest enemies of democracy&quot;), road blockades, threats against officials, and government leaders&#x27; condemnation of the incitement. The Washington Post covers the story across two pieces by Gerry Shih and Lior Soroka about the same events, and thus counts as a single voice: it emphasizes Netanyahu&#x27;s personal call for supporters to fill the streets, the protesters&#x27; sense of betrayal and fear of instability, and the attempt by the new prime minister Eisenkot and police officials to balance defending the right to protest against warning off incitement and violence, framing the story around the tension between demonstrators who say &quot;our democracy is in danger&quot; and a government trying to maintain order.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times, USA Today, The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10516" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10516">
+            Citations (4)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10516" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 27, 2026, p. 3</li>
+            <li>USA Today, Dec 27, 2026, p. 3</li>
+            <li>The Washington Post, Dec 27, 2026, p. 1 — "Thousands heed Netanyahu&#x27;s call to fill…"</li>
+            <li>The Washington Post, Dec 27, 2026, p. 8 — "Netanyahu supporters take to streets"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10480" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10480">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">2 sources · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Brexit and UK-EU relations</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10480">
+          <p class="comparison-text">Coverage of Brexit and UK-EU relations here consists almost entirely of signed opinion pieces and letters rather than institutional reporting, and the Daily Telegraph itself hosts sharply conflicting voices. In a letter to the Daily Telegraph, Alan Carmichael cites National Bureau of Economic Research estimates that Brexit has already cut UK GDP by six to eight per cent, concluding Britain would be better off inside the EU. In another letter to the same paper, Neil Russell takes the opposite tack, arguing the real problem is not Brexit itself but that it was never completed, blaming Theresa May and Boris Johnson for failing to deliver an &quot;unconditional&quot; Brexit that would have kept EU fishing boats out of British waters entirely. A third Daily Telegraph voice, Bill Cash, goes further still, warning in his column that the new European Partnership Bill would let the EU impose law on Britain without a democratic veto, calling it a betrayal of Brexit and campaigning for a parliamentary petition to block it. A fourth columnist in the same paper, Julian Jessop, makes a different Eurosceptic case entirely, arguing the EU itself is in structural decline, citing overregulation, demographic stagnation, a fragile euro, a democratic deficit and rising protectionism (with France&#x27;s fiscal troubles as his prime example), and concluding Britain should keep its distance rather than seek closer ties. Set against all of this, William Keegan, writing in The Observer, argues Brexit has damaged UK growth and that Labour should drop its &quot;red lines&quot; and move toward rejoining the EU, both on economic grounds and because Putin&#x27;s hostility to Europe makes closer ties geopolitically necessary, while warning against over-reliance on the US &quot;special relationship.&quot; Together the sources span a remarkably wide spectrum, from calls to reverse Brexit, to claims it was never properly finished, to arguments for deepening the separation from Brussels.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph, The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10480" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10480">
+            Citations (5)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10480" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 19 — "Brexit&#x27;s impact (letter)"</li>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 19 — "Brexit&#x27;s impact - fishing quotas (letter)"</li>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 20 — "Andy Burnham will be hating my…"</li>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 26 — "Britain needs to keep a healthy…"</li>
+            <li>The Observer, Dec 27, 2026, p. 38</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10499" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10499">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">2 sources · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Trump&#x27;s faltering foreign policy standing</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10499">
+          <p class="comparison-text">All three pieces converge on the same basic verdict, that Trump&#x27;s foreign policy is faltering, but each frames it from a different vantage point. In his column in the Los Angeles Times, Doyle McManus offers the most policy-focused assessment, walking through Iran, Ukraine and Cuba specifically to argue that Trump now holds a weakened hand in each, acting as a lame duck against a new Democratic Congress poised to constrain him through funding limits and sanctions. In a separate column in the same paper, Arellano takes a more personal, debunking angle, mocking the &quot;chessmaster&quot; image Trump and his supporters cultivate and pointing to his false declaration of victory in the Iran war and his failed dealings with Putin as proof that bullying, not strategy, defines his approach. Writing in the Observer, Hugh Tomlinson zooms out furthest, casting 2026 as a year of diplomatic disaster spanning Greenland, Iran, Venezuela and Ukraine, and quoting experts who argue that allied trust in Washington has collapsed to the point of ushering in a &quot;post-American&quot; world. Where McManus stresses domestic institutional checks on Trump and Arellano highlights the gap between his rhetoric and reality, Tomlinson frames the whole story through the lens of America&#x27;s declining international standing among its allies.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times, The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10499" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10499">
+            Citations (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10499" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 27, 2026, p. 2 — "Where Trump’s foreign policy problems stand"</li>
+            <li>Los Angeles Times, Dec 27, 2026, p. 19 — "Analytical chess isn&#x27;t a game suited…"</li>
+            <li>The Observer, Dec 27, 2026, p. 19</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10467" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10467">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Venezuela&#x27;s collapse vs Chile&#x27;s economic model</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10467">
+          <p class="comparison-text">This topic is covered by a single source. In a column in The Daily Telegraph, Daniel Hannan draws a stark contrast between Venezuela and Chile to make a broader ideological argument against socialism: he contends that Venezuela&#x27;s abandonment of property rights led to economic collapse, mass poverty and emigration, while Chile, which preserved property rights through its market reforms under Pinochet, now boasts a GDP per head five times higher than Venezuela&#x27;s. This is a personal, avowedly polemical argument by the author, using the comparison between the two models to frame capitalism as the historical victor over socialism, rather than neutral institutional reporting by the newspaper.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10467" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10467">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10467" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 21</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10469" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10469">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">US-EU trade dispute over protected food names</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10469">
+          <p class="comparison-text">This topic is covered by a single source. In The Daily Telegraph, Lily Shanagher reports on a new US farm bill that would let American producers use traditional European food names such as Brie and Black Forest ham, framing the story largely through the alarm of European producers, who warn the move could devastate their businesses and erode protections for regional culinary heritage. With no other outlet weighing in, there is no cross-source contrast to draw on emphasis or stance.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10469" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10469">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10469" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 13</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10470" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10470">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">UK House of Lords reform</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10470">
+          <p class="comparison-text">This topic is covered by a single source. In her article for The Daily Telegraph, Camilla Turner reports on criticism from Matt Pound, a Starmer ally, directed at the Prime Minister&#x27;s plan to replace the House of Lords with an elected &quot;Senate of the Nations and Regions.&quot; Pound, as quoted in the piece, argues that the reform lacks constitutional coherence, was rushed through without proper consultation, and that it is simply not credible to claim that introducing democratic legitimacy to the Lords would leave the primacy of the House of Commons untouched. With no other outlet covering the story, there is no competing framing to compare, but the Telegraph&#x27;s choice to foreground dissent from within Starmer&#x27;s own political camp frames the reform as contentious and troubled even among its natural supporters.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10470" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10470">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10470" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 11</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10471" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10471">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Society &amp; Culture</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Maldives Christmas ban and Israel travel ban</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10471">
+          <p class="comparison-text">This topic is covered by a single source. In The Daily Telegraph, Akhtar Makoii reports on a new Maldivian law banning public Christmas celebrations, even at resorts catering to foreign tourists, a move that has drawn condemnation from the United States. The article also notes, as a separate but related matter, that the Maldives maintains a permanent entry ban on Israeli passport holders stemming from the Gaza war, with the law stipulating that the ban applies &quot;regardless of changing circumstances.&quot; As only one outlet addresses this story, there is no cross-source contrast, just a straightforward factual account of the two regulatory measures side by side.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10471" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10471">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10471" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 16</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10472" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10472">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Finland&#x27;s diplomacy with Putin over Ukraine</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10472">
+          <p class="comparison-text">This topic is covered by a single source. In The Daily Telegraph, David Blair reports on an interview with Finnish president Alexander Stubb, who explains his shift from advocating &quot;colossal sanctions&quot; against Russia toward direct, pragmatic engagement with Putin. Stubb&#x27;s reasoning rests on the premise that since Putin alone makes the decisions in Russia, the war cannot end without talking to him directly, while insisting this does not conflict with his full commitment to supporting Ukraine. With no other outlet addressing the topic, there is no comparative or contrasting framing to note.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10472" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10472">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10472" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 15</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10473" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10473">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Israel&#x27;s covert assassination campaign against Iran</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10473">
+          <p class="comparison-text">This topic is covered only by The Daily Telegraph, in a report by Melanie Swan. The article details a suspected assassination of a senior Iranian chemical industry executive attributed to Israel, placing it within the broader context of an ongoing Israeli shadow war against Iran&#x27;s weapons programmes. Its central framing is that the campaign is not aimed merely at dismantling Tehran&#x27;s existing military capabilities, but also at systematically targeting the next generation of Iranian weapons scientists, thereby preempting any future reconstitution of those programmes. The piece reads as factual and analytical rather than overtly opinionated, but by casting the killing as part of a deliberate, long-term strategic pattern rather than an isolated incident, it offers a far-reaching interpretation of Israel&#x27;s intentions.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10473" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10473">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10473" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 16</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10474" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10474">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">North Korea&#x27;s dynastic succession politics</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10474">
+          <p class="comparison-text">This topic is covered by a single source. In an article by Akhtar Makoii, The Daily Telegraph reports on the public appearance of Kim Jong-un&#x27;s daughter, Ju-ae, at the opening of a new ski resort, presenting it as fresh evidence that she is being groomed as his successor. The piece leans on an assessment from South Korea&#x27;s National Intelligence Service and frames the story within North Korea&#x27;s deepening ties with Russia, which are helping Pyongyang blunt the impact of international sanctions. The coverage is largely factual, without a competing analytical angle from elsewhere.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10474" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10474">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10474" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 17</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10475" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10475">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">UK defence spending and military procurement</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10475">
+          <p class="comparison-text">Coverage of this topic comes from a single source: an article by Sabrina Miller in The Daily Telegraph reporting on Reform UK&#x27;s pledge to scrap net zero spending within the military and redirect those funds toward weapons procurement such as jets, frigates and submarines. The piece largely channels Reform UK&#x27;s own framing, which accuses the Conservative and Labour governments of wasting billions of pounds on what it calls &quot;virtue signalling&quot; that has jeopardised national security, without an opposing perspective from another outlet to compare it against.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10475" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10475">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10475" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 10</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10476" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10476">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">UK preparedness for hybrid warfare and drone threats</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10476">
+          <p class="comparison-text">Both articles come from The Daily Telegraph, but they frame the UK&#x27;s hybrid-warfare readiness from quite different angles. In her piece, Rozina Sabur presents an operational, forward-looking account: firefighters and emergency services are being trained to respond to drone strikes on airports and military bases, with new anti-drone powers and designated zones at defence sites, described in a largely institutional, matter-of-fact tone without assigning blame. By contrast, Tim Sigsworth&#x27;s article takes a sharply critical angle, zeroing in on a specific government misstep: the Ministry of Defence&#x27;s spending at a China-owned hotel overlooking RAF Akrotiri in Cyprus. This piece features a pointed quote from Sir Iain Duncan Smith, who condemns the decision as &quot;unbelievably, stupidly inept&quot; and ties it to broader concerns about Britain&#x27;s deference to China, while also linking the episode to earlier Iranian-linked espionage suspicions and drone incidents near the same base. Where Sabur&#x27;s report frames drone threats as a logistical challenge being methodically addressed, Sigsworth&#x27;s frames them as evidence of a deeper, embarrassing failure in government judgment that leaves national security exposed.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10476" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10476">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10476" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 2 — "Firefighters train for airport drone strikes"</li>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 12 — "MoD spent $95k at China-owned hotel…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10477" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10477">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Russian GPS spoofing attacks on UK/European flights</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10477">
+          <p class="comparison-text">All three pieces on this topic come from The Daily Telegraph, and together they function as a single escalating voice rather than competing perspectives. The first report, bylined by Pieter Snepvangers, breaks the story that thousands of UK flights have reportedly been targeted by suspected Russian GPS spoofing, quoting Tom Tugendhat&#x27;s warning that Putin is &quot;playing&quot; recklessly with air safety and invoking the downing of MH17 as proof of the regime&#x27;s disregard for civilian lives. The follow-up piece, unsigned, broadens the angle by citing experts who argue the spoofing is a deliberate side effect of Russia shielding military sites near its borders, and warns that Europe urgently needs contingency plans before interference spreads to other infrastructure, cautioning that &quot;when the war starts, it will be too late.&quot; The third piece, an unsigned Daily Telegraph editorial, pushes furthest into opinion territory, asserting that Russia is almost certainly behind the attacks and that the West&#x27;s indulgent, weak response to Putin over both MH17 and Ukraine has only emboldened further aggression, explicitly calling on Britain and Nato to confront Moscow more firmly. Rather than offering competing frames, the newspaper&#x27;s coverage moves in a single direction: from factual alarm, to expert-based strategic warning, to an explicit editorial demand for a tougher Western posture.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10477" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10477">
+            Citations (3)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10477" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 1 — "Russia &#x27;spoofs&#x27; GPS systems of 2,000…"</li>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 2 — "Putin &#x27;playing with air safety and…"</li>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 19 — "Russia poses a clear and present…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10478" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10478">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Frozen Russian assets and funding Ukraine&#x27;s war</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10478">
+          <p class="comparison-text">This topic is covered by a single source: in The Daily Telegraph, Ruby Cline reports on Andy Burnham&#x27;s call for European allies to unlock frozen Russian sovereign assets and channel them into funding Ukraine&#x27;s war effort. The article presents Burnham&#x27;s framing of the move as potentially &quot;game-changing&quot; in helping to end the war, built around the principle that Russia should be made to pay for the damage it has caused and be held fully accountable. As no other source in this set addresses the topic, there is no cross-source contrast to draw.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10478" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10478">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10478" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 4</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10479" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10479">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Russian sabotage of Serbian munitions factory</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10479">
+          <p class="comparison-text">This topic is covered by a single source. The Observer reports, based on a US intelligence assessment, that Russia&#x27;s GRU military intelligence agency was behind the explosion at a Serbian munitions factory supplying weapons to Ukraine, an blast that killed at least twenty people and injured over 1,700. The article frames the incident as part of a broader pattern of Russian sabotage across Europe since the start of the war in Ukraine, including arson attacks, while noting Russia&#x27;s denial of any involvement. With only one source covering the story, there is no cross-source comparison to draw beyond the contrast, presented within the same article, between the American accusation and the Russian denial.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10479" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10479">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10479" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 4</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10481" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10481">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Saudi Arabia-Houthi war and MBS&#x27;s leadership</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10481">
+          <p class="comparison-text">This topic is covered by a single source. In a column in The Daily Telegraph, Akhtar Makoii argues that Crown Prince Mohammed bin Salman has withdrawn from public view during what the author frames as Saudi Arabia&#x27;s darkest hour, as Houthi strikes on Riyadh damage the kingdom&#x27;s economy and investment ambitions. Makoii emphasizes that because MBS has personalized both the modernisation drive and the exercise of Saudi power, he now faces inherent difficulty distancing himself from its failures, a vulnerability the columnist presents as characteristic of personalized, authoritarian rule. No other source offers a comparable angle on this story.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10481" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10481">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10481" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 16</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10482" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10482">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">British settlers in Northern Cyprus vs UK policy on Israel</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10482">
+          <p class="comparison-text">This topic is covered by a single source. In a column for The Daily Telegraph, Jake Wallis Simons accuses Britain of hypocrisy: while Foreign Secretary Ed Miliband imposes sweeping sanctions on Israeli communities in the West Bank, British citizens are simultaneously profiting from, building on, and occupying land in Turkish-occupied Northern Cyprus that was taken from displaced Greek Cypriots, with no protest whatsoever from Westminster. The author frames this as a double standard, contrasting the British government&#x27;s harsh stance toward Israeli settlement activity with its silence over comparable conduct by its own nationals elsewhere.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10482" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10482">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10482" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 21</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10483" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10483">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">European car industry crisis and Chinese EV trade dispute</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10483">
+          <p class="comparison-text">Both pieces appear in The Daily Telegraph but take notably different angles on the car industry crisis. In his column, Matthew Lynn argues that the collapse of Stellantis and VW stems from self-inflicted EU policy failures, green mandates, high energy costs and a soft response to Trump&#x27;s tariffs, making a huge, likely EU-led bailout now unavoidable, though he warns it may still fail unless the underlying policies are reversed. By contrast, in a separate piece, Jonathan Leake relays the view of InstaVolt CEO Delvin Lane, who argues that it is the traditional carmakers themselves who are to blame for falling behind competitively, and that they are &quot;weaponising&quot; job losses to pressure the UK government into imposing tariffs on Chinese EVs, a move Lane says would mainly hurt British drivers through higher prices, less choice and lower-quality cars. While Lynn frames the crisis as a result of flawed European industrial and climate policy and implicitly favours protecting domestic manufacturers, Lane, as quoted by Leake, reverses the blame onto the manufacturers themselves and opposes protectionist measures against China.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10483" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10483">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10483" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 26 — "Europe&#x27;s next car industry bailout is…"</li>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 27 — "&#x27;Drivers will be the losers&#x27; as…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10485" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10485">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Society &amp; Culture</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Opera depicting Russia&#x27;s abduction of Ukrainian children</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10485">
+          <p class="comparison-text">This topic is covered by a single source. In her review for The Observer, Fiona Maddocks discusses the opera &quot;Mothers of Kherson&quot; at Warsaw&#x27;s Grand Theatre, which depicts the mass abduction of Ukrainian children to Russia. She frames the work as an exceptional and powerful artistic treatment of true, disturbing events, noteworthy enough to merit inclusion despite her column&#x27;s usual focus on domestic rather than international productions. As no other source addresses this subject, there is no comparative angle to draw across outlets.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10485" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10485">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10485" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 127</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10486" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10486">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">UK policy on Israel/Palestine and antisemitism</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10486">
+          <p class="comparison-text">This topic is covered by a single source, The Daily Telegraph, in an article by Camilla Turner. The piece relays the view of a Jewish community leader who argues that Foreign Secretary Ed Miliband&#x27;s pro-Palestinian stance and the imposition of sanctions on Israel have created an atmosphere that is not officially encouraged but is nonetheless &quot;state-permitted,&quot; emboldening antisemites and pushing Jews to leave Britain. With no other outlet covering this story, there is no competing framing to compare; the article simply presents a pointed critique of current government policy as voiced by a Jewish community representative.</p>
+          <p class="section-sources">Sources: <b>The Daily Telegraph</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10486" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10486">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10486" hidden>
+            <ul>
+            <li>The Daily Telegraph, Dec 27, 2026, p. 10</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10487" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10487">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Technology &amp; Media</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">China&#x27;s AI surveillance state</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10487">
+          <p class="comparison-text">All six articles on this topic appear in Die Welt, which runs them as a multi-part investigation that builds up the picture piece by piece rather than repeating a single angle. One article focuses narrowly on the AI smart glasses themselves and the unsettling sense that nothing remains secret once someone looks through them. In a column for Die Welt, Jutta Junge broadens the frame institutionally, arguing that no country has perfected surveillance of its own population as thoroughly as China, tying the glasses to the wider social-credit apparatus. Another article adds the dimension of active censorship, showing that the state not only watches citizens but erases any record of incidents, such as public attacks, that might disturb the image of a harmonious, government-satisfied society. A further piece examines the technical backbone in more concrete terms, tracing data networks into schools and public spaces and showing how protesters were identified and arrested within days despite taking precautions. A related article documents how OCR and AI-based object recognition allow highly granular tracking, including of foreign journalists, and describes the swift deletion of footage from a deadly market attack with no death toll ever officially released. The final article in the series extends the lens beyond China&#x27;s borders, warning that smart home cameras, connected vehicles, and systems such as Hikvision funnel data to Chinese servers accessible to state authorities, turning the surveillance apparatus into a potential espionage risk for Europe and Germany, to the point of recommending that employees of strategically important companies and civil servants with access to sensitive information avoid driving Chinese cars. Together, the pieces move from the individual gadget, through the domestic system, to the surveillance state&#x27;s reach abroad.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10487" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10487">
+            Citations (6)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10487" hidden>
+            <ul>
+            <li>Die Welt, Dec 27, 2026, p. 44 — "Die chinesische Brille"</li>
+            <li>Die Welt, Dec 27, 2026, p. 45 — "China perfektioniert die Überwachung seiner Bevölkerung"</li>
+            <li>Die Welt, Dec 27, 2026, p. 46 — "Chinas Überwachungsstaat: KI-Brille, Sozialpunktesystem und Zensur"</li>
+            <li>Die Welt, Dec 27, 2026, p. 47 — "Wie chinesische Behörden Datennetze auswerten"</li>
+            <li>Die Welt, Dec 27, 2026, p. 48 — "Sehende Maschinen: Chinas KI-Überwachungsstaat"</li>
+            <li>Die Welt, Dec 27, 2026, p. 49 — "Private Kameras? Der Staat schaut zu"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10488" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10488">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Mexico&#x27;s drug war and its impact on youth</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10488">
+          <p class="comparison-text">This topic is covered by a single source. Los Angeles Times reports on how Mexico&#x27;s drug war has shaped a generation of young people, framing the conflict through experts who describe it, in effect, as &quot;a conflict between kids and government forces.&quot; The article depicts Mexican youth as both targets and recruits of cartel violence, highlighting how an entire generation has grown up amid trauma and the social stigma attached to coming of age during the drug war. With no other outlet covering this topic, there is no cross-source contrast to draw.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10488" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10488">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10488" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 27, 2026, p. 4</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10489" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10489">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Rise of the far right in Europe</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10489">
+          <p class="comparison-text">In an article for the Los Angeles Times, Thomas Adamson examines the rise of far-right parties in France, Germany, Italy and Spain, arguing that their growing success stems more from a rebranding of public image than from any genuine moderation of ideology. Citing scholars who note that these parties &quot;have changed their image more than their ideas,&quot; Adamson frames the development as an open question of whether the far right has moved toward the mainstream or the mainstream has shifted toward it, noting this is unfolding against the backdrop of Donald Trump&#x27;s vocal support for figures such as Marine Le Pen. As the only source covering this topic here, there is no cross-outlet contrast to draw; the piece stands as a single analytical voice highlighting the gap between these movements&#x27; softened public presentation and their largely unchanged underlying positions.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10489" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10489">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10489" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 27, 2026, p. 5</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10491" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10491">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Society &amp; Culture</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Nazi comparisons in discourse on Israel-Gaza war</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10491">
+          <p class="comparison-text">This topic is covered only by a column in the Los Angeles Times written by Benjamin Moser, so there is no cross-source comparison to draw. Moser argues that likening Israel&#x27;s actions in Gaza to Nazi crimes, while inexact, is a legitimate and long-used form of moral comparison that should not be taboo, and he contends that the scale of what has occurred in Gaza warrants such comparisons. This is his personal stance as a columnist, not an institutional position of the newspaper.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10491" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10491">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10491" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 27, 2026, p. 12</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10492" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10492">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">US fiscal policy and federal deficit</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10492">
+          <p class="comparison-text">Only one source addresses this topic. In her column in the Los Angeles Times, Veronique de Rugy argues that Congress is irresponsibly delaying promised savings reforms to SNAP and Medicaid that were tied to the extension of the 2017 tax cuts, a delay she says is worsening deficits and interest costs on the national debt. She contends that America&#x27;s spending problem cannot be solved by taxing the wealthy alone, since higher taxes inevitably trickle down to lower tax brackets, and she points to France as a cautionary example of a country where high taxation has failed to control deficits. With no other outlet covering this story, there is no additional framing to compare.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10492" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10492">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10492" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 27, 2026, p. 13</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10493" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10493">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Technology &amp; Media</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Robotic policing and military robots in China and Ukraine</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10493">
+          <p class="comparison-text">This topic is covered by a single source, Die Welt, in an unsigned report that frames two parallel developments together: China&#x27;s networking of robot dogs, smart police vehicles, and humanoid robots into a coordinated policing apparatus, and Ukraine&#x27;s development of a humanoid combat robot that could reach the battlefield as early as 2027. With no other outlet weighing in, there is no competing angle or stance to compare, but it is worth noting that Die Welt deliberately links the two cases as examples of a broader trend toward robotics in both internal security and warfare, emphasizing the futuristic and technological dimension of each.</p>
+          <p class="section-sources">Sources: <b>Die Welt</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10493" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10493">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10493" hidden>
+            <ul>
+            <li>Die Welt, Dec 27, 2026, p. 48</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10494" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10494">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">China&#x27;s position on global trade at G20</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10494">
+          <p class="comparison-text">Coverage of this topic comes from a single source. In a column for Los Angeles Times, Cao Desheng presents Chinese President Xi Jinping&#x27;s position as articulated in his G20 speech, framing protectionism and tariffs as incapable of fostering new industries or jobs, and advocating instead for open markets, multilateral trade, and &quot;win-win cooperation&quot; as the route to global growth. Since only one piece addresses this topic, there is no cross-source contrast to draw; the article essentially channels China&#x27;s official framing rather than offering independent or competing analysis.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10494" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10494">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10494" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 27, 2026, p. 57</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10495" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10495">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Year in review: 2026 geopolitical events</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10495">
+          <p class="comparison-text">This topic is covered solely by The Observer, which offers a statistics-driven year-end retrospective of 2026&#x27;s major geopolitical events, including the US raid on Venezuela, the US-Israel war against Iran, Russian territorial gains in Ukraine, and continued Israeli strikes on Gaza despite the ceasefire. With no other source covering this review, there is no competing framing to contrast, though it is worth noting that the piece foregrounds the figure of roughly 1,400 Palestinians killed in Israeli attacks on Gaza in the first year since the October 2025 ceasefire, and frames the plan to end the war as stalled over disagreement between Israel and Hamas about who must move first on disarmament and withdrawal.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10495" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10495">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10495" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 8</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10496" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10496">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Labour leadership transition from Starmer to Burnham</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10496">
+          <p class="comparison-text">This topic is covered by a single source. In an analysis piece for The Observer, Rachel Sylvester examines what she frames as a &quot;political pivot&quot;, the effective ousting of Keir Starmer from No 10 and his replacement by Andy Burnham, focusing on internal Labour party dynamics, shifting policy priorities and polling data that fed into the change. The international dimension appears only in passing, through the suggestion that Starmer&#x27;s standing with foreign leaders could be an asset for Britain if it chooses to draw on it, but the bulk of her analysis remains domestic, centered on the party&#x27;s leadership struggle rather than on the transition&#x27;s implications for British foreign policy.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10496" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10496">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10496" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 6</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10497" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10497">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">France&#x27;s nationwide school/student protests</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10497">
+          <p class="comparison-text">Both pieces on the French school blockades come from The Observer, but they operate at different levels of depth. The shorter news report sticks to the bare facts, noting that roughly 1,800 schools nationwide were blockaded by students protesting a shortage of teachers and deteriorating classrooms, and observes that presidential candidates quickly seized on the unrest. The longer feature, written by Kim Willsher, broadens the frame considerably: it ties the protests not only to education funding and university admissions reform but to a wider narrative of political crisis, quoting commentary that calls Macron&#x27;s second term the worst of the Fifth Republic as Le Pen and Mélenchon gain ground ahead of elections. Where the brief report treats the story primarily as an education crisis, Willsher&#x27;s piece recasts it as evidence of a generation bearing the cost of a faltering presidency.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10497" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10497">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10497" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 9 — "France student protests: 1,800 schools blockaded"</li>
+            <li>The Observer, Dec 27, 2026, p. 22 — "Behind France&#x27;s school blockades, a generation…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10498" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10498">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Iran&#x27;s protest crackdown and disputed death toll</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10498">
+          <p class="comparison-text">This topic is covered by a single source. The Observer reports on the stark discrepancy between death toll estimates from the Iranian crackdown on protests, highlighting the figure of 7,007 documented deaths published by the US-based Human Rights Activists News Agency, against the Iranian government&#x27;s own acknowledgement of only around 3,000 deaths. The framing centers on this credibility gap itself, implicitly suggesting that the official figure understates the true scale of the crackdown.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10498" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10498">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10498" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 9</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10500" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10500">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">India exam leak sparks protests</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10500">
+          <p class="comparison-text">Both pieces come from the Observer and cover the same underlying event, but with different scope. The first article offers a straightforward news account, reporting that the leak of an exam paper affecting 2.2 million Indian students triggered nationwide protests that led directly to the education minister&#x27;s resignation, focusing on the scale of the scandal and its immediate political consequence. In her column for the Observer, Padma Rao Sundarji takes a much broader view, situating the exam leak within a larger youth protest movement, the &quot;Cockroach Janta party,&quot; which grew out of Instagram satire into what she argues is the sharpest challenge yet to Narendra Modi&#x27;s authority. For Sundarji, the exam scandal is just one flashpoint within a wider current of anger over unemployment and institutional failure, and she frames the minister&#x27;s resignation as evidence that Modi&#x27;s once-unassailable grip on power is beginning to crack.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10500" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10500">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10500" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 9 — "India exam leak sparks nationwide protests"</li>
+            <li>The Observer, Dec 27, 2026, p. 24 — "Modi has reason to fear as…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10501" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10501">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Lula&#x27;s comeback in Brazil&#x27;s election</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10501">
+          <p class="comparison-text">This topic is covered by a single source. The Observer takes a distinctive, non-traditional angle, focusing not on policy or ideology but on the grassroots digital mechanics behind Lula&#x27;s victory: a WhatsApp group nicknamed Lula&#x27;s Army that is credited with helping him recover from a first-round defeat and beat far-right candidate Flávio Bolsonaro in the runoff. The piece highlights how the group organised supporters around daily &quot;missions,&quot; such as posting selfies in national colours and amplifying campaign clips, framing the win as a story of informal, decentralised online mobilization rather than conventional campaign strategy or political messaging.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10501" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10501">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10501" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 9</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10502" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10502">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Detention of US nationals in Russia</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10502">
+          <p class="comparison-text">This topic is covered only by the Los Angeles Times, in two pieces that together form a single journalistic voice. The first, bylined to Michael Wilner, offers the human-interest angle, telling the stories of Southern California men held in Russian penal colonies, some for years, against the backdrop of worsening US-Russia relations, while describing Trump&#x27;s diplomatic outreach to secure their release. The second, unsigned, article broadens the frame institutionally: the Los Angeles Times reports that Russia is holding at least five US nationals on questionable charges that advocates and independent hostage experts view as pawns in the Kremlin&#x27;s growing use of detention as geopolitical leverage. This piece adds a more critical edge toward the US government itself, noting that the Trump administration has declined to formally designate the detainees as wrongfully held, frustrating their families despite Trump&#x27;s cordial relationship with Putin. Where the first article centers on personal tragedy and diplomatic effort, the second frames the issue as a structural problem of geopolitical leverage and a bureaucratic failure by Washington to protect its own citizens.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10502" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10502">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10502" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 27, 2026, p. 1 — "Trapped in Putin&#x27;s prisons"</li>
+            <li>Los Angeles Times, Dec 27, 2026, p. 8 — "U.S. nationals detained on questionable charges"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10503" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10503">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Venezuela&#x27;s oil deal and regime change aftermath</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10503">
+          <p class="comparison-text">Both articles on this topic appeared in The Observer and effectively represent a single journalistic voice investigating the same underlying story from two angles. In the piece bylined by Giles Whittell, the focus is on how Trump orchestrated Maduro&#x27;s capture and a US takeover of Venezuela&#x27;s oil sector through a deal with fixer Alejandro Betancourt López, quoting disillusioned former Trump officials who argue the arrangement simply entrenches the old corrupt regime under new patronage rather than reforming it. The companion piece zooms in on Betancourt himself, detailing his corruption-tainted history and how he brokered the agreement giving the Pentagon a 35% stake in his Venezuelan oil business following the US military operation that removed Maduro. Both pieces converge on the same critical framing, voiced by sources quoted within them, that the deal amounts to an alliance between what one source calls &quot;the most corrupt government in the history of Venezuela and the most corrupt government in the history of the United States,&quot; presenting the regime change not as reform but as a mere transfer of the same corrupt patronage system to new hands.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10503" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10503">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10503" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 20 — "Coup-plotting oil fixer in a rush…"</li>
+            <li>The Observer, Dec 27, 2026, p. 21 — "Venezuela&#x27;s new oil titan: Alejandro Betancourt"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10504" data-category="diplomacy_international">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10504">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Diplomacy &amp; International Relations</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Iran&#x27;s regime under Mojtaba Khamenei after the war</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10504">
+          <p class="comparison-text">This topic is covered here only by The Observer. In her article, Ruth Michaelson portrays Mojtaba Khamenei, who has effectively risen to the role of supreme leader, as a figure who has remained almost entirely absent from public view for a full year, even as Iran endures prolonged blackouts, economic collapse and a wave of mass executions. The piece frames the regime as prioritizing its own survival and proxy conflicts over addressing the suffering of its population, quoting residents who describe their country as a &quot;failed state&quot; forced to accept living conditions they never previously had to endure. Since no other source covers this topic, there are no competing angles to contrast, but the article stands out for combining a human-interest focus on everyday hardship with pointed political criticism of the leadership&#x27;s detachment.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10504" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10504">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10504" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 25</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10505" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10505">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Dominant leaders stifling political succession</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10505">
+          <p class="comparison-text">This topic is covered by a single voice. In his column in The Observer, Philip Collins offers a distinctive framing, invoking the legend of the poisonous upas tree, under which nothing can grow, as a metaphor for how dominant leaders such as Macron and Trump have controlled their parties so completely that no credible successor has been permitted to emerge, leaving their parties weaker in the long run. Collins extends the same critique to the Democratic Party in the United States, arguing that prolonged dominance by the Clintons similarly stunted the rise of potential successors and contributed to misjudging the timing of candidates against Trump.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10505" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10505">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10505" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 27</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10506" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10506">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Trump&#x27;s triumphal arch monument project</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10506">
+          <p class="comparison-text">This topic is covered by a single source. In her column in Los Angeles Times, Robin Abcarian sharply criticizes Trump&#x27;s proposed triumphal arch near Arlington National Cemetery, framing it as an authoritarian and wasteful vanity project. She singles out for ridicule the Justice Department&#x27;s justification that the arch is needed to prevent deaths, calling it absurd fear-mongering characteristic of what she describes as Trump&#x27;s broader modus operandi. With no other outlet weighing in, there is no competing angle or framing to compare it against.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10506" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10506">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10506" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 27, 2026, p. 13</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10507" data-category="society_culture">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10507">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Society &amp; Culture</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">New wave of billionaire philanthropy after Buffett</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10507">
+          <p class="comparison-text">This topic is covered here by a single source. In a column in The Observer, Matthew Bishop examines whether Warren Buffett&#x27;s $160bn bequest, together with the rise of effective-altruism-influenced giving among tech billionaires, heralds a third golden age of philanthropy. The distinctive angle of his piece is that this money, largely unnoticed, is filling some of the gaps left by Elon Musk&#x27;s dismantling of USAid through the Department of Government Efficiency, framing the new wave of giving not just as a philanthropic phenomenon but as a kind of compensatory response to the state&#x27;s retreat from international humanitarian aid.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10507" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10507">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10507" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 38</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10508" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10508">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">US-China-Russia space arms race</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10508">
+          <p class="comparison-text">Both articles on this topic come from USA Today and together trace an arc from alarm to assessment of the response. The first, bylined to Joey Roulette and David Jeans, frames a Chinese satellite missile test conducted in October as a &quot;Sputnik moment,&quot; arguing that China has demonstrated anti-satellite and missile-intercept capabilities the United States has not yet matched, and quotes officials warning that &quot;for the first time in a generation, our nation&#x27;s margin of safety has vanished.&quot; The second, unsigned, article shifts focus to the American response, reporting on the technical and funding struggles plaguing the Golden Dome missile defense program, while broadening the threat picture to include Russia, specifically Western intelligence concerns about a potential Russian nuclear weapon in orbit that could disable thousands of satellites. Where the first piece emphasizes the urgency of China&#x27;s breakthrough as evidence the US has fallen behind, the second takes a more institutional, policy-oriented view, highlighting the practical obstacles facing Washington&#x27;s efforts to counter both Chinese and Russian space-weapons capabilities at once.</p>
+          <p class="section-sources">Sources: <b>USA Today</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10508" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10508">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10508" hidden>
+            <ul>
+            <li>USA Today, Dec 27, 2026, p. 1 — "China test marks &#x27;Sputnik moment&#x27; in…"</li>
+            <li>USA Today, Dec 27, 2026, p. 4 — "Golden Dome missile defense program faces…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10509" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10509">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Iran-backed militia tensions with US in Iraq</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10509">
+          <p class="comparison-text">Coverage of this topic comes exclusively from USA Today, in two articles that together function as a single journalistic voice. The first, bylined by Hatem Maher and Yasmine Ghania, focuses on the immediate, concrete event: a threat by the Iran-backed militia Kataib Hezbollah against residents living near the U.S. embassy in Baghdad, which pushed Iraqi security forces onto nationwide high alert. The second article, unsigned and therefore reflecting USA Today&#x27;s institutional framing, widens the lens to a more structural analysis of Iraq&#x27;s precarious position between Washington and Tehran, describing the escalating standoff between Prime Minister Zaidi&#x27;s government and the militia against the backdrop of U.S. and Israeli strikes on Iranian-linked targets. Where the first piece conveys an urgent, localized alert, the second situates that same episode within the broader regional contest for influence between Iran and the United States.</p>
+          <p class="section-sources">Sources: <b>USA Today</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10509" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10509">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10509" hidden>
+            <ul>
+            <li>USA Today, Dec 27, 2026, p. 1 — "Threat puts Iraq forces on alert:…"</li>
+            <li>USA Today, Dec 27, 2026, p. 4 — "Iraq militia tensions with U.S. and…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10510" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10510">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Israel strikes Hezbollah in Lebanon</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10510">
+          <p class="comparison-text">This topic is covered only by USA Today, which offers a straight factual report on Israel&#x27;s strike targeting Hezbollah&#x27;s chief of staff in the Mount Lebanon area, describing it as the closest such strike to Beirut since the US-brokered ceasefire took effect in June. The article frames the attack as part of an ongoing pattern in which Israel has repeatedly killed successive holders of that position, but offers no critical or interpretive angle beyond relaying the Israeli military&#x27;s account.</p>
+          <p class="section-sources">Sources: <b>USA Today</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10510" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10510">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10510" hidden>
+            <ul>
+            <li>USA Today, Dec 27, 2026, p. 4</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10511" data-category="security_conflict">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10511">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Security &amp; Conflict</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Pentagon recruiting costs amid Iran war deployment</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10511">
+          <p class="comparison-text">This topic is covered solely by The Washington Post, in two pieces describing essentially the same story, which can be treated as a single journalistic voice. In the first, bylined by Noah Robertson, The Washington Post reports that the military&#x27;s recruiting boom is creating unexpected budget pressure on a Pentagon already strained by the Iran war, and notes that this is intensifying congressional scrutiny of an area Defense Secretary Pete Hegseth has touted as a signature achievement, fueling Democratic accusations of mismanagement. The second, unsigned piece expands on the same story, explaining that the military exceeded congressionally set recruiting targets despite warnings to curb growth, and that the main driver of costs is the need to maintain an enlarged presence of roughly 50,000 troops in the Middle East for the war against Iran, including activating numerous reserve units, all as a government funding deadline looms. Where the first article frames the story more around the political angle of Democratic criticism of Hegseth&#x27;s management, the second places greater emphasis on the direct budgetary link between the scale of the Middle East deployment and the approaching funding crisis.</p>
+          <p class="section-sources">Sources: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10511" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10511">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10511" hidden>
+            <ul>
+            <li>The Washington Post, Dec 27, 2026, p. 1 — "Troop boom strains coffers"</li>
+            <li>The Washington Post, Dec 27, 2026, p. 4 — "Pentagon’s bill for Hegseth’s recruiting boom…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10512" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10512">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Latino voting rights and Texas redistricting</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10512">
+          <p class="comparison-text">This topic is covered by a single source. The Washington Post offers a historical account tracing the generations-long struggle of Latino activists in Texas to secure voting protections under the Voting Rights Act, and argues that recent Supreme Court rulings, including Shelby County v. Holder and Louisiana v. Callais, have dismantled those hard-won protections, enabling Texas Republicans to redraw electoral maps in ways that dilute Latino voting power. The piece frames the state&#x27;s actions as a deliberate form of discrimination, quoting the argument that Texas stripped Latinos of an opportunity precisely because they were about to exercise it. With no other outlet addressing this topic, there is no comparative angle beyond this single framing.</p>
+          <p class="section-sources">Sources: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10512" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10512">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10512" hidden>
+            <ul>
+            <li>The Washington Post, Dec 27, 2026, p. 10</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10513" data-category="domestic_politics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10513">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Domestic Politics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Civilian expertise and defense education under Hegseth</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10513">
+          <p class="comparison-text">This topic is covered by a single source. In a column in The Washington Post, Desaix Myers sharply criticizes Defense Secretary Hegseth for what he portrays as an effort to politicize the military and diminish the standing of civilian faculty at the senior service war colleges. Myers argues that civilian expertise and interagency coordination are essential to properly training national security professionals, invoking the legacy of figures such as Gen. George C. Marshall, Dwight D. Eisenhower and George Kennan as the standard he believes Hegseth is abandoning. As the only piece on this topic, it presents a single, personal viewpoint rather than a clash of competing framings.</p>
+          <p class="section-sources">Sources: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10513" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10513">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10513" hidden>
+            <ul>
+            <li>The Washington Post, Dec 27, 2026, p. 17</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10514" data-category="technology_media">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10514">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Technology &amp; Media</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">AI&#x27;s impact on information and journalism</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10514">
+          <p class="comparison-text">This topic is covered by a single source. In a column for The Washington Post, Hanif Bayat, founder of a Canadian personal finance website, presents what he calls an &quot;irony&quot;: AI-generated summaries are eroding the traffic and revenue of original content creators, which could eventually shrink the very pool of information that AI itself depends on. He further argues that AI cannot generate the new experimental data needed for genuine scientific progress, meaning that by making existing knowledge more accessible, AI may paradoxically slow the creation of new knowledge in some fields even as it accelerates overall progress. This is a personal, analytical perspective from an outside contributor rather than an institutional editorial position of the newspaper.</p>
+          <p class="section-sources">Sources: <b>The Washington Post</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10514" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10514">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10514" hidden>
+            <ul>
+            <li>The Washington Post, Dec 27, 2026, p. 17</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10515" data-category="trade_economics">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10515">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Trade &amp; Economics</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">UK stock market decline and foreign takeovers</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10515">
+          <p class="comparison-text">Both pieces appear in The Observer and address the same underlying problem, the decline of Britain&#x27;s public stock market and the wave of foreign takeovers, but approach it from somewhat different angles. In his column, Will Hutton argues that the retreat of UK pension funds from domestic public companies, combined with the rise of private wealth, has left British public companies undervalued and vulnerable to foreign takeover, eroding what he frames as Britain&#x27;s sovereign economic capability; his proposed fix centers on strong positive incentives for savers and institutions to invest in UK public companies. A separate Observer piece, bylined by Barney Macintyre and built around the views of Nigel Wilson, instead frames the issue as one of misallocation rather than scarcity of capital: pension funds are free to invest abroad while foreign capital snaps up Britain&#x27;s best firms. The remedy proposed there is more structural, a &quot;soft compulsion&quot; mechanism requiring savers to actively opt out of UK-focused investment rather than opt in, paired with tax changes favoring domestic investment. The two therefore share a diagnosis but differ in prescription, Hutton leaning toward incentivizing choice, while Wilson, as presented by Macintyre, favors reshaping the default behavior of savers.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10515" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10515">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10515" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 36 — "Britain&#x27;s success was powered by public…"</li>
+            <li>The Observer, Dec 27, 2026, p. 37 — "Nigel Wilson: The country is sitting…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10517" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10517">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Migration &amp; Society</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">North Korean defectors crossing the border</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10517">
+          <p class="comparison-text">This topic is covered by a single source. In an article bylined by Hyung-Jin Kim, the Los Angeles Times offers a factual account of North Koreans who choose to risk the dangerous, direct routes, crossing the heavily militarized DMZ or fleeing by sea, over the safer but longer path through China, as border security has tightened. The piece centers the voices of defectors themselves, including one who recalls deciding to attempt the crossing even at the cost of his life, framing the story around personal risk and survival rather than any broader diplomatic or policy angle.</p>
+          <p class="section-sources">Sources: <b>Los Angeles Times</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10517" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10517">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10517" hidden>
+            <ul>
+            <li>Los Angeles Times, Dec 27, 2026, p. 2</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10518" data-category="migration_society">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10518">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Migration &amp; Society</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Record-high US deportations</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10518">
+          <p class="comparison-text">This topic is covered by a single source: The Observer reports, in unsigned institutional reporting, that US Immigration and Customs Enforcement deported a record 483,200 people in the 2026 fiscal year, the highest number in the agency&#x27;s history. The piece is presented as a brief factual item based on official statistics, without added commentary or a distinct editorial angle, and since no other source addresses this story, there is no cross-source comparison to draw.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10518" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10518">
+            Citations (1)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10518" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 9</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="topic-section" id="section-10519" data-category="energy_environment">
+        <div class="section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="body-10519">
+          <div class="topic-meta">
+            <span class="category-dot"></span>
+            <span class="category-label">Energy &amp; Environment</span>
+            <span class="coverage-badge">1 source · 1 language</span>
+          </div>
+          <div class="section-title-row">
+            <h2 class="section-title">Nepal glacier collapse and humanitarian disaster</h2>
+            <span class="expand-chevron" aria-hidden="true">⌄</span>
+          </div>
+        </div>
+        <div class="section-body" id="body-10519">
+          <p class="comparison-text">Both pieces originate from The Observer and together form two layers of the same story rather than competing voices. The unsigned, straight-news report focuses on the bare facts of the disaster itself: roughly 100 million cubic metres of rock and ice breaking away from the Langtang Lirung peak and triggering a flash flood that left 4,627 people dead or missing across 19 nationalities. By contrast, the signed piece by Jeevan Vasagar and Isabel Coles broadens the lens from the local catastrophe to global politics, arguing that despite a climate-linked disaster that killed more than 5,000 people, the world&#x27;s wealthiest nations and petrostates failed to respond adequately, as Cop31 talks collapsed after Saudi Arabia and other oil exporters blocked fossil-fuel language, the United States was absent under Trump, and Europe cut aid while weakening its own climate commitments. Where the news report frames the event as a deadly natural disaster, the opinion piece reframes it as an indictment of global diplomatic failure on climate change.</p>
+          <p class="section-sources">Sources: <b>The Observer</b></p>
+          <div class="section-actions">
+            <button class="share-link-btn" type="button" data-anchor="section-10519" data-copied-label="Copied!">🔗 Copy link</button>
+            
+          <button class="citations-toggle" type="button" aria-expanded="false" aria-controls="citations-10519">
+            Citations (2)
+            <span class="chevron-circle" aria-hidden="true">⌄</span>
+          </button>
+          <div class="citations-popup" id="citations-10519" hidden>
+            <ul>
+            <li>The Observer, Dec 27, 2026, p. 9 — "Nepal glacier collapse triggers deadly flash…"</li>
+            <li>The Observer, Dec 27, 2026, p. 23 — "Fractured land and fault lines in…"</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-link" href="accessibility.html">Accessibility statement</a>
+    <a class="footer-link" href="terms.html">Terms of use</a>
+    <a class="footer-link" href="privacy.html">Privacy policy</a>
+  </footer>
+  <script>
+    function toggleSection(header) {
+      var body = document.getElementById(header.getAttribute('aria-controls'));
+      var wasExpanded = header.getAttribute('aria-expanded') === 'true';
+      header.setAttribute('aria-expanded', String(!wasExpanded));
+      body.hidden = wasExpanded;
+    }
+
+    document.addEventListener('click', function (e) {
+      var shareBtn = e.target.closest('.share-link-btn');
+      if (shareBtn) {
+        var url = location.origin + location.pathname + '#' + shareBtn.getAttribute('data-anchor');
+        navigator.clipboard.writeText(url).then(function () {
+          if (!shareBtn.dataset.original) { shareBtn.dataset.original = shareBtn.textContent; }
+          shareBtn.textContent = shareBtn.getAttribute('data-copied-label');
+          clearTimeout(shareBtn._copyTimeout);
+          shareBtn._copyTimeout = setTimeout(function () {
+            shareBtn.textContent = shareBtn.dataset.original;
+          }, 1600);
+        });
+        return;
+      }
+
+      var header = e.target.closest('.section-header');
+      if (header) {
+        toggleSection(header);
+        return;
+      }
+
+      var toggleAll = e.target.closest('.toggle-all-btn');
+      if (toggleAll) {
+        var headers = document.querySelectorAll('.section-header');
+        var anyCollapsed = Array.prototype.some.call(headers, function (h) {
+          return h.getAttribute('aria-expanded') === 'false';
+        });
+        headers.forEach(function (h) {
+          var body = document.getElementById(h.getAttribute('aria-controls'));
+          h.setAttribute('aria-expanded', String(anyCollapsed));
+          body.hidden = !anyCollapsed;
+        });
+        return;
+      }
+
+      var toggle = e.target.closest('.citations-toggle');
+      document.querySelectorAll('.citations-popup:not([hidden])').forEach(function (popup) {
+        if (!toggle || popup.id !== toggle.getAttribute('aria-controls')) {
+          popup.hidden = true;
+          var btn = document.querySelector('[aria-controls="' + popup.id + '"]');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      if (toggle) {
+        var popup = document.getElementById(toggle.getAttribute('aria-controls'));
+        var wasHidden = popup.hidden;
+        popup.hidden = !wasHidden;
+        toggle.setAttribute('aria-expanded', String(wasHidden));
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.citations-popup:not([hidden])').forEach(function (popup) {
+          popup.hidden = true;
+        });
+        return;
+      }
+      var header = e.target.closest('.section-header');
+      if (header && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        toggleSection(header);
+      }
+    });
+  </script>
+</body>
+</html>
