@@ -606,6 +606,43 @@ def name_leak_attention_notes(today: str) -> list[str]:
         return [f"check failed ({e!r})"]
 
 
+FOREIGN_REPAIR_FAILED_OUTCOME = "foreign_repair_failed"
+
+
+def foreign_repair_attention_notes(today: str) -> list[str]:
+    """One line per topic whose foreign-script repair failed today (outcome foreign_repair_failed in
+    review_flags/<today>.stage2_events.json). Read-only; empty when there are none or the file does not exist. Never raises."""
+    try:
+        path = PROJECT_ROOT / "data" / "processed" / "review_flags" / f"{today}.stage2_events.json"
+        if not path.exists():
+            return []
+        events = json.loads(path.read_text(encoding="utf-8")).get("events", [])
+        return [f"foreign-script repair failed for '{e.get('topic', '?')}' (article_ids={e.get('article_ids')}): {e.get('detail', '')}"
+                for e in events if e.get("outcome") == FOREIGN_REPAIR_FAILED_OUTCOME]
+    except Exception as e:  # noqa: BLE001
+        return [f"check failed ({e!r})"]
+
+
+def foreign_repair_info_notes(today: str) -> list[str]:
+    """One INFO line per topic whose foreign-script characters were repaired today (outcome resolved_by_foreign_repair in
+    review_flags/<today>.stage2_events.json, with the broken->fixed pairs from the event detail). Informational only: a
+    missing file, corrupt JSON or a missing/odd field yields an EMPTY list and nothing is ever raised."""
+    try:
+        path = PROJECT_ROOT / "data" / "processed" / "review_flags" / f"{today}.stage2_events.json"
+        if not path.exists():
+            return []
+        events = json.loads(path.read_text(encoding="utf-8"))["events"]
+        seen, notes = set(), []
+        for e in events:
+            if e.get("kind") == "foreign_script_chars" and e.get("outcome") == "resolved_by_foreign_repair" and e.get("topic") not in seen:
+                seen.add(e.get("topic"))
+                notes.append(f"foreign-script repair applied in '{e.get('topic', '?')}' (article_ids={e.get('article_ids')}): "
+                             + str(e.get("detail", "")).split("repaired: ", 1)[-1])
+        return notes
+    except Exception:  # noqa: BLE001 - INFO only, never affects the run
+        return []
+
+
 def load_env() -> None:
     """Same convention as every pipeline script - python-dotenv from .env at
     the project root, no new dependency (already in requirements.txt)."""
@@ -843,6 +880,9 @@ def _run_day(today, log, fh, log_path) -> int:
         leak_notes = name_leak_attention_notes(today) if day_ok else []
         for note in leak_notes:
             log(f"ATTENTION: {note}")
+        foreign_notes = foreign_repair_attention_notes(today) if day_ok else []
+        for note in foreign_notes:
+            log(f"ATTENTION: {note}")
 
         if day_ok:
             r = run_step(log, "orphan_review", ["scripts.orphan_review"])
@@ -890,6 +930,11 @@ def _run_day(today, log, fh, log_path) -> int:
             )
             disable_scheduled_task(log)
 
+        # --- informational only: read after the day's result is final; never feeds any success condition ---
+        info_notes = foreign_repair_info_notes(today)
+        for note in info_notes:
+            log(f"INFO: {note}")
+
         # --- email summary ---
         lines = [f"Daily automation run for {today}", ""]
         for name, r in results.items():
@@ -913,6 +958,11 @@ def _run_day(today, log, fh, log_path) -> int:
             lines.append(f"  *** ATTENTION: {len(leak_notes)} newspaper name(s) in Hebrew letters remain in today's published "
                          f"Hebrew text after the rewrite and the targeted repair (published as is, flagged in review_flags): ***")
             lines += [f"    - {note}" for note in leak_notes]
+        if foreign_notes:
+            lines.append(f"  *** ATTENTION: {len(foreign_notes)} topic(s) fell back per article because the targeted repair of "
+                         f"foreign-script characters failed: ***")
+            lines += [f"    - {note}" for note in foreign_notes]
+        lines += [f"  INFO: {note}" for note in info_notes]
         lines.append(f"  biweekly check: {biweekly_note}")
         lines.append(f"  synthesize input volume: {volume_note}")
         if shift_notes:

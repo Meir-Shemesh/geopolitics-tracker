@@ -114,7 +114,10 @@ class StageTwoEventsRecord(unittest.TestCase):
 
     def test_fallback_outcome_and_block_cap(self):
         run([({}, ARABIC_HE), ({}, ARABIC_HE)])
-        self.assertEqual({e["outcome"] for e in synthesize.STAGE2_EVENT_LOG}, {"fell_to_fallback"})
+        # the Arabic-only answer now also gets the targeted foreign-script repair; the mock client cannot supply a fix,
+        # so that attempt is recorded under its own outcome next to the unchanged fall to per-article fallback
+        self.assertEqual({e["outcome"] for e in synthesize.STAGE2_EVENT_LOG}, {"fell_to_fallback", "foreign_repair_failed"})
+        self.assertEqual({e["outcome"] for e in synthesize.STAGE2_EVENT_LOG if e["kind"] != "foreign_repair"}, {"fell_to_fallback"})
         many = [{"topic": f"t{i}", "article_ids": [i], "kind": "error", "attempt": 1, "detail": "",
                  "foreign_chars": {}, "final": False, "outcome": "resolved_by_retry"} for i in range(25)]
         block = synthesize.format_stage2_events_block(many)

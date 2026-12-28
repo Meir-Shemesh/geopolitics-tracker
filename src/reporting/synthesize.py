@@ -795,6 +795,233 @@ def _safe_rescue(client, topic, topic_articles, comparison, first_rejected):
         return None
 
 
+# --- Targeted repair of foreign-script characters that survive the retry (same idea as repair_mixed_script) ------------
+# 21-24.12: a person's name written in Hebrew letters came back with Arabic/Persian/Devanagari letters inside it
+# ("Weidmann" -> "וایدمן"; "प", "ادرني" elsewhere). The one rewrite normally clears it; on 22.12 (section 22336) and 24.12
+# (22785, twice) it did not and the whole topic fell to per-article fallback. When the foreign characters are the ONLY
+# defect left after that retry, a small strict call replaces just the damaged word(s). Rules: runs only after the retry
+# failed; touches only the damaged field(s) and only the damaged word; never deletes characters automatically; the
+# result must be free of foreign script and identical to the original everywhere else, else the old behaviour applies
+# (per-article fallback) and the failure is an ATTENTION line in the log and the daily email. Costs count against the
+# same per-run cap as the mixed-script rescue. Never blocks a run.
+FOREIGN_REPAIR_MAX_ITEMS = 4
+_TOKEN_EDGE = " \t\r\n.,;:!?()[]{}\"'\u201c\u201d\u201e\u201f\u00ab\u00bb\u2018\u2019\u201a\u2014\u2013"
+
+FOREIGN_REPAIR_TOOL = {
+    "name": "record_foreign_script_repairs",
+    "description": "Record the exact replacement for each word that contains letters of a foreign writing system.",
+    "strict": True,
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "repairs": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {"broken": {"type": "string"}, "fixed": {"type": "string"}, "latin": {"type": "string"}},
+                    "required": ["broken", "fixed", "latin"],
+                    "additionalProperties": False,
+                },
+            }
+        },
+        "required": ["repairs"],
+        "additionalProperties": False,
+    },
+}
+# Script rules for `fixed` (decided 24.12): in a Hebrew field attempt 1 must answer in Hebrew letters only, attempt 2 in
+# Latin letters (an optional Hebrew prefix letter + hyphen first); in the English/German fields always Latin letters only.
+_HEBREW_FIX = re.compile(r"[א-ת][א-ת'\u05f3\"\u05f4\u05be-]+\Z")
+_LATIN_WORD = r"[A-Za-z\u00c0-\u024f][A-Za-z\u00c0-\u024f'\u2019.-]*"
+_LATIN_FIX_HE = re.compile(rf"(?:[א-ת]{{1,3}}-)?({_LATIN_WORD})\Z")
+_LATIN_FIX = re.compile(rf"({_LATIN_WORD})\Z")
+
+
+def _only_foreign_script(comparison: dict) -> bool:
+    """True when foreign-script characters are the one and only reason the comparison is rejected."""
+    if set(_writer_problems(comparison)) != {"foreign_chars"}:
+        return False
+    return not any(_looks_suspicious(comparison.get(f"comparison_text_{lang}", "")) for lang in ("he", "en", "de"))
+
+
+def _foreign_tokens(comparison: dict) -> dict[str, dict[str, str]]:
+    """{field: {damaged word: context}} - every whitespace-delimited word that holds a foreign-script character, with the
+    surrounding punctuation stripped."""
+    found: dict[str, dict[str, str]] = {}
+    for field, bad in _writer_problems(comparison).get("foreign_chars", {}).items():
+        text, bad_set = comparison.get(field) or "", set(bad)
+        for m in re.finditer(r"\S+", text):
+            broken = m.group(0).strip(_TOKEN_EDGE)
+            if broken and bad_set & set(broken):
+                found.setdefault(field, {}).setdefault(
+                    broken, text[max(0, m.start() - _REPAIR_CONTEXT): m.end() + _REPAIR_CONTEXT])
+    return found
+
+
+def _apply_foreign_fixes(text: str, bad_set: set, fixes: dict[str, str]) -> str:
+    def sub(m):
+        tok = m.group(0)
+        if not (bad_set & set(tok)):
+            return tok
+        broken = tok.strip(_TOKEN_EDGE)
+        return tok.replace(broken, fixes[broken], 1) if broken in fixes else tok
+    return re.sub(r"\S+", sub, text)
+
+
+def _differs_only_in_damaged_words(original: str, repaired: str, bad_set: set) -> bool:
+    """Same number of words and separators, and every changed word is one that held a foreign-script character."""
+    a, b = re.split(r"(\s+)", original), re.split(r"(\s+)", repaired)
+    return len(a) == len(b) and all(x == y or (bad_set & set(x)) for x, y in zip(a, b))
+
+
+def _name_is_known(name: str, comparison: dict, topic_articles) -> bool:
+    """Cross-check: a Latin-script name must appear (case-insensitive, whole word) in the topic's English or German text,
+    or in a headline or byline of one of the topic's articles."""
+    reference = " ".join([comparison.get("comparison_text_en") or "", comparison.get("comparison_text_de") or ""]
+                         + [f"{a.get('headline') or ''} {a.get('author') or ''}" for a in topic_articles]).casefold()
+    return bool(name) and re.search(rf"(?<!\w){re.escape(name.casefold())}(?!\w)", reference) is not None
+
+
+def repair_foreign_script(client, topic, topic_articles, comparison: dict, attempt: int = 2) -> tuple[dict, dict, list[str]] | None:
+    """(usage, repaired comparison, ["broken->fixed", ...]), or None when the repair cannot be trusted. `attempt` 1 asks for
+    Hebrew letters in a Hebrew field, attempt 2 for Latin letters; English/German fields always get Latin letters."""
+    found = _foreign_tokens(comparison)
+    contexts: dict[str, str] = {}
+    hebrew_word: dict[str, bool] = {}
+    for field, by_word in found.items():
+        for word, ctx in by_word.items():
+            contexts.setdefault(word, ctx)
+            if hebrew_word.setdefault(word, field == "comparison_text_he") != (field == "comparison_text_he"):
+                return None  # the same damaged word in a Hebrew and a non-Hebrew field: needs two different scripts
+    if not contexts or len(contexts) > FOREIGN_REPAIR_MAX_ITEMS:
+        return None
+    reference = "; ".join(f"{a.get('headline') or ''} ({a.get('author') or 'no byline'})" for a in topic_articles[:6])
+    listing = "\n".join(f'- damaged word: "{w}" | context: "{c}"' for w, c in contexts.items())
+    script = ("in a Hebrew text give `fixed` in HEBREW LETTERS ONLY (no Latin letters, no other script, no spaces)" if attempt == 1
+              else "give `fixed` in LATIN LETTERS (with a hyphen after an attached Hebrew prefix letter when `broken` began "
+                   "with one, for example ו-Weidmann)")
+    try:
+        response = client.messages.create(
+            model=MODEL,
+            max_tokens=600,
+            tools=[FOREIGN_REPAIR_TOOL],
+            tool_choice={"type": "tool", "name": "record_foreign_script_repairs"},
+            messages=[{"role": "user", "content": (
+                "Each word below, taken from a Hebrew, English or German text, contains letters of a writing system that "
+                "does not belong there (Arabic, Persian, Devanagari or similar), almost always a foreign person's name that "
+                "was corrupted while being written. For each word give three fields. `broken`: the word exactly as listed. "
+                f"`fixed`: the replacement for exactly that word, one single word written entirely in one script; {script}. "
+                "In an English or German text `fixed` is always in Latin letters. `latin`: the same word spelled in Latin "
+                "letters exactly as in the source (for a name that is written in Hebrew letters in `fixed`, still give its "
+                "Latin spelling here); it is checked against the English and German texts and the articles. Never answer "
+                "with Arabic, Persian, Devanagari, Cyrillic or any other script. Never delete the word or only its foreign "
+                "letters. The articles of this topic, for the spelling of names: " + reference + "\n\n" + listing)}],
+        )
+        record_api_usage("synthesize_stage2_foreign_repair", MODEL, response.usage, ref=topic["topic_label_en"][:60])
+        _rescue_add_cost(response.usage)
+        repairs = next(b for b in response.content if b.type == "tool_use").input["repairs"]
+        fixes: dict[str, str] = {}
+        latins: dict[str, str] = {}
+        for r in repairs or []:
+            if fixes.setdefault(r["broken"], r["fixed"]) != r["fixed"] or latins.setdefault(r["broken"], r["latin"]) != r["latin"]:
+                return None  # two different replacements for one word
+        if set(fixes) != set(contexts):
+            return None
+        for broken, fixed in fixes.items():
+            bad_in_word = set(foreign_script_chars(broken))
+            stripped = "".join(ch for ch in broken if ch not in bad_in_word)
+            latin = latins[broken].strip()
+            if (not fixed or re.search(r"\s", fixed) or foreign_script_chars(fixed) or mixed_script_words(fixed)
+                    or not any(ch.isalpha() for ch in fixed)
+                    or fixed == stripped            # that would be deleting the foreign letters, not repairing the word
+                    or len(fixed) < max(2, len(broken) // 2) or len(fixed) > len(broken) + 15):
+                return None
+            if hebrew_word[broken] and attempt == 1:
+                if not _HEBREW_FIX.match(fixed):
+                    return None
+                fixed_latin = None
+            else:
+                m = (_LATIN_FIX_HE if hebrew_word[broken] else _LATIN_FIX).match(fixed)
+                if not m:
+                    return None
+                fixed_latin = m.group(1)
+            # cross-check: every Latin-script name, also the separate `latin` field when `fixed` itself is Hebrew
+            if (not _LATIN_FIX.match(latin) or not _name_is_known(latin, comparison, topic_articles)
+                    or (fixed_latin is not None and fixed_latin.casefold() != latin.casefold())):
+                return None
+        repaired = dict(comparison)
+        for field in found:
+            bad_set = set(foreign_script_chars(comparison.get(field) or ""))
+            repaired[field] = _apply_foreign_fixes(comparison.get(field) or "", bad_set, fixes)
+            if (repaired[field] == comparison.get(field)
+                    or not _differs_only_in_damaged_words(comparison.get(field) or "", repaired[field], bad_set)):
+                return None
+        if (any(repaired.get(f) != comparison.get(f) for f in _WRITER_FIELDS if f not in found)
+                or any(foreign_script_chars(repaired.get(f) or "") for f in _WRITER_FIELDS) or _suspicious_langs(repaired)):
+            return None
+        usage = {
+            "input_tokens": response.usage.input_tokens,
+            "output_tokens": response.usage.output_tokens,
+            "cache_creation_input_tokens": getattr(response.usage, "cache_creation_input_tokens", 0) or 0,
+            "cache_read_input_tokens": getattr(response.usage, "cache_read_input_tokens", 0) or 0,
+        }
+    except Exception as exc:  # noqa: BLE001 - a failed repair just means the topic falls back as before
+        print(f"  foreign-script repair for '{topic['topic_label_en']}' failed ({exc}).")
+        return None
+    pairs = [f"{w}->{f}" for w, f in fixes.items()]
+    print(f"  topic '{topic['topic_label_en']}': repaired foreign-script word(s): " + ", ".join(pairs))
+    return usage, repaired, pairs
+
+
+def _annotate_foreign_repair(topic, pairs: list[str]) -> None:
+    """Adds the broken->fixed pairs to the detail of this topic's open foreign-script events and prints the one INFO line.
+    Never raises."""
+    try:
+        print(f"  INFO: foreign-script word(s) repaired in '{topic.get('topic_label_en', '?')}' "
+              f"(article_ids={list(topic.get('article_ids') or [])}): " + ", ".join(pairs), flush=True)
+        ids = list(topic.get("article_ids") or [])
+        with _STAGE2_LOCK:
+            for e in STAGE2_EVENT_LOG:
+                if (e["outcome"] is None and e["kind"] == "foreign_script_chars" and e["article_ids"] == ids
+                        and e["topic"] == topic.get("topic_label_en", "?")):
+                    e["detail"] = (e.get("detail") or "") + " | repaired: " + "; ".join(pairs)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _record_foreign_repair_failed(topic, detail: str) -> None:
+    """Own outcome in the stage-2 events file (foreign_repair_failed) plus an ATTENTION line; the daily wrapper repeats it
+    in its log and email. Never raises."""
+    try:
+        print(f"  ATTENTION: foreign-script repair FAILED for '{topic.get('topic_label_en', '?')}' "
+              f"(article_ids={list(topic.get('article_ids') or [])}): {detail} - the topic falls back per article.", flush=True)
+        with _STAGE2_LOCK:
+            STAGE2_EVENT_LOG.append({"topic": topic.get("topic_label_en", "?"), "article_ids": list(topic.get("article_ids") or []),
+                                     "kind": "foreign_repair", "attempt": None, "detail": detail, "foreign_chars": {},
+                                     "final": False, "outcome": "foreign_repair_failed"})
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _safe_foreign_repair(client, topic, topic_articles, comparison, first_rejected):
+    """Add-on after a failed retry. None = the previous behaviour (per-article fallback). Not attempted (the text has some
+    other defect too) is silent; attempted and failed is recorded as foreign_repair_failed. Never fails the run."""
+    try:
+        candidate = next((c for c in (comparison, first_rejected) if c is not None and _only_foreign_script(c)), None)
+        if candidate is None:
+            return None
+        if not _rescue_budget_left():
+            _record_foreign_repair_failed(topic, f"cost cap ${MIXED_SCRIPT_RESCUE_MAX_COST_USD} reached")
+            return None
+        repaired = (repair_foreign_script(client, topic, topic_articles, candidate, attempt=1)
+                    or repair_foreign_script(client, topic, topic_articles, candidate, attempt=2))
+        if not repaired:
+            _record_foreign_repair_failed(topic, "no trustworthy fix after two tries")
+        return repaired
+    except Exception as exc:  # noqa: BLE001
+        _record_foreign_repair_failed(topic, f"crashed ({type(exc).__name__}: {exc})")
+        return None
+
+
 # --- Nationality-label audit (PROJECT_LOG 4.131) -------------------------------------------------------------------
 # 2026-11-07 section 6139 called "The Guardian, Los Angeles Times and The Washington Post" "all three major American
 # papers", in all three languages. The check below is deliberately narrow: it only reads a LIST of newspaper names that
@@ -1164,6 +1391,13 @@ def write_topic_comparison_with_retry(client, topic, topic_articles, first=None)
                 usage, comparison = rescue
                 suspicious_langs, rescued = [], True
                 _close_stage2_events(topic, "resolved_by_rescue")
+        if suspicious_langs:  # foreign-script characters that survived the retry: repair just the damaged word(s)
+            foreign_fix = _safe_foreign_repair(client, topic, topic_articles, comparison, first_rejected)
+            if foreign_fix:
+                usage, comparison, repair_pairs = foreign_fix
+                suspicious_langs, rescued = [], True
+                _annotate_foreign_repair(topic, repair_pairs)
+                _close_stage2_events(topic, "resolved_by_foreign_repair")
         if suspicious_langs:
             print(
                 f"  topic '{topic['topic_label_en']}' still suspicious after retry "
