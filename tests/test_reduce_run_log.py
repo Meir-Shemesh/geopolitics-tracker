@@ -43,6 +43,13 @@ class ReduceRunLogTest(unittest.TestCase):
         p = mock.patch.object(sb, "record_usage")
         p.start()
         self.addCleanup(p.stop)
+        # run_reduce saves the raw answer of every attempt under REVIEW_FLAGS_DIR; keep the test copies out of the real tree
+        # (they were landing in data/processed/review_flags as 2026-11-04.biweekly_reduce_attempt*.json)
+        flags = tempfile.TemporaryDirectory()
+        self.addCleanup(flags.cleanup)
+        p = mock.patch.object(sb, "REVIEW_FLAGS_DIR", Path(flags.name))
+        p.start()
+        self.addCleanup(p.stop)
 
     def rows(self):
         conn = sqlite3.connect(self.db_path)
